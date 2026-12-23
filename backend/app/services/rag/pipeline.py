@@ -108,9 +108,9 @@ def rank_hybrid(
 
 
 def fuse_candidates(
-    lexical: list[SearchChunk], semantic: list[SearchChunk]
+    lexical: list[SearchChunk], semantic: list[SearchChunk], *, limit: int = 10
 ) -> list[SearchChunk]:
-    """Return the top 10 reciprocal-rank fusion candidates before reranking."""
+    """Return the top reciprocal-rank fusion candidates before reranking."""
     scores: dict[UUID, float] = defaultdict(float)
     candidates: dict[UUID, SearchChunk] = {}
     for ranking in (lexical, semantic):
@@ -118,4 +118,4 @@ def fuse_candidates(
             scores[chunk.chunk_id] += 1 / (60 + position)
             candidates[chunk.chunk_id] = chunk
     fused = sorted(candidates.values(), key=lambda chunk: scores[chunk.chunk_id], reverse=True)
-    return fused[:10]
+    return fused[:limit]
