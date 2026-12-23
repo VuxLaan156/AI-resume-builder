@@ -1,0 +1,219 @@
+{
+  "title": "Computer Vision Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI THỊ GIÁC MÁY TÍNH & XỬ LÝ HÌNH ẢNH\nComputer Vision Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Phòng Computer Vision / AI Lab]\nCấp bậc\nJunior / Middle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Onsite]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Computer Vision Lead]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "Thành thạo Python và có kiến thức tốt về C++ phục vụ tối ưu hóa hiệu năng xử lý hình ảnh.",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Thành thạo Python và có kiến thức tốt về C++ phục vụ tối ưu hóa hiệu năng xử lý hình ảnh.",
+      "page_number": 1,
+      "name": "C++"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "OpenCV"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "PyTorch"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "Torchvision"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "Ultralytics"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "MMDetection/MMSegmentation"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Object Detection"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Image Segmentation"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Face/Object Recognition"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "OCR"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Pose Estimation"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Object Tracking"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "CNN"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "Vision Transformers"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "TensorRT"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "ONNX Runtime"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "OpenVINO"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "DeepStream"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "RTSP"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "WebRTC"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "GStreamer"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "NVIDIA Jetson"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "Qualcomm"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "camera thông minh"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Stereo Vision"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Depth Estimation"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Point Cloud"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "SLAM"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Diffusion Models"
+    },
+    {
+      "source_quote": "Quen thuộc với việc xây dựng pipeline xử lý video đa luồng với NVIDIA DeepStream hoặc GStreamer.",
+      "page_number": 2,
+      "name": "NVIDIA DeepStream"
+    },
+    {
+      "source_quote": "Quen thuộc với việc xây dựng pipeline xử lý video đa luồng với NVIDIA DeepStream hoặc GStreamer.",
+      "page_number": 2,
+      "name": "GStreamer"
+    }
+  ],
+  "unspecified_skills": [
+    {
+      "source_quote": "Xây dựng quy trình thu thập, gán nhãn (data annotation), tăng cường dữ liệu (data augmentation) và\nkiểm soát chất lượng tập dữ liệu hình ảnh/video quy mô lớn.",
+      "page_number": 1,
+      "name": "data annotation"
+    },
+    {
+      "source_quote": "Xây dựng quy trình thu thập, gán nhãn (data annotation), tăng cường dữ liệu (data augmentation) và\nkiểm soát chất lượng tập dữ liệu hình ảnh/video quy mô lớn.",
+      "page_number": 1,
+      "name": "data augmentation"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "pruning"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "quantization"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "mAP"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "IoU"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "MOTA"
+    }
+  ],
+  "experience_requirements": [],
+  "education_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nTốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành\nliên quan.",
+      "page_number": 1,
+      "text": "Tốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành liên quan.",
+      "level": "required"
+    }
+  ],
+  "certification_requirements": [],
+  "language_requirements": []
+}

@@ -1,0 +1,110 @@
+{
+  "title": "AI & Machine Learning Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI KỸ THUẬT & DỮ LIỆU\nAI & Machine Learning Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Phòng AI / Data Science]\nCấp bậc\nMiddle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Hybrid]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[AI Engineering Manager]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "Thành thạo ngôn ngữ lập trình Python và các thư viện cốt lõi như PyTorch, TensorFlow, Scikit-learn,\nPandas, NumPy.",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Thành thạo ngôn ngữ lập trình Python và các thư viện cốt lõi như PyTorch, TensorFlow, Scikit-learn,\nPandas, NumPy.",
+      "page_number": 1,
+      "name": "các thư viện cốt lõi như PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy"
+    },
+    {
+      "source_quote": "Nắm vững kiến thức nền tảng về xác suất thống kê, đại số tuyến tính, tối ưu hóa và cấu trúc dữ liệu\ngiải thuật.",
+      "page_number": 1,
+      "name": "xác suất thống kê, đại số tuyến tính, tối ưu hóa và cấu trúc dữ liệu giải thuật"
+    },
+    {
+      "source_quote": "Có kinh nghiệm làm việc với cơ sở dữ liệu SQL/NoSQL, công cụ quản lý mã nguồn Git và đóng gói\nứng dụng bằng Docker.",
+      "page_number": 1,
+      "name": "cơ sở dữ liệu SQL/NoSQL, công cụ quản lý mã nguồn Git và đóng gói ứng dụng bằng Docker"
+    },
+    {
+      "source_quote": "Kỹ năng đọc hiểu tài liệu nghiên cứu tiếng Anh tốt, tư duy giải quyết vấn đề độc lập và tinh thần hợp\ntác cao.",
+      "page_number": 2,
+      "name": "Kỹ năng đọc hiểu tài liệu nghiên cứu tiếng Anh tốt"
+    },
+    {
+      "source_quote": "Kỹ năng đọc hiểu tài liệu nghiên cứu tiếng Anh tốt, tư duy giải quyết vấn đề độc lập và tinh thần hợp\ntác cao.",
+      "page_number": 2,
+      "name": "tư duy giải quyết vấn đề độc lập"
+    },
+    {
+      "source_quote": "Kỹ năng đọc hiểu tài liệu nghiên cứu tiếng Anh tốt, tư duy giải quyết vấn đề độc lập và tinh thần hợp\ntác cao.",
+      "page_number": 2,
+      "name": "tinh thần hợp tác cao"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai hệ thống trên các nền tảng điện toán đám mây (AWS, GCP hoặc Azure) và\ncông cụ điều phối như Kubernetes, Airflow.",
+      "page_number": 2,
+      "name": "các nền tảng điện toán đám mây (AWS, GCP hoặc Azure) và công cụ điều phối như Kubernetes, Airflow"
+    },
+    {
+      "source_quote": "Hiểu biết về các kỹ thuật tối ưu hóa suy luận (ONNX, TensorRT, quantization).",
+      "page_number": 2,
+      "name": "các kỹ thuật tối ưu hóa suy luận (ONNX, TensorRT, quantization)"
+    },
+    {
+      "source_quote": "Từng tham gia các cuộc thi về Khoa học dữ liệu (Kaggle) hoặc có đóng góp cho cộng đồng mã nguồn\nmở.",
+      "page_number": 2,
+      "name": "các cuộc thi về Khoa học dữ liệu (Kaggle) hoặc có đóng góp cho cộng đồng mã nguồn mở"
+    }
+  ],
+  "unspecified_skills": [],
+  "experience_requirements": [
+    {
+      "source_quote": "Có kinh nghiệm thực tế trong việc phát triển và triển khai các mô hình Machine Learning / Deep\nLearning vào sản phẩm thực tế.",
+      "page_number": 1,
+      "text": "Có kinh nghiệm thực tế trong việc phát triển và triển khai các mô hình Machine Learning / Deep Learning vào sản phẩm thực tế.",
+      "level": "required",
+      "area": "Machine Learning / Deep Learning",
+      "min_years": null,
+      "max_years": null
+    },
+    {
+      "source_quote": "Có kinh nghiệm làm việc với cơ sở dữ liệu SQL/NoSQL, công cụ quản lý mã nguồn Git và đóng gói\nứng dụng bằng Docker.",
+      "page_number": 1,
+      "text": "Có kinh nghiệm làm việc với cơ sở dữ liệu SQL/NoSQL, công cụ quản lý mã nguồn Git và đóng gói ứng dụng bằng Docker.",
+      "level": "required",
+      "area": "cơ sở dữ liệu SQL/NoSQL, công cụ quản lý mã nguồn Git và đóng gói ứng dụng bằng Docker",
+      "min_years": null,
+      "max_years": null
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai hệ thống trên các nền tảng điện toán đám mây (AWS, GCP hoặc Azure) và\ncông cụ điều phối như Kubernetes, Airflow.",
+      "page_number": 2,
+      "text": "Có kinh nghiệm triển khai hệ thống trên các nền tảng điện toán đám mây (AWS, GCP hoặc Azure) và công cụ điều phối như Kubernetes, Airflow.",
+      "level": "preferred",
+      "area": "các nền tảng điện toán đám mây (AWS, GCP hoặc Azure) và công cụ điều phối như Kubernetes, Airflow",
+      "min_years": null,
+      "max_years": null
+    },
+    {
+      "source_quote": "Từng tham gia các cuộc thi về Khoa học dữ liệu (Kaggle) hoặc có đóng góp cho cộng đồng mã nguồn\nmở.",
+      "page_number": 2,
+      "text": "Từng tham gia các cuộc thi về Khoa học dữ liệu (Kaggle) hoặc có đóng góp cho cộng đồng mã nguồn mở.",
+      "level": "preferred",
+      "area": "Khoa học dữ liệu (Kaggle) hoặc có đóng góp cho cộng đồng mã nguồn mở",
+      "min_years": null,
+      "max_years": null
+    }
+  ],
+  "education_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nTốt nghiệp Đại học trở lên chuyên ngành Khoa học Máy tính, Trí tuệ Nhân tạo, Toán Tin, Khoa học Dữ\nliệu hoặc các ngành liên quan.",
+      "page_number": 1,
+      "text": "Tốt nghiệp Đại học trở lên chuyên ngành Khoa học Máy tính, Trí tuệ Nhân tạo, Toán Tin, Khoa học Dữ liệu hoặc các ngành liên quan.",
+      "level": "required"
+    }
+  ],
+  "certification_requirements": [],
+  "language_requirements": []
+}

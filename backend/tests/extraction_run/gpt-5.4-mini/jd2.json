@@ -1,0 +1,247 @@
+{
+  "title": "Generative AI & LLM Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI SẢN PHẨM AI TẠO SINH\nGenerative AI & LLM Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Phòng Generative AI / R&D]\nCấp bậc\nMiddle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Remote]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Head of AI / Tech Lead]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nThành thạo Python và có kinh nghiệm xây dựng dịch vụ backend/API bất đồng bộ (FastAPI, AsyncIO).",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nThành thạo Python và có kinh nghiệm xây dựng dịch vụ backend/API bất đồng bộ (FastAPI, AsyncIO).",
+      "page_number": 1,
+      "name": "backend/API bất đồng bộ"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nThành thạo Python và có kinh nghiệm xây dựng dịch vụ backend/API bất đồng bộ (FastAPI, AsyncIO).",
+      "page_number": 1,
+      "name": "FastAPI"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nThành thạo Python và có kinh nghiệm xây dựng dịch vụ backend/API bất đồng bộ (FastAPI, AsyncIO).",
+      "page_number": 1,
+      "name": "AsyncIO"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "LangChain"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "LlamaIndex"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "LangGraph"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "Transformer"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "Attention"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "embedding"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "cơ sở dữ liệu vector"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "Qdrant"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "Milvus"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "Pinecone"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "pgvector"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý dữ liệu đa định dạng (PDF, bảng biểu, tài liệu nội bộ) phục vụ bài toán tìm kiếm\nvà hỏi đáp tri thức.",
+      "page_number": 1,
+      "name": "xử lý dữ liệu đa định dạng"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm fine-tuning các mô hình ngôn ngữ lớn hoặc mô hình đa phương thức (Multimodal\nLLMs, VLM, ASR/TTS).",
+      "page_number": 2,
+      "name": "fine-tuning các mô hình ngôn ngữ lớn"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm fine-tuning các mô hình ngôn ngữ lớn hoặc mô hình đa phương thức (Multimodal\nLLMs, VLM, ASR/TTS).",
+      "page_number": 2,
+      "name": "fine-tuning các mô hình đa phương thức (Multimodal LLMs, VLM, ASR/TTS)"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ giám sát và truy vết LLM như LangSmith, Langfuse hoặc Arize Phoenix.",
+      "page_number": 2,
+      "name": "LangSmith"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ giám sát và truy vết LLM như LangSmith, Langfuse hoặc Arize Phoenix.",
+      "page_number": 2,
+      "name": "Langfuse"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ giám sát và truy vết LLM như LangSmith, Langfuse hoặc Arize Phoenix.",
+      "page_number": 2,
+      "name": "Arize Phoenix"
+    },
+    {
+      "source_quote": "Hiểu biết về bảo mật ứng dụng AI (phòng chống Prompt Injection, rò rỉ dữ liệu PII).",
+      "page_number": 2,
+      "name": "bảo mật ứng dụng AI"
+    },
+    {
+      "source_quote": "Hiểu biết về bảo mật ứng dụng AI (phòng chống Prompt Injection, rò rỉ dữ liệu PII).",
+      "page_number": 2,
+      "name": "phòng chống Prompt Injection"
+    },
+    {
+      "source_quote": "Hiểu biết về bảo mật ứng dụng AI (phòng chống Prompt Injection, rò rỉ dữ liệu PII).",
+      "page_number": 2,
+      "name": "rò rỉ dữ liệu PII"
+    }
+  ],
+  "unspecified_skills": [
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nVị trí Generative AI & LLM Engineer tập trung vào việc kiến trúc, tinh chỉnh và triển khai các ứng dụng\ndựa trên Mô hình Ngôn ngữ Lớn (LLMs), hệ thống truy xuất tăng cường (RAG) và các tác nhân thông\nminh (AI Agents).",
+      "page_number": 1,
+      "name": "RAG"
+    },
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nVị trí Generative AI & LLM Engineer tập trung vào việc kiến trúc, tinh chỉnh và triển khai các ứng dụng\ndựa trên Mô hình Ngôn ngữ Lớn (LLMs), hệ thống truy xuất tăng cường (RAG) và các tác nhân thông\nminh (AI Agents).",
+      "page_number": 1,
+      "name": "AI Agents"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nThiết kế và xây dựng kiến trúc hệ thống RAG (Retrieval-Augmented Generation) hiệu năng cao, bao\ngồm quy trình phân mảnh văn bản (chunking), tạo vector nhúng (embeddings) và truy xuất lai (hybrid\nsearch).",
+      "page_number": 1,
+      "name": "chunking"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nThiết kế và xây dựng kiến trúc hệ thống RAG (Retrieval-Augmented Generation) hiệu năng cao, bao\ngồm quy trình phân mảnh văn bản (chunking), tạo vector nhúng (embeddings) và truy xuất lai (hybrid\nsearch).",
+      "page_number": 1,
+      "name": "embeddings"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nThiết kế và xây dựng kiến trúc hệ thống RAG (Retrieval-Augmented Generation) hiệu năng cao, bao\ngồm quy trình phân mảnh văn bản (chunking), tạo vector nhúng (embeddings) và truy xuất lai (hybrid\nsearch).",
+      "page_number": 1,
+      "name": "hybrid search"
+    },
+    {
+      "source_quote": "Phát triển các luồng xử lý đa tác nhân (AI Agents), tích hợp công cụ (function calling / tool use) và\nquản lý bộ nhớ ngữ cảnh cho các tác vụ tự động hóa phức tạp.",
+      "page_number": 1,
+      "name": "function calling / tool use"
+    },
+    {
+      "source_quote": "Phát triển các luồng xử lý đa tác nhân (AI Agents), tích hợp công cụ (function calling / tool use) và\nquản lý bộ nhớ ngữ cảnh cho các tác vụ tự động hóa phức tạp.",
+      "page_number": 1,
+      "name": "quản lý bộ nhớ ngữ cảnh"
+    },
+    {
+      "source_quote": "Thực hiện kỹ thuật thiết kế câu lệnh (Prompt Engineering), tinh chỉnh mô hình (SFT, LoRA/QLoRA,\nDPO) trên các mô hình mã nguồn mở và thương mại để tối ưu hóa chất lượng đầu ra theo miền dữ\nliệu riêng.",
+      "page_number": 1,
+      "name": "Prompt Engineering"
+    },
+    {
+      "source_quote": "Thực hiện kỹ thuật thiết kế câu lệnh (Prompt Engineering), tinh chỉnh mô hình (SFT, LoRA/QLoRA,\nDPO) trên các mô hình mã nguồn mở và thương mại để tối ưu hóa chất lượng đầu ra theo miền dữ\nliệu riêng.",
+      "page_number": 1,
+      "name": "SFT"
+    },
+    {
+      "source_quote": "Thực hiện kỹ thuật thiết kế câu lệnh (Prompt Engineering), tinh chỉnh mô hình (SFT, LoRA/QLoRA,\nDPO) trên các mô hình mã nguồn mở và thương mại để tối ưu hóa chất lượng đầu ra theo miền dữ\nliệu riêng.",
+      "page_number": 1,
+      "name": "LoRA/QLoRA"
+    },
+    {
+      "source_quote": "Thực hiện kỹ thuật thiết kế câu lệnh (Prompt Engineering), tinh chỉnh mô hình (SFT, LoRA/QLoRA,\nDPO) trên các mô hình mã nguồn mở và thương mại để tối ưu hóa chất lượng đầu ra theo miền dữ\nliệu riêng.",
+      "page_number": 1,
+      "name": "DPO"
+    },
+    {
+      "source_quote": "Xây dựng bộ tiêu chuẩn và quy trình đánh giá tự động (LLM-as-a-Judge, RAGAS) để đo lường độ\nchính xác, giảm thiểu ảo giác (hallucination) và kiểm soát an toàn nội dung (guardrails).",
+      "page_number": 1,
+      "name": "LLM-as-a-Judge"
+    },
+    {
+      "source_quote": "Xây dựng bộ tiêu chuẩn và quy trình đánh giá tự động (LLM-as-a-Judge, RAGAS) để đo lường độ\nchính xác, giảm thiểu ảo giác (hallucination) và kiểm soát an toàn nội dung (guardrails).",
+      "page_number": 1,
+      "name": "RAGAS"
+    },
+    {
+      "source_quote": "Xây dựng bộ tiêu chuẩn và quy trình đánh giá tự động (LLM-as-a-Judge, RAGAS) để đo lường độ\nchính xác, giảm thiểu ảo giác (hallucination) và kiểm soát an toàn nội dung (guardrails).",
+      "page_number": 1,
+      "name": "hallucination"
+    },
+    {
+      "source_quote": "Xây dựng bộ tiêu chuẩn và quy trình đánh giá tự động (LLM-as-a-Judge, RAGAS) để đo lường độ\nchính xác, giảm thiểu ảo giác (hallucination) và kiểm soát an toàn nội dung (guardrails).",
+      "page_number": 1,
+      "name": "guardrails"
+    },
+    {
+      "source_quote": "Tối ưu hóa tốc độ phản hồi (TTFT, throughput) và chi phí vận hành thông qua các kỹ thuật lượng tử\nhóa (quantization), bộ nhớ đệm ngữ nghĩa (semantic caching) và inference engines (vLLM, TGI).",
+      "page_number": 1,
+      "name": "TTFT"
+    },
+    {
+      "source_quote": "Tối ưu hóa tốc độ phản hồi (TTFT, throughput) và chi phí vận hành thông qua các kỹ thuật lượng tử\nhóa (quantization), bộ nhớ đệm ngữ nghĩa (semantic caching) và inference engines (vLLM, TGI).",
+      "page_number": 1,
+      "name": "throughput"
+    },
+    {
+      "source_quote": "Tối ưu hóa tốc độ phản hồi (TTFT, throughput) và chi phí vận hành thông qua các kỹ thuật lượng tử\nhóa (quantization), bộ nhớ đệm ngữ nghĩa (semantic caching) và inference engines (vLLM, TGI).",
+      "page_number": 1,
+      "name": "quantization"
+    },
+    {
+      "source_quote": "Tối ưu hóa tốc độ phản hồi (TTFT, throughput) và chi phí vận hành thông qua các kỹ thuật lượng tử\nhóa (quantization), bộ nhớ đệm ngữ nghĩa (semantic caching) và inference engines (vLLM, TGI).",
+      "page_number": 1,
+      "name": "semantic caching"
+    },
+    {
+      "source_quote": "Tối ưu hóa tốc độ phản hồi (TTFT, throughput) và chi phí vận hành thông qua các kỹ thuật lượng tử\nhóa (quantization), bộ nhớ đệm ngữ nghĩa (semantic caching) và inference engines (vLLM, TGI).",
+      "page_number": 1,
+      "name": "vLLM"
+    },
+    {
+      "source_quote": "Tối ưu hóa tốc độ phản hồi (TTFT, throughput) và chi phí vận hành thông qua các kỹ thuật lượng tử\nhóa (quantization), bộ nhớ đệm ngữ nghĩa (semantic caching) và inference engines (vLLM, TGI).",
+      "page_number": 1,
+      "name": "TGI"
+    },
+    {
+      "source_quote": "Tư duy phân tích sắc bén, nhạy bén với các tiến bộ mới trong lĩnh vực Generative AI và có khả năng\nđánh giá tính khả thi kỹ thuật nhanh chóng.",
+      "page_number": 1,
+      "name": "Generative AI"
+    }
+  ],
+  "experience_requirements": [],
+  "education_requirements": [],
+  "certification_requirements": [],
+  "language_requirements": []
+}

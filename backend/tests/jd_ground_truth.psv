@@ -1,0 +1,46 @@
+jd|level|category|facts|relationship|source
+1|required|education|Đại học trở lên;Khoa học Máy tính;Trí tuệ Nhân tạo;Toán Tin;Khoa học Dữ liệu;ngành liên quan|one listed or related major|S12
+1|required|experience|phát triển và triển khai mô hình ML/DL vào sản phẩm thực tế||S13
+1|required|skill|Python;PyTorch;TensorFlow;Scikit-learn;Pandas;NumPy|libraries are examples|S14
+1|required|skill|xác suất thống kê;đại số tuyến tính;tối ưu hóa;cấu trúc dữ liệu và giải thuật||S15
+1|required|experience|SQL;NoSQL;Git;Docker||S16
+1|required|language|đọc hiểu tài liệu nghiên cứu tiếng Anh tốt||S18
+1|required|skill|giải quyết vấn đề độc lập;hợp tác||S18
+1|preferred|experience|AWS;GCP;Azure;Kubernetes;Airflow|cloud alternatives and orchestration examples|S20
+1|preferred|skill|ONNX;TensorRT;quantization|inference optimization examples|S21
+1|preferred|experience|thi Khoa học dữ liệu (Kaggle);đóng góp mã nguồn mở|either|S22
+2|required|skill|Python||S11
+2|required|experience|backend/API bất đồng bộ;FastAPI;AsyncIO|framework examples|S11
+2|required|experience|LangChain;LlamaIndex;LangGraph;pipeline tùy chỉnh qua API|frameworks or custom pipeline|S12
+2|required|skill|Transformer;Attention;embedding;Qdrant;Milvus;Pinecone;pgvector|vector database examples|S13
+2|required|experience|xử lý dữ liệu đa định dạng cho tìm kiếm và hỏi đáp;PDF;bảng biểu;tài liệu nội bộ|format examples|S14
+2|required|skill|tư duy phân tích;theo sát tiến bộ Generative AI;đánh giá tính khả thi kỹ thuật nhanh||S15
+2|preferred|experience|fine-tuning LLM;fine-tuning mô hình đa phương thức|either|S18
+2|preferred|skill|LangSmith;Langfuse;Arize Phoenix|monitoring examples|S19
+2|preferred|skill|phòng chống Prompt Injection;phòng chống rò rỉ PII||S20
+3|required|education|tốt nghiệp;Khoa học Máy tính;Kỹ thuật Điện tử Viễn thông;Cơ điện tử;ngành liên quan|one major, degree level unspecified|S11
+3|required|skill|Python;C++||S12
+3|required|experience|OpenCV;PyTorch;Torchvision;Ultralytics;MMDetection;MMSegmentation||S13
+3|required|skill|YOLO;ResNet;Swin Transformer;SAM;CLIP;mAP;IoU;MOTA||S14
+3|required|experience|ánh sáng yếu;góc quay biến đổi;che khuất;mất cân bằng lớp||S15
+3|preferred|experience|NVIDIA Jetson;Qualcomm;camera thông minh|embedded deployment examples|S18
+3|preferred|skill|Stereo Vision;Depth Estimation;Point Cloud;SLAM;Diffusion Models|3D vision or image generation|S19
+3|preferred|skill|pipeline video đa luồng;NVIDIA DeepStream;GStreamer|either tool|S20
+4|required|experience|DevOps;Cloud Infrastructure;MLOps;hệ thống dữ liệu và học máy quy mô lớn|any area at scale|S11
+4|required|skill|Python;Bash;Infrastructure as Code;Terraform;Ansible|IaC examples are alternatives|S12
+4|required|experience|Docker;Kubernetes;AWS;GCP;Azure|at least one major cloud|S13
+4|required|skill|vòng đời ML/DL;thách thức đưa mô hình vào vận hành||S14
+4|required|skill|xử lý sự cố hệ thống phân tán;tư duy tự động hóa;bảo mật hạ tầng;ổn định hạ tầng||S15
+4|preferred|experience|quản trị cụm GPU NVIDIA;CUDA;NCCL;NVLink;huấn luyện phân tán đa nút||S18
+4|preferred|skill|Apache Airflow;Kubeflow;Argo Workflows;Ray|orchestration examples|S19
+4|preferred|certification|AWS Certified Machine Learning;Solutions Architect;CKA|cloud certification examples|S20
+5|required|education|Thạc sĩ;Tiến sĩ;Trí tuệ Nhân tạo;Học máy;Khoa học Máy tính;Toán ứng dụng;kinh nghiệm nghiên cứu ứng dụng tương đương|degree in one major OR equivalent applied research experience|S11
+5|required|skill|nền tảng toán học;lý thuyết học sâu;tối ưu hóa phi tuyến;mô hình xác suất||S12
+5|required|skill|Python;PyTorch|expert programming|S13
+5|required|skill|mã sạch;mô-đun hóa;tối ưu hóa mức thấp||S14
+5|preferred|skill|custom CUDA kernels;custom Triton kernels|explicit advantage in section 3|S14
+5|required|experience|sản phẩm AI lõi đã triển khai;dự án mã nguồn mở có tầm ảnh hưởng;công bố khoa học|any proof of research|S15
+5|required|skill|tư duy phản biện độc lập;truyền đạt khái niệm phức tạp cho kỹ thuật và lãnh đạo||S16
+5|preferred|experience|bài báo AI/ML hạng A/A*|conference or journal|S19
+5|preferred|experience|huấn luyện Foundation Models;Reinforcement Learning;RLHF;GRPO;AI đa phương thức|alternative areas|S20
+5|preferred|experience|dẫn dắt nhóm nghiên cứu;thứ hạng cao giải thưởng AI quốc tế|either|S21

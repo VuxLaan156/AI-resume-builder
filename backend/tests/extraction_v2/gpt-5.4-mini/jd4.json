@@ -1,0 +1,143 @@
+{
+  "title": "MLOps & AI Infrastructure Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI HẠ TẦNG & VẬN HÀNH AI\nMLOps & AI Infrastructure Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Platform / AI Infrastructure]\nCấp bậc\nMiddle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Hybrid]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Head of Platform / VP Eng]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "Thành thạo Python, Bash scripting và các công cụ hạ tầng dưới dạng mã (Infrastructure as Code) như\nTerraform hoặc Ansible.",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Thành thạo Python, Bash scripting và các công cụ hạ tầng dưới dạng mã (Infrastructure as Code) như\nTerraform hoặc Ansible.",
+      "page_number": 1,
+      "name": "Bash scripting"
+    },
+    {
+      "source_quote": "Thành thạo Python, Bash scripting và các công cụ hạ tầng dưới dạng mã (Infrastructure as Code) như\nTerraform hoặc Ansible.",
+      "page_number": 1,
+      "name": "Terraform"
+    },
+    {
+      "source_quote": "Thành thạo Python, Bash scripting và các công cụ hạ tầng dưới dạng mã (Infrastructure as Code) như\nTerraform hoặc Ansible.",
+      "page_number": 1,
+      "name": "Ansible"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế sâu rộng với Docker, Kubernetes và ít nhất một nền tảng đám mây lớn (AWS,\nGCP hoặc Azure).",
+      "page_number": 1,
+      "name": "Docker"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế sâu rộng với Docker, Kubernetes và ít nhất một nền tảng đám mây lớn (AWS,\nGCP hoặc Azure).",
+      "page_number": 1,
+      "name": "Kubernetes"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nCó kinh nghiệm vững vàng trong lĩnh vực DevOps, Cloud Infrastructure hoặc MLOps cho các hệ thống\ndữ liệu và học máy quy mô lớn.",
+      "page_number": 1,
+      "name": "DevOps"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nCó kinh nghiệm vững vàng trong lĩnh vực DevOps, Cloud Infrastructure hoặc MLOps cho các hệ thống\ndữ liệu và học máy quy mô lớn.",
+      "page_number": 1,
+      "name": "Cloud Infrastructure"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nCó kinh nghiệm vững vàng trong lĩnh vực DevOps, Cloud Infrastructure hoặc MLOps cho các hệ thống\ndữ liệu và học máy quy mô lớn.",
+      "page_number": 1,
+      "name": "MLOps"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nCó kinh nghiệm vững vàng trong lĩnh vực DevOps, Cloud Infrastructure hoặc MLOps cho các hệ thống\ndữ liệu và học máy quy mô lớn.",
+      "page_number": 1,
+      "name": "machine learning"
+    },
+    {
+      "source_quote": "Hiểu biết rõ về vòng đời phát triển mô hình Machine Learning / Deep Learning và các thách thức khi\nđưa mô hình vào vận hành thực tế.",
+      "page_number": 1,
+      "name": "Deep Learning"
+    },
+    {
+      "source_quote": "Kỹ năng xử lý sự cố hệ thống phân tán tốt, tư duy tự động hóa và chú trọng đến tính bảo mật, ổn định\ncủa hạ tầng.",
+      "page_number": 1,
+      "name": "xử lý sự cố hệ thống phân tán"
+    },
+    {
+      "source_quote": "Kỹ năng xử lý sự cố hệ thống phân tán tốt, tư duy tự động hóa và chú trọng đến tính bảo mật, ổn định\ncủa hạ tầng.",
+      "page_number": 1,
+      "name": "tư duy tự động hóa"
+    },
+    {
+      "source_quote": "Kỹ năng xử lý sự cố hệ thống phân tán tốt, tư duy tự động hóa và chú trọng đến tính bảo mật, ổn định\ncủa hạ tầng.",
+      "page_number": 1,
+      "name": "tính bảo mật"
+    },
+    {
+      "source_quote": "Kỹ năng xử lý sự cố hệ thống phân tán tốt, tư duy tự động hóa và chú trọng đến tính bảo mật, ổn định\ncủa hạ tầng.",
+      "page_number": 1,
+      "name": "ổn định của hạ tầng"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm quản trị cụm GPU NVIDIA (CUDA, NCCL, NVLink) và huấn luyện phân tán đa nút\n(multi-node distributed training).",
+      "page_number": 2,
+      "name": "quản trị cụm GPU NVIDIA (CUDA, NCCL, NVLink)"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm quản trị cụm GPU NVIDIA (CUDA, NCCL, NVLink) và huấn luyện phân tán đa nút\n(multi-node distributed training).",
+      "page_number": 2,
+      "name": "huấn luyện phân tán đa nút (multi-node distributed training)"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ điều phối luồng dữ liệu như Apache Airflow, Kubeflow, Argo Workflows\nhoặc Ray.",
+      "page_number": 2,
+      "name": "Apache Airflow"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ điều phối luồng dữ liệu như Apache Airflow, Kubeflow, Argo Workflows\nhoặc Ray.",
+      "page_number": 2,
+      "name": "Kubeflow"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ điều phối luồng dữ liệu như Apache Airflow, Kubeflow, Argo Workflows\nhoặc Ray.",
+      "page_number": 2,
+      "name": "Argo Workflows"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ điều phối luồng dữ liệu như Apache Airflow, Kubeflow, Argo Workflows\nhoặc Ray.",
+      "page_number": 2,
+      "name": "Ray"
+    },
+    {
+      "source_quote": "Có chứng chỉ chuyên môn về Cloud (AWS Certified Machine Learning / Solutions Architect, CKA).",
+      "page_number": 2,
+      "name": "AWS Certified Machine Learning"
+    },
+    {
+      "source_quote": "Có chứng chỉ chuyên môn về Cloud (AWS Certified Machine Learning / Solutions Architect, CKA).",
+      "page_number": 2,
+      "name": "Solutions Architect"
+    },
+    {
+      "source_quote": "Có chứng chỉ chuyên môn về Cloud (AWS Certified Machine Learning / Solutions Architect, CKA).",
+      "page_number": 2,
+      "name": "CKA"
+    }
+  ],
+  "unspecified_skills": [],
+  "experience_requirements": [],
+  "education_requirements": [],
+  "certification_requirements": [
+    {
+      "source_quote": "Có chứng chỉ chuyên môn về Cloud (AWS Certified Machine Learning / Solutions Architect, CKA).",
+      "page_number": 2,
+      "text": "chứng chỉ chuyên môn về Cloud (AWS Certified Machine Learning / Solutions Architect, CKA)",
+      "level": "preferred"
+    }
+  ],
+  "language_requirements": []
+}
