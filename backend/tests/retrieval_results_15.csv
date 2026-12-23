@@ -1,0 +1,41 @@
+jd,topic,method,first_rank,found,total,recall_at_5,rr_at_5,latency_ms,top1,top2,top3,top4,top5,missed
+1,skills,BM25+,4,1,2,0.5,0.25,3.375,JD1-C1,JD1-C6,JD4-C20,JD1-C3,JD5-C22,SQL/NoSQL
+1,skills,Semantic,,0,2,0.0,0,32.058,JD2-C10,JD5-C25,JD4-C20,JD1-C1,JD2-C8,"PyTorch, TensorFlow, Scikit-learn | SQL/NoSQL"
+1,skills,Hybrid,3,1,2,0.5,0.333333,35.488,JD1-C1,JD4-C20,JD1-C3,JD4-C18,JD2-C10,SQL/NoSQL
+1,skills,Hybrid + rerank,1,2,2,1.0,1.0,17565.144,JD1-C4,JD1-C3,JD1-C1,JD4-C20,JD2-C10,
+1,requirements,BM25+,2,2,2,1.0,0.5,3.1,JD1-C6,JD1-C3,JD1-C1,JD4-C20,JD5-C22,
+1,requirements,Semantic,,0,2,0.0,0,32.274,JD1-C1,JD1-C2,JD4-C20,JD4-C18,JD5-C25,Tốt nghiệp Đại học trở lên | phát triển và triển khai các mô hình
+1,requirements,Hybrid,4,2,2,1.0,0.25,35.432,JD1-C1,JD4-C20,JD4-C18,JD1-C3,JD1-C2,
+1,requirements,Hybrid + rerank,2,2,2,1.0,0.5,9803.212,JD1-C1,JD1-C3,JD1-C2,JD5-C26,JD4-C20,
+2,skills,BM25+,1,2,2,1.0,1.0,1.724,JD2-C10,JD2-C9,JD2-C7,JD2-C11,JD1-C4,
+2,skills,Semantic,2,1,2,0.5,0.5,10.496,JD2-C7,JD2-C10,JD1-C2,JD4-C20,JD1-C1,"LangChain, LlamaIndex"
+2,skills,Hybrid,1,1,2,0.5,1.0,12.254,JD2-C10,JD2-C7,JD4-C20,JD2-C8,JD1-C1,"LangChain, LlamaIndex"
+2,skills,Hybrid + rerank,1,2,2,1.0,1.0,13004.855,JD2-C10,JD2-C7,JD2-C9,JD2-C11,JD2-C8,
+2,requirements,BM25+,2,2,2,1.0,0.5,3.177,JD2-C7,JD2-C10,JD2-C11,JD5-C22,JD2-C9,
+2,requirements,Semantic,5,1,2,0.5,0.2,30.318,JD2-C7,JD1-C1,JD1-C2,JD4-C17,JD2-C10,backend/API bất đồng bộ
+2,requirements,Hybrid,2,1,2,0.5,0.5,33.546,JD2-C7,JD2-C10,JD4-C17,JD5-C22,JD5-C25,backend/API bất đồng bộ
+2,requirements,Hybrid + rerank,2,2,2,1.0,0.5,17737.433,JD2-C11,JD2-C10,JD2-C7,JD2-C9,JD2-C8,
+3,skills,BM25+,3,2,2,1.0,0.333333,3.109,JD3-C12,JD3-C16,JD3-C15,JD4-C18,JD3-C14,
+3,skills,Semantic,2,1,2,0.5,0.5,29.967,JD3-C12,JD3-C15,JD3-C16,JD3-C13,JD2-C10,"OpenCV, PyTorch, Torchvision"
+3,skills,Hybrid,3,1,2,0.5,0.333333,33.131,JD3-C12,JD3-C16,JD3-C15,JD3-C13,JD1-C2,"OpenCV, PyTorch, Torchvision"
+3,skills,Hybrid + rerank,1,1,2,0.5,1.0,14489.959,JD3-C15,JD3-C16,JD3-C12,JD3-C13,JD1-C4,"OpenCV, PyTorch, Torchvision"
+3,requirements,BM25+,1,2,2,1.0,1.0,3.176,JD3-C14,JD3-C15,JD3-C12,JD3-C16,JD1-C3,
+3,requirements,Semantic,1,1,2,0.5,1.0,30.895,JD3-C15,JD3-C12,JD3-C16,JD3-C13,JD2-C10,"Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông"
+3,requirements,Hybrid,1,2,2,1.0,1.0,34.125,JD3-C15,JD3-C12,JD3-C16,JD3-C14,JD5-C24,
+3,requirements,Hybrid + rerank,1,2,2,1.0,1.0,16788.616,JD3-C15,JD3-C14,JD3-C12,JD3-C16,JD3-C13,
+4,skills,BM25+,1,2,2,1.0,1.0,3.208,JD4-C19,JD4-C17,JD4-C20,JD4-C21,JD5-C22,
+4,skills,Semantic,,0,2,0.0,0,32.799,JD4-C17,JD4-C18,JD1-C2,JD2-C8,JD5-C25,"Terraform hoặc Ansible | Prometheus, Grafana, OpenTelemetry"
+4,skills,Hybrid,4,2,2,1.0,0.25,36.064,JD4-C17,JD4-C18,JD2-C8,JD4-C19,JD4-C20,
+4,skills,Hybrid + rerank,1,2,2,1.0,1.0,17699.517,JD4-C19,JD4-C20,JD4-C17,JD4-C18,JD2-C10,
+4,requirements,BM25+,5,2,2,1.0,0.2,3.263,JD4-C18,JD4-C21,JD4-C17,JD4-C20,JD4-C19,
+4,requirements,Semantic,,0,2,0.0,0,34.617,JD4-C20,JD4-C18,JD4-C17,JD3-C16,JD1-C1,"DevOps, Cloud Infrastructure hoặc MLOps | Docker, Kubernetes và ít nhất một nền tảng đám mây"
+4,requirements,Hybrid,,0,2,0.0,0,37.934,JD4-C18,JD4-C20,JD4-C17,JD4-C21,JD3-C16,"DevOps, Cloud Infrastructure hoặc MLOps | Docker, Kubernetes và ít nhất một nền tảng đám mây"
+4,requirements,Hybrid + rerank,4,2,2,1.0,0.25,17998.866,JD4-C21,JD4-C17,JD4-C20,JD4-C19,JD4-C18,
+5,skills,BM25+,3,2,2,1.0,0.333333,3.158,JD5-C22,JD5-C25,JD5-C24,JD5-C26,JD1-C5,
+5,skills,Semantic,,0,2,0.0,0,29.396,JD5-C22,JD1-C2,JD5-C25,JD1-C1,JD2-C10,tối ưu hóa phi tuyến | Python và PyTorch
+5,skills,Hybrid,,0,2,0.0,0,32.607,JD5-C22,JD5-C25,JD1-C1,JD2-C8,JD5-C26,tối ưu hóa phi tuyến | Python và PyTorch
+5,skills,Hybrid + rerank,,0,2,0.0,0,17580.602,JD5-C22,JD5-C26,JD5-C25,JD1-C5,JD1-C1,tối ưu hóa phi tuyến | Python và PyTorch
+5,requirements,BM25+,3,1,3,0.333333,0.333333,3.144,JD5-C22,JD5-C26,JD5-C25,JD4-C17,JD4-C18,Bằng Thạc sĩ hoặc Tiến sĩ | kinh nghiệm nghiên cứu ứng dụng tương đương
+5,requirements,Semantic,2,3,3,1.0,0.5,29.946,JD5-C22,JD5-C25,JD5-C26,JD4-C18,JD5-C24,
+5,requirements,Hybrid,3,1,3,0.333333,0.333333,33.143,JD5-C22,JD5-C26,JD5-C25,JD4-C18,JD4-C17,Bằng Thạc sĩ hoặc Tiến sĩ | kinh nghiệm nghiên cứu ứng dụng tương đương
+5,requirements,Hybrid + rerank,2,1,3,0.333333,0.5,17687.297,JD5-C26,JD5-C25,JD5-C22,JD2-C7,JD4-C18,Bằng Thạc sĩ hoặc Tiến sĩ | kinh nghiệm nghiên cứu ứng dụng tương đương
