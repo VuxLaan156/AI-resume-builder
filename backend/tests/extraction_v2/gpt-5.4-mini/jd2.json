@@ -1,0 +1,111 @@
+{
+  "title": "Generative AI & LLM Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI SẢN PHẨM AI TẠO SINH\nGenerative AI & LLM Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Phòng Generative AI / R&D]\nCấp bậc\nMiddle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Remote]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Head of AI / Tech Lead]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nThành thạo Python và có kinh nghiệm xây dựng dịch vụ backend/API bất đồng bộ (FastAPI, AsyncIO).",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nThành thạo Python và có kinh nghiệm xây dựng dịch vụ backend/API bất đồng bộ (FastAPI, AsyncIO).",
+      "page_number": 1,
+      "name": "backend/API bất đồng bộ (FastAPI, AsyncIO)"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "LangChain"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "LlamaIndex"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "LangGraph"
+    },
+    {
+      "source_quote": "Có kinh nghiệm thực tiễn với các framework phát triển ứng dụng LLM như LangChain, LlamaIndex,\nLangGraph hoặc xây dựng pipeline tùy chỉnh trực tiếp qua API.",
+      "page_number": 1,
+      "name": "xây dựng pipeline tùy chỉnh trực tiếp qua API"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "kiến trúc Transformer"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "cơ chế Attention"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "các kỹ thuật embedding"
+    },
+    {
+      "source_quote": "Hiểu sâu về cơ chế hoạt động của kiến trúc Transformer, cơ chế Attention, các kỹ thuật embedding và\ncơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector).",
+      "page_number": 1,
+      "name": "cơ sở dữ liệu vector (Qdrant, Milvus, Pinecone, pgvector)"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý dữ liệu đa định dạng (PDF, bảng biểu, tài liệu nội bộ) phục vụ bài toán tìm kiếm\nvà hỏi đáp tri thức.",
+      "page_number": 1,
+      "name": "xử lý dữ liệu đa định dạng (PDF, bảng biểu, tài liệu nội bộ) phục vụ bài toán tìm kiếm và hỏi đáp tri thức"
+    },
+    {
+      "source_quote": "Tư duy phân tích sắc bén, nhạy bén với các tiến bộ mới trong lĩnh vực Generative AI và có khả năng\nđánh giá tính khả thi kỹ thuật nhanh chóng.",
+      "page_number": 1,
+      "name": "Tư duy phân tích sắc bén"
+    },
+    {
+      "source_quote": "Tư duy phân tích sắc bén, nhạy bén với các tiến bộ mới trong lĩnh vực Generative AI và có khả năng\nđánh giá tính khả thi kỹ thuật nhanh chóng.",
+      "page_number": 1,
+      "name": "nhạy bén với các tiến bộ mới trong lĩnh vực Generative AI"
+    },
+    {
+      "source_quote": "Tư duy phân tích sắc bén, nhạy bén với các tiến bộ mới trong lĩnh vực Generative AI và có khả năng\nđánh giá tính khả thi kỹ thuật nhanh chóng.",
+      "page_number": 1,
+      "name": "khả năng đánh giá tính khả thi kỹ thuật nhanh chóng"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm fine-tuning các mô hình ngôn ngữ lớn hoặc mô hình đa phương thức (Multimodal\nLLMs, VLM, ASR/TTS).",
+      "page_number": 2,
+      "name": "fine-tuning các mô hình ngôn ngữ lớn hoặc mô hình đa phương thức (Multimodal LLMs, VLM, ASR/TTS)"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ giám sát và truy vết LLM như LangSmith, Langfuse hoặc Arize Phoenix.",
+      "page_number": 2,
+      "name": "LangSmith"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ giám sát và truy vết LLM như LangSmith, Langfuse hoặc Arize Phoenix.",
+      "page_number": 2,
+      "name": "Langfuse"
+    },
+    {
+      "source_quote": "Quen thuộc với các công cụ giám sát và truy vết LLM như LangSmith, Langfuse hoặc Arize Phoenix.",
+      "page_number": 2,
+      "name": "Arize Phoenix"
+    },
+    {
+      "source_quote": "Hiểu biết về bảo mật ứng dụng AI (phòng chống Prompt Injection, rò rỉ dữ liệu PII).",
+      "page_number": 2,
+      "name": "bảo mật ứng dụng AI (phòng chống Prompt Injection, rò rỉ dữ liệu PII)"
+    }
+  ],
+  "unspecified_skills": [],
+  "experience_requirements": [],
+  "education_requirements": [],
+  "certification_requirements": [],
+  "language_requirements": []
+}

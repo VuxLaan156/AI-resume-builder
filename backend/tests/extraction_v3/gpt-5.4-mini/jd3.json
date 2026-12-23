@@ -1,0 +1,202 @@
+{
+  "title": "Computer Vision Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI THỊ GIÁC MÁY TÍNH & XỬ LÝ HÌNH ẢNH\nComputer Vision Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Phòng Computer Vision / AI Lab]\nCấp bậc\nJunior / Middle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Onsite]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Computer Vision Lead]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "Thành thạo Python và có kiến thức tốt về C++ phục vụ tối ưu hóa hiệu năng xử lý hình ảnh.",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Thành thạo Python và có kiến thức tốt về C++ phục vụ tối ưu hóa hiệu năng xử lý hình ảnh.",
+      "page_number": 1,
+      "name": "C++"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "OpenCV"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "PyTorch"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "Torchvision"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "Ultralytics"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "MMDetection/MMSegmentation"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "YOLO series"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "ResNet"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "Swin Transformer"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "SAM"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "CLIP"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "mAP"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "IoU"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "MOTA"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc\nquay biến đổi, che khuất và mất cân bằng lớp.",
+      "page_number": 1,
+      "name": "xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc quay biến đổi, che khuất và mất cân bằng lớp"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "NVIDIA Jetson"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "Qualcomm"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "các thiết bị camera thông minh"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM)"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "mô hình tạo sinh hình ảnh (Diffusion Models)"
+    },
+    {
+      "source_quote": "Quen thuộc với việc xây dựng pipeline xử lý video đa luồng với NVIDIA DeepStream hoặc GStreamer.",
+      "page_number": 2,
+      "name": "xây dựng pipeline xử lý video đa luồng với NVIDIA DeepStream hoặc GStreamer"
+    }
+  ],
+  "unspecified_skills": [
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi đang tìm kiếm một Computer Vision Engineer đam mê lĩnh vực xử lý ảnh và video để nghiên\ncứu, phát triển các giải pháp thị giác máy tính thời gian thực.",
+      "page_number": 1,
+      "name": "xử lý ảnh và video"
+    },
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi đang tìm kiếm một Computer Vision Engineer đam mê lĩnh vực xử lý ảnh và video để nghiên\ncứu, phát triển các giải pháp thị giác máy tính thời gian thực.",
+      "page_number": 1,
+      "name": "giải pháp thị giác máy tính thời gian thực"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "nhận diện đối tượng"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "phân vùng ảnh"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "nhận dạng ký tự quang học (OCR)"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "theo dõi chuyển động"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices)"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nTốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành\nliên quan.",
+      "page_number": 1,
+      "name": "Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành liên quan"
+    }
+  ],
+  "experience_requirements": [
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "text": "Có kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision, Ultralytics, MMDetection/MMSegmentation.",
+      "level": "required",
+      "area": "thị giác máy tính và học sâu",
+      "min_years": null,
+      "max_years": null
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc\nquay biến đổi, che khuất và mất cân bằng lớp.",
+      "page_number": 1,
+      "text": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc quay biến đổi, che khuất và mất cân bằng lớp.",
+      "level": "required",
+      "area": "dữ liệu hình ảnh",
+      "min_years": null,
+      "max_years": null
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "text": "Có kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị camera thông minh.",
+      "level": "preferred",
+      "area": "triển khai trên các nền tảng nhúng",
+      "min_years": null,
+      "max_years": null
+    }
+  ],
+  "education_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nTốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành\nliên quan.",
+      "page_number": 1,
+      "text": "Tốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành liên quan.",
+      "level": "required"
+    }
+  ],
+  "certification_requirements": [],
+  "language_requirements": []
+}

@@ -1,0 +1,349 @@
+{
+  "title": "Computer Vision Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI THỊ GIÁC MÁY TÍNH & XỬ LÝ HÌNH ẢNH\nComputer Vision Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Tổ chức]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[Phòng Computer Vision / AI Lab]\nCấp bậc\nJunior / Middle / Senior\nĐịa điểm\n[Hà Nội / TP.HCM / Onsite]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Computer Vision Lead]\nMức lương\n[Thỏa thuận theo năng lực]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "Thành thạo Python và có kiến thức tốt về C++ phục vụ tối ưu hóa hiệu năng xử lý hình ảnh.",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Thành thạo Python và có kiến thức tốt về C++ phục vụ tối ưu hóa hiệu năng xử lý hình ảnh.",
+      "page_number": 1,
+      "name": "C++"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "OpenCV"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "PyTorch"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "Torchvision"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "Ultralytics"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "MMDetection"
+    },
+    {
+      "source_quote": "Kinh nghiệm thực tế với các thư viện thị giác máy tính và học sâu: OpenCV, PyTorch, Torchvision,\nUltralytics, MMDetection/MMSegmentation.",
+      "page_number": 1,
+      "name": "MMSegmentation"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "YOLO series"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "ResNet"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "Swin Transformer"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "SAM"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "CLIP"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "mAP"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "IoU"
+    },
+    {
+      "source_quote": "Hiểu vững các kiến trúc mạng hiện đại trong Computer Vision (YOLO series, ResNet, Swin\nTransformer, SAM, CLIP) và các chỉ số đánh giá (mAP, IoU, MOTA).",
+      "page_number": 1,
+      "name": "MOTA"
+    },
+    {
+      "source_quote": "Xây dựng quy trình thu thập, gán nhãn (data annotation), tăng cường dữ liệu (data augmentation) và\nkiểm soát chất lượng tập dữ liệu hình ảnh/video quy mô lớn.",
+      "page_number": 1,
+      "name": "data annotation"
+    },
+    {
+      "source_quote": "Xây dựng quy trình thu thập, gán nhãn (data annotation), tăng cường dữ liệu (data augmentation) và\nkiểm soát chất lượng tập dữ liệu hình ảnh/video quy mô lớn.",
+      "page_number": 1,
+      "name": "data augmentation"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "pruning"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "quantization"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "TensorRT"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "ONNX Runtime"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "OpenVINO"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "DeepStream"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "RTSP"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "WebRTC"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "GStreamer"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "NVIDIA Jetson"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "Qualcomm"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó kinh nghiệm triển khai trên các nền tảng nhúng như NVIDIA Jetson, Qualcomm hoặc các thiết bị\ncamera thông minh.",
+      "page_number": 2,
+      "name": "camera thông minh"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Stereo Vision"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Depth Estimation"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Point Cloud"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "SLAM"
+    },
+    {
+      "source_quote": "Hiểu biết về thị giác 3D (Stereo Vision, Depth Estimation, Point Cloud, SLAM) hoặc mô hình tạo sinh\nhình ảnh (Diffusion Models).",
+      "page_number": 2,
+      "name": "Diffusion Models"
+    },
+    {
+      "source_quote": "Quen thuộc với việc xây dựng pipeline xử lý video đa luồng với NVIDIA DeepStream hoặc GStreamer.",
+      "page_number": 2,
+      "name": "pipeline xử lý video đa luồng"
+    }
+  ],
+  "unspecified_skills": [
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi đang tìm kiếm một Computer Vision Engineer đam mê lĩnh vực xử lý ảnh và video để nghiên\ncứu, phát triển các giải pháp thị giác máy tính thời gian thực.",
+      "page_number": 1,
+      "name": "thị giác máy tính"
+    },
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi đang tìm kiếm một Computer Vision Engineer đam mê lĩnh vực xử lý ảnh và video để nghiên\ncứu, phát triển các giải pháp thị giác máy tính thời gian thực.",
+      "page_number": 1,
+      "name": "xử lý ảnh"
+    },
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi đang tìm kiếm một Computer Vision Engineer đam mê lĩnh vực xử lý ảnh và video để nghiên\ncứu, phát triển các giải pháp thị giác máy tính thời gian thực.",
+      "page_number": 1,
+      "name": "video"
+    },
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi đang tìm kiếm một Computer Vision Engineer đam mê lĩnh vực xử lý ảnh và video để nghiên\ncứu, phát triển các giải pháp thị giác máy tính thời gian thực.",
+      "page_number": 1,
+      "name": "thị giác máy tính thời gian thực"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "nhận diện đối tượng"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "phân vùng ảnh"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "nhận dạng ký tự quang học (OCR)"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "theo dõi chuyển động"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "phân tích luồng video"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "hệ thống máy chủ"
+    },
+    {
+      "source_quote": "Bạn sẽ trực tiếp tham gia giải quyết các bài\ntoán như nhận diện đối tượng, phân vùng ảnh, nhận dạng ký tự quang học (OCR), theo dõi chuyển động\nvà phân tích luồng video trên cả hệ thống máy chủ lẫn thiết bị biên (Edge devices).",
+      "page_number": 1,
+      "name": "thiết bị biên (Edge devices)"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Computer Vision"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Face/Object Recognition"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "OCR"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Pose Estimation"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, thiết kế và huấn luyện các mô hình Thị giác máy tính (Object Detection, Image\nSegmentation, Face/Object Recognition, OCR, Pose Estimation, Object Tracking).",
+      "page_number": 1,
+      "name": "Object Tracking"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "mạng nơ-ron"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "CNN"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "Vision Transformers"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "độ chính xác cao"
+    },
+    {
+      "source_quote": "Tối ưu hóa kiến trúc mạng nơ-ron (CNN, Vision Transformers) để đạt độ chính xác cao và tốc độ xử lý\nthời gian thực (real-time FPS).",
+      "page_number": 1,
+      "name": "tốc độ xử lý thời gian thực (real-time FPS)"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "GPU"
+    },
+    {
+      "source_quote": "Chuyển đổi, nén mô hình (pruning, quantization) và triển khai suy luận hiệu năng cao trên GPU hoặc\nthiết bị nhúng thông qua TensorRT, ONNX Runtime, OpenVINO hoặc DeepStream.",
+      "page_number": 1,
+      "name": "thiết bị nhúng"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "đội ngũ phần mềm và phần cứng"
+    },
+    {
+      "source_quote": "Phối hợp với đội ngũ phần mềm và phần cứng để tích hợp luồng xử lý video (RTSP, WebRTC,\nGStreamer) vào sản phẩm hoàn chỉnh.",
+      "page_number": 1,
+      "name": "integrate luồng xử lý video into sản phẩm hoàn chỉnh"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc\nquay biến đổi, che khuất và mất cân bằng lớp.",
+      "page_number": 1,
+      "name": "điều kiện ánh sáng yếu"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc\nquay biến đổi, che khuất và mất cân bằng lớp.",
+      "page_number": 1,
+      "name": "góc quay biến đổi"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc\nquay biến đổi, che khuất và mất cân bằng lớp.",
+      "page_number": 1,
+      "name": "che khuất"
+    },
+    {
+      "source_quote": "Có kinh nghiệm xử lý các thách thức thực tế của dữ liệu hình ảnh như điều kiện ánh sáng yếu, góc\nquay biến đổi, che khuất và mất cân bằng lớp.",
+      "page_number": 1,
+      "name": "mất cân bằng lớp"
+    }
+  ],
+  "experience_requirements": [],
+  "education_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nTốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành\nliên quan.",
+      "page_number": 1,
+      "text": "Tốt nghiệp chuyên ngành Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông, Cơ điện tử hoặc các ngành liên quan.",
+      "level": "required"
+    }
+  ],
+  "certification_requirements": [],
+  "language_requirements": []
+}

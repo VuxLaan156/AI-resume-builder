@@ -1,0 +1,22 @@
+jd,topic,evidence,first_fusion_rank
+1,skills,"PyTorch, TensorFlow, Scikit-learn",3
+1,skills,SQL/NoSQL,6
+1,requirements,Tốt nghiệp Đại học trở lên,4
+1,requirements,phát triển và triển khai các mô hình,4
+2,skills,"LangChain, LlamaIndex",8
+2,skills,"Qdrant, Milvus, Pinecone",1
+2,requirements,backend/API bất đồng bộ,11
+2,requirements,xử lý dữ liệu đa định dạng,2
+3,skills,"OpenCV, PyTorch, Torchvision",16
+3,skills,"mAP, IoU, MOTA",3
+3,requirements,"Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông",4
+3,requirements,ánh sáng yếu,1
+4,skills,Terraform hoặc Ansible,4
+4,skills,"Prometheus, Grafana, OpenTelemetry",4
+4,requirements,"DevOps, Cloud Infrastructure hoặc MLOps",8
+4,requirements,"Docker, Kubernetes và ít nhất một nền tảng đám mây",8
+5,skills,tối ưu hóa phi tuyến,7
+5,skills,Python và PyTorch,7
+5,requirements,Bằng Thạc sĩ hoặc Tiến sĩ,18
+5,requirements,kinh nghiệm nghiên cứu ứng dụng tương đương,18
+5,requirements,dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học,3

@@ -1,0 +1,94 @@
+{
+  "title": "Senior AI Research Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI NGHIÊN CỨU & ĐỔI MỚI SÁNG TẠO\nSenior AI Research Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Viện Nghiên cứu]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[AI Research Lab / Core AI]\nCấp bậc\nSenior / Principal\nĐịa điểm\n[Hà Nội / TP.HCM / Linh hoạt]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Director of AI Research / CTO]\nMức lương\n[Gói đãi ngộ cấp cao]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "Nền tảng toán học xuất sắc và hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình\nxác suất.",
+      "page_number": 1,
+      "name": "Nền tảng toán học xuất sắc"
+    },
+    {
+      "source_quote": "Nền tảng toán học xuất sắc và hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình\nxác suất.",
+      "page_number": 1,
+      "name": "hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình xác suất"
+    },
+    {
+      "source_quote": "Khả năng lập trình Python và PyTorch ở trình độ chuyên gia;",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Khả năng lập trình Python và PyTorch ở trình độ chuyên gia;",
+      "page_number": 1,
+      "name": "PyTorch"
+    },
+    {
+      "source_quote": "có khả năng viết mã sạch, mô-đun hóa\ntốt và tối ưu hóa ở mức thấp (custom CUDA/Triton kernels là lợi thế).",
+      "page_number": 1,
+      "name": "có khả năng viết mã sạch, mô-đun hóa tốt và tối ưu hóa ở mức thấp (custom CUDA/Triton kernels là lợi thế)"
+    },
+    {
+      "source_quote": "Tư duy phản biện độc lập, khả năng truyền đạt các khái niệm phức tạp một cách mạch lạc cho cả đội\nngũ kỹ thuật lẫn lãnh đạo.",
+      "page_number": 1,
+      "name": "Tư duy phản biện độc lập"
+    },
+    {
+      "source_quote": "Tư duy phản biện độc lập, khả năng truyền đạt các khái niệm phức tạp một cách mạch lạc cho cả đội\nngũ kỹ thuật lẫn lãnh đạo.",
+      "page_number": 1,
+      "name": "khả năng truyền đạt các khái niệm phức tạp một cách mạch lạc cho cả đội ngũ kỹ thuật lẫn lãnh đạo"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó bài báo được chấp nhận tại các hội nghị hoặc tạp chí khoa học uy tín (hạng A/A*) về AI/ML.",
+      "page_number": 2,
+      "name": "Có bài báo được chấp nhận tại các hội nghị hoặc tạp chí khoa học uy tín (hạng A/A*) về AI/ML"
+    },
+    {
+      "source_quote": "Kinh nghiệm chuyên sâu về huấn luyện mô hình nền tảng (Foundation Models), học tăng cường\n(Reinforcement Learning, RLHF/GRPO) hoặc AI đa phương thức.",
+      "page_number": 2,
+      "name": "Kinh nghiệm chuyên sâu về huấn luyện mô hình nền tảng (Foundation Models), học tăng cường (Reinforcement Learning, RLHF/GRPO) hoặc AI đa phương thức"
+    },
+    {
+      "source_quote": "Từng dẫn dắt nhóm nghiên cứu hoặc đạt thứ hạng cao trong các giải thưởng AI quốc tế.",
+      "page_number": 2,
+      "name": "Từng dẫn dắt nhóm nghiên cứu hoặc đạt thứ hạng cao trong các giải thưởng AI quốc tế"
+    }
+  ],
+  "unspecified_skills": [
+    {
+      "source_quote": "Bạn sẽ theo dõi các hướng\nnghiên cứu tiên phong (state-of-the-art), đề xuất thuật toán mới, xây dựng nguyên mẫu (prototypes) và\nđịnh hướng lộ trình kỹ thuật dài hạn cho các sản phẩm trí tuệ nhân tạo chiến lược của tổ chức.",
+      "page_number": 1,
+      "name": "theo dõi các hướng nghiên cứu tiên phong (state-of-the-art), đề xuất thuật toán mới, xây dựng nguyên mẫu (prototypes) và định hướng lộ trình kỹ thuật dài hạn cho các sản phẩm trí tuệ nhân tạo chiến lược của tổ chức"
+    },
+    {
+      "source_quote": "Định hình kiến trúc mô hình lõi, thiết kế hàm mất mát (custom loss functions) và chiến lược huấn luyện\ndữ liệu quy mô lớn nhằm tạo lợi thế cạnh tranh về công nghệ.",
+      "page_number": 1,
+      "name": "Định hình kiến trúc mô hình lõi, thiết kế hàm mất lối (custom loss functions) và chiến lược huấn luyện dữ liệu quy mô lớn nhằm tạo lợi thế cạnh tranh về công nghệ"
+    }
+  ],
+  "experience_requirements": [
+    {
+      "source_quote": "Có hồ sơ chứng minh năng lực nghiên cứu thực tế thông qua các sản phẩm AI lõi đã triển khai thành\ncông, dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học.",
+      "page_number": 1,
+      "text": "Có hồ sơ chứng minh năng lực nghiên cứu thực tế thông qua các sản phẩm AI lõi đã triển khai thành công, dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học.",
+      "level": "required",
+      "area": "nghiên cứu thực tế",
+      "min_years": null,
+      "max_years": null
+    }
+  ],
+  "education_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nBằng Thạc sĩ hoặc Tiến sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng\ndụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương.",
+      "page_number": 1,
+      "text": "Bằng Thạc sĩ hoặc Tiến sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng dụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương.",
+      "level": "required"
+    }
+  ],
+  "certification_requirements": [],
+  "language_requirements": []
+}

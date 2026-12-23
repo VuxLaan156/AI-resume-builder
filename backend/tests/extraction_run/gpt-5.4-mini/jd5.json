@@ -1,0 +1,215 @@
+{
+  "title": "Senior AI Research Engineer",
+  "title_evidence": {
+    "source_quote": "MÔ TẢ CÔNG VIỆC (JOB DESCRIPTION) • KHỐI NGHIÊN CỨU & ĐỔI MỚI SÁNG TẠO\nSenior AI Research Engineer\nĐơn vị tuyển dụng: [Tên Công ty / Viện Nghiên cứu]  |  Mã vị trí: [Mã JD]\nThông tin\nChi tiết\nThông tin\nChi tiết\nPhòng ban\n[AI Research Lab / Core AI]\nCấp bậc\nSenior / Principal\nĐịa điểm\n[Hà Nội / TP.HCM / Linh hoạt]\nHình thức\nToàn thời gian (Full-time)\nBáo cáo cho\n[Director of AI Research / CTO]\nMức lương\n[Gói đãi ngộ cấp cao]\n1.",
+    "page_number": 1
+  },
+  "required_skills": [
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi tìm kiếm một Senior AI Research Engineer có năng lực nghiên cứu chuyên sâu kết hợp kỹ\nnăng hiện thực hóa kỹ thuật xuất sắc để dẫn dắt các dự án công nghệ lõi.",
+      "page_number": 1,
+      "name": "nghiên cứu chuyên sâu"
+    },
+    {
+      "source_quote": "TỔNG QUAN VỊ TRÍ\nChúng tôi tìm kiếm một Senior AI Research Engineer có năng lực nghiên cứu chuyên sâu kết hợp kỹ\nnăng hiện thực hóa kỹ thuật xuất sắc để dẫn dắt các dự án công nghệ lõi.",
+      "page_number": 1,
+      "name": "hiện thực hóa kỹ thuật"
+    },
+    {
+      "source_quote": "Bạn sẽ theo dõi các hướng\nnghiên cứu tiên phong (state-of-the-art), đề xuất thuật toán mới, xây dựng nguyên mẫu (prototypes) và\nđịnh hướng lộ trình kỹ thuật dài hạn cho các sản phẩm trí tuệ nhân tạo chiến lược của tổ chức.",
+      "page_number": 1,
+      "name": "theo dõi các hướng nghiên cứu tiên phong (state-of-the-art)"
+    },
+    {
+      "source_quote": "Bạn sẽ theo dõi các hướng\nnghiên cứu tiên phong (state-of-the-art), đề xuất thuật toán mới, xây dựng nguyên mẫu (prototypes) và\nđịnh hướng lộ trình kỹ thuật dài hạn cho các sản phẩm trí tuệ nhân tạo chiến lược của tổ chức.",
+      "page_number": 1,
+      "name": "đề xuất thuật toán mới"
+    },
+    {
+      "source_quote": "Bạn sẽ theo dõi các hướng\nnghiên cứu tiên phong (state-of-the-art), đề xuất thuật toán mới, xây dựng nguyên mẫu (prototypes) và\nđịnh hướng lộ trình kỹ thuật dài hạn cho các sản phẩm trí tuệ nhân tạo chiến lược của tổ chức.",
+      "page_number": 1,
+      "name": "xây dựng nguyên mẫu (prototypes)"
+    },
+    {
+      "source_quote": "Bạn sẽ theo dõi các hướng\nnghiên cứu tiên phong (state-of-the-art), đề xuất thuật toán mới, xây dựng nguyên mẫu (prototypes) và\nđịnh hướng lộ trình kỹ thuật dài hạn cho các sản phẩm trí tuệ nhân tạo chiến lược của tổ chức.",
+      "page_number": 1,
+      "name": "định hướng lộ trình kỹ thuật dài hạn"
+    },
+    {
+      "source_quote": "TRÁCH NHIỆM CÔNG VIỆC CHÍNH\nNghiên cứu, tái hiện (reproduce) và cải tiến các thuật toán tiên tiến từ các hội nghị khoa học hàng đầu\n(NeurIPS, ICML, ICLR, ACL, CVPR) để giải quyết các bài toán khó chưa có lời giải chuẩn.",
+      "page_number": 1,
+      "name": "Nghiên cứu, tái hiện (reproduce) và cải tiến các thuật toán tiên tiến"
+    },
+    {
+      "source_quote": "Thiết lập các chuẩn đánh giá khoa học (benchmarks) nghiêm ngặt, phân tích lỗi chuyên sâu (error\nanalysis) và dẫn dắt quá trình chuyển giao công nghệ từ phòng nghiên cứu sang đội ngũ kỹ thuật sản\nphẩm.",
+      "page_number": 1,
+      "name": "Thiết lập các chuẩn đánh giá khoa học (benchmarks)"
+    },
+    {
+      "source_quote": "Thiết lập các chuẩn đánh giá khoa học (benchmarks) nghiêm ngặt, phân tích lỗi chuyên sâu (error\nanalysis) và dẫn dắt quá trình chuyển giao công nghệ từ phòng nghiên cứu sang đội ngũ kỹ thuật sản\nphẩm.",
+      "page_number": 1,
+      "name": "phân tích lỗi chuyên sâu (error analysis)"
+    },
+    {
+      "source_quote": "Thiết lập các chuẩn đánh giá khoa học (benchmarks) nghiêm ngặt, phân tích lỗi chuyên sâu (error\nanalysis) và dẫn dắt quá trình chuyển giao công nghệ từ phòng nghiên cứu sang đội ngũ kỹ thuật sản\nphẩm.",
+      "page_number": 1,
+      "name": "dẫn dắt quá trình chuyển giao công nghệ"
+    },
+    {
+      "source_quote": "Cố vấn chuyên môn (mentoring), phản biện thiết kế kỹ thuật cho các kỹ sư trẻ và xây dựng văn hóa\nnghiên cứu thực chứng trong tổ chức.",
+      "page_number": 1,
+      "name": "Cố vấn chuyên môn (mentoring)"
+    },
+    {
+      "source_quote": "Cố vấn chuyên môn (mentoring), phản biện thiết kế kỹ thuật cho các kỹ sư trẻ và xây dựng văn hóa\nnghiên cứu thực chứng trong tổ chức.",
+      "page_number": 1,
+      "name": "phản biện thiết kế kỹ thuật"
+    },
+    {
+      "source_quote": "Cố vấn chuyên môn (mentoring), phản biện thiết kế kỹ thuật cho các kỹ sư trẻ và xây dựng văn hóa\nnghiên cứu thực chứng trong tổ chức.",
+      "page_number": 1,
+      "name": "xây dựng văn hóa nghiên cứu thực chứng"
+    },
+    {
+      "source_quote": "Tư duy phản biện độc lập, khả năng truyền đạt các khái niệm phức tạp một cách mạch lạc cho cả đội\nngũ kỹ thuật lẫn lãnh đạo.",
+      "page_number": 1,
+      "name": "Tư duy phản biện độc lập"
+    },
+    {
+      "source_quote": "Tư duy phản biện độc lập, khả năng truyền đạt các khái niệm phức tạp một cách mạch lạc cho cả đội\nngũ kỹ thuật lẫn lãnh đạo.",
+      "page_number": 1,
+      "name": "khả năng truyền đạt các khái niệm phức tạp một cách mạch lạc"
+    }
+  ],
+  "preferred_skills": [
+    {
+      "source_quote": "có khả năng viết mã sạch, mô-đun hóa\ntốt và tối ưu hóa ở mức thấp (custom CUDA/Triton kernels là lợi thế).",
+      "page_number": 1,
+      "name": "custom CUDA/Triton kernels"
+    },
+    {
+      "source_quote": "ĐIỂM CỘNG (ƯU TIÊN)\nCó bài báo được chấp nhận tại các hội nghị hoặc tạp chí khoa học uy tín (hạng A/A*) về AI/ML.",
+      "page_number": 2,
+      "name": "có bài báo được chấp nhận tại các hội nghị hoặc tạp chí khoa học uy tín (hạng A/A*) về AI/ML"
+    },
+    {
+      "source_quote": "Kinh nghiệm chuyên sâu về huấn luyện mô hình nền tảng (Foundation Models), học tăng cường\n(Reinforcement Learning, RLHF/GRPO) hoặc AI đa phương thức.",
+      "page_number": 2,
+      "name": "kinh nghiệm chuyên sâu về huấn luyện mô hình nền tảng (Foundation Models)"
+    },
+    {
+      "source_quote": "Kinh nghiệm chuyên sâu về huấn luyện mô hình nền tảng (Foundation Models), học tăng cường\n(Reinforcement Learning, RLHF/GRPO) hoặc AI đa phương thức.",
+      "page_number": 2,
+      "name": "học tăng cường (Reinforcement Learning, RLHF/GRPO)"
+    },
+    {
+      "source_quote": "Kinh nghiệm chuyên sâu về huấn luyện mô hình nền tảng (Foundation Models), học tăng cường\n(Reinforcement Learning, RLHF/GRPO) hoặc AI đa phương thức.",
+      "page_number": 2,
+      "name": "AI đa phương thức"
+    },
+    {
+      "source_quote": "Từng dẫn dắt nhóm nghiên cứu hoặc đạt thứ hạng cao trong các giải thưởng AI quốc tế.",
+      "page_number": 2,
+      "name": "Từng dẫn dắt nhóm nghiên cứu"
+    },
+    {
+      "source_quote": "Từng dẫn dắt nhóm nghiên cứu hoặc đạt thứ hạng cao trong các giải thưởng AI quốc tế.",
+      "page_number": 2,
+      "name": "đạt thứ hạng cao trong các giải thưởng AI quốc tế"
+    }
+  ],
+  "unspecified_skills": [
+    {
+      "source_quote": "Khả năng lập trình Python và PyTorch ở trình độ chuyên gia;",
+      "page_number": 1,
+      "name": "Python"
+    },
+    {
+      "source_quote": "Khả năng lập trình Python và PyTorch ở trình độ chuyên gia;",
+      "page_number": 1,
+      "name": "PyTorch"
+    },
+    {
+      "source_quote": "có khả năng viết mã sạch, mô-đun hóa\ntốt và tối ưu hóa ở mức thấp (custom CUDA/Triton kernels là lợi thế).",
+      "page_number": 1,
+      "name": "viết mã sạch"
+    },
+    {
+      "source_quote": "có khả năng viết mã sạch, mô-đun hóa\ntốt và tối ưu hóa ở mức thấp (custom CUDA/Triton kernels là lợi thế).",
+      "page_number": 1,
+      "name": "mô-đun hóa tốt"
+    },
+    {
+      "source_quote": "có khả năng viết mã sạch, mô-đun hóa\ntốt và tối ưu hóa ở mức thấp (custom CUDA/Triton kernels là lợi thế).",
+      "page_number": 1,
+      "name": "tối ưu hóa ở mức thấp"
+    },
+    {
+      "source_quote": "Nền tảng toán học xuất sắc và hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình\nxác suất.",
+      "page_number": 1,
+      "name": "nền tảng toán học xuất sắc"
+    },
+    {
+      "source_quote": "Nền tảng toán học xuất sắc và hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình\nxác suất.",
+      "page_number": 1,
+      "name": "hiểu biết sâu sắc về lý thuyết học sâu"
+    },
+    {
+      "source_quote": "Nền tảng toán học xuất sắc và hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình\nxác suất.",
+      "page_number": 1,
+      "name": "hiểu biết sâu sắc về tối ưu hóa phi tuyến"
+    },
+    {
+      "source_quote": "Nền tảng toán học xuất sắc và hiểu biết sâu sắc về lý thuyết học sâu, tối ưu hóa phi tuyến và mô hình\nxác suất.",
+      "page_number": 1,
+      "name": "hiểu biết sâu sắc về mô hình xác suất"
+    },
+    {
+      "source_quote": "Có hồ sơ chứng minh năng lực nghiên cứu thực tế thông qua các sản phẩm AI lõi đã triển khai thành\ncông, dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học.",
+      "page_number": 1,
+      "name": "có hồ sơ chứng minh năng lực nghiên cứu thực tế"
+    },
+    {
+      "source_quote": "Có hồ sơ chứng minh năng lực nghiên cứu thực tế thông qua các sản phẩm AI lõi đã triển khai thành\ncông, dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học.",
+      "page_number": 1,
+      "name": "các sản phẩm AI lõi đã triển khai thành công"
+    },
+    {
+      "source_quote": "Có hồ sơ chứng minh năng lực nghiên cứu thực tế thông qua các sản phẩm AI lõi đã triển khai thành\ncông, dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học.",
+      "page_number": 1,
+      "name": "dự án mã nguồn mở có tầm ảnh hưởng"
+    },
+    {
+      "source_quote": "Có hồ sơ chứng minh năng lực nghiên cứu thực tế thông qua các sản phẩm AI lõi đã triển khai thành\ncông, dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học.",
+      "page_number": 1,
+      "name": "công bố khoa học"
+    }
+  ],
+  "experience_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nBằng Thạc sĩ hoặc Tiến sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng\ndụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương.",
+      "page_number": 1,
+      "text": "kinh nghiệm nghiên cứu ứng dụng tương đương",
+      "level": "required",
+      "area": "nghiên cứu ứng dụng",
+      "min_years": null,
+      "max_years": null
+    }
+  ],
+  "education_requirements": [
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nBằng Thạc sĩ hoặc Tiến sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng\ndụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương.",
+      "page_number": 1,
+      "text": "Bằng Thạc sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng dụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương",
+      "level": "required"
+    },
+    {
+      "source_quote": "YÊU CẦU NĂNG LỰC & KINH NGHIỆM\nBằng Thạc sĩ hoặc Tiến sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng\ndụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương.",
+      "page_number": 1,
+      "text": "Bằng Tiến sĩ chuyên ngành Trí tuệ Nhân tạo, Học máy, Khoa học Máy tính, Toán ứng dụng hoặc kinh nghiệm nghiên cứu ứng dụng tương đương",
+      "level": "required"
+    }
+  ],
+  "certification_requirements": [],
+  "language_requirements": []
+}

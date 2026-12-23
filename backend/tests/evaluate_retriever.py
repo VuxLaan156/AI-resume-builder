@@ -67,7 +67,22 @@ def normalize(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
-def evaluate(directory: Path, lexical_only: bool, output: Path | None = None) -> None:
+CUTOFFS = (5, 10, 15, 20)
+
+
+def report_candidates(rows, output: Path | None) -> None:
+    if output is not None:
+        with output.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["jd", "topic", "evidence", "first_fusion_rank"])
+            writer.writerows(rows)
+    for k in CUTOFFS:
+        found = sum(rank is not None and rank <= k for _, _, _, rank in rows)
+        print(f"Candidate recall@{k}: {found}/{len(rows)} ({found / len(rows):.1%})")
+
+
+def evaluate(directory: Path, lexical_only: bool, output: Path | None = None,
+             candidates_only: bool = False) -> None:
     chunks, document_ids = load_corpus(directory)
     cases = []
     for number, topic, query, evidence in CASES:
@@ -112,7 +127,8 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None) ->
 
             print("Warming up models...", flush=True)
             embedder.embed_query(cases[0][2])
-            rerank_chunks(cases[0][2], chunks[:20], 5)
+            if not candidates_only:
+                rerank_chunks(cases[0][2], chunks[:20], 5)
 
         print(f"{len(cases)} queries | {len(chunks)} chunks | {len(document_ids)} JDs")
         for number, topic, query, labels in cases:
@@ -129,6 +145,12 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None) ->
                 ).points
                 semantic = [by_id[str(point.id)] for point in points]
                 semantic_end = perf_counter()
+                if candidates_only:
+                    fused = fuse_candidates(lexical, semantic, limit=max(CUTOFFS))
+                    for quote, ids in labels.items():
+                        rank = next((i for i, c in enumerate(fused, 1) if c.chunk_id in ids), None)
+                        rows.append((number, topic, quote, rank))
+                    continue
                 fused = fuse_candidates(lexical, semantic)
                 fusion_end = perf_counter()
                 baseline = fused[:5]
@@ -169,6 +191,10 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None) ->
                 if missed:
                     print(f"    Missing evidence: {'; '.join(missed)}")
 
+        if candidates_only:
+            report_candidates(rows, output)
+            return
+
         if output is not None:
             with output.open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.writer(stream, lineterminator="\n")
@@ -199,7 +225,10 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None) ->
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=Path(__file__).parent)
-    parser.add_argument("--output", type=Path, help="Save per-query rankings and metrics as CSV.")
-    parser.add_argument("--lexical-only", action="store_true", help="Run BM25 without loading models.")
+    parser.add_argument("--output", type=Path, help="Save evaluation results as CSV.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--lexical-only", action="store_true", help="Run BM25 without loading models.")
+    mode.add_argument("--candidates-only", action="store_true",
+                      help="Measure evidence recall at fusion ranks 5, 10, 15 and 20 without reranking.")
     args = parser.parse_args()
-    evaluate(args.directory, args.lexical_only, args.output)
+    evaluate(args.directory, args.lexical_only, args.output, args.candidates_only)

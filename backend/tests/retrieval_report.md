@@ -1,5 +1,31 @@
 # Reranker contribution on five job descriptions
 
+## Candidate recall before reranking
+
+Across ten queries, the first fused rank of each [evidence quote](candidate_recall.csv)
+determines whether the reranker gets to see it. Each quote counts once, even if
+several chunks contain it. A blank rank means no match in the first 20.
+
+| Candidates | Evidence before reranking | Evidence in the earlier reranked top 5 |
+|---:|---:|---:|
+| 5 | 11/21 (52.4%) | No run |
+| 10 | 17/21 (81.0%) | [17/21](retrieval_results_10.csv) |
+| 15 | 18/21 (85.7%) | [16/21](retrieval_results_15.csv) |
+| 20 | 21/21 (100%) | [19/21](retrieval_results.csv) |
+
+At the current limit of 10, all four misses occurred before reranking.
+JD 2's backend requirement ranked 11th, JD 3's vision libraries ranked 16th,
+and two JD 5 education or experience quotes ranked 18th. With 20 candidates,
+the reranker dropped both JD 5 skills quotes from rank 7 out of the top five.
+
+Run the candidate benchmark without loading the reranker.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --candidates-only --output backend/tests/candidate_recall.csv
+```
+
+## Earlier benchmark with 20 candidates
+
 Reranking recovered **8 additional evidence items** across six queries.
 Evidence Recall@5 rose from 11/21 to 19/21 (+38.1 percentage points)
 and MRR@5 rose by 0.225. Four queries had unchanged evidence coverage.
@@ -51,10 +77,11 @@ indexing, database reads and generation. They are indicative on this machine.
 
 [Per-query results](retrieval_results.csv) include ranks, missed quotes and
 latency. JDn-Cm identifies JD n and the one-based chunk index m across the
-full corpus in JD order. Run from the repository root with cached models.
+full corpus in JD order. The current default uses 10 candidates. Run from the
+repository root with cached models to refresh the 10-candidate results.
 
 ```powershell
 $env:HF_HUB_OFFLINE = "1"
 $env:OMP_NUM_THREADS = "4"
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --output backend/tests/retrieval_results.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --output backend/tests/retrieval_results_10.csv
 ```

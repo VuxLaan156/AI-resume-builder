@@ -15,6 +15,18 @@ DEFAULT_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
 _NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 _ENV_FILE = Path(__file__).resolve().parents[3] / "infrastructure" / ".env"
 _PASSAGE_BREAK = re.compile(r"(?<=[.!?;])\s+|\n[ \t]*\n|\n(?=[ \t]*[-•▪]\s)")
+_HEADINGS = {
+    "overview": r"tổng quan(?: vị trí)?|overview|about (?:us|the role)",
+    "duties": r"trách nhiệm(?: công việc)?(?: chính)?|mô tả công việc|(?:key |job )?responsibilities|duties|what you.ll do",
+    "required": r"yêu cầu(?: năng lực & kinh nghiệm| công việc| ứng viên)?|(?:minimum |basic |required )?(?:requirements|qualifications|skills)|must[- ]haves?",
+    "preferred": r"điểm cộng(?: \(ưu tiên\))?|ưu tiên|preferred(?: qualifications| skills)?|nice[- ]to[- ]haves?|bonus skills",
+    "other": r"quyền lợi(?: & cách thức ứng tuyển)?|benefits|how to apply|compensation",
+}
+_HEADING = re.compile(
+    r"^[ \t]*(?:\d+[.)][ \t]*)?(?:"
+    + "|".join(f"(?P<{name}>{pattern})" for name, pattern in _HEADINGS.items())
+    + r")[ \t]*(?=[:\r\n]|$)", re.IGNORECASE | re.MULTILINE,
+)
 
 _SYSTEM_PROMPT = """\
 Extract the job title and candidate qualifications from a job description
@@ -28,10 +40,31 @@ extracted item, return the source_id of the passage that supports it.
 Use only IDs supplied in the input. For a title, fill both title and
 title_evidence and cite the passage containing the exact title.
 
-Distinguish required and preferred skills and qualifications using the
-sentence and its section heading. If the classification is unclear, use
-unspecified. List each skill once. Preserve alternatives such as a degree
-or equivalent experience. Distinguish a degree from a professional certification.
+Review every qualification passage, including continuations across pages.
+The section tag gives the default level for every clause in that passage.
+In required and preferred sections apply that level even to examples,
+soft skills and unmarked bullets. Explicit local wording overrides the
+section for that clause only (e.g. "là lợi thế" means preferred).
+Use unspecified only for actual qualifications whose level is unclear.
+Do not infer candidate requirements from duties, company descriptions,
+benefits, application instructions or lists of tools used on the job.
+
+For each required or preferred passage first copy its full qualification
+clause into the matching field, preserving actions, context, purpose,
+challenges, examples and outcomes. Use experience_requirements for hands-on
+experience, past work, achievements, competitions and publications, even
+when there is no year count. Put the complete original sentence in text.
+Only formal credentials belong in certification_requirements.
+Keep every named tool, method, metric, domain and interpersonal competency.
+Preserve proficiency, audiences and other qualifiers. Avoid reducing an
+action to a keyword. Include each skill once across the three skill lists.
+For skills expressed as a group, retain the whole meaningful phrase in name.
+Keep alternatives and examples together with their original connectors and
+quantifiers. Never turn a choice into multiple independent requirements.
+Keep a degree OR equivalent experience together in education_requirements.
+Use language_requirements for human languages and certification_requirements
+for professional credentials. Before returning, check every qualification
+clause for omissions and conflicting levels. Only cite its actual passage.
 
 Record years of experience only when explicitly stated. Keep each year
 count attached to the named area. For "3+ years", use a minimum of 3 and
@@ -50,7 +83,8 @@ def analyze_jd(blocks: Iterable[TextBlock], *, model: str = DEFAULT_MODEL) -> JD
     if not api_key:
         raise ValueError("Set NVIDIA_API_KEY in infrastructure/.env")
 
-    schema = _source_id_schema(list(sources))
+    passages = _tag_passages(sources)
+    schema = _source_id_schema([p["source_id"] for p in passages])
     with requests.post(
         _NVIDIA_CHAT_URL,
         headers={"Authorization": f"Bearer {api_key}", "Accept": "text/event-stream"},
@@ -63,13 +97,7 @@ def analyze_jd(blocks: Iterable[TextBlock], *, model: str = DEFAULT_MODEL) -> JD
                 },
                 {
                     "role": "user",
-                    "content": json.dumps(
-                        [
-                            {"source_id": source_id, "text": block.text}
-                            for source_id, block in sources.items()
-                        ],
-                        ensure_ascii=False,
-                    ),
+                    "content": json.dumps(passages, ensure_ascii=False),
                 },
             ],
             "response_format": {
@@ -96,14 +124,38 @@ def analyze_jd(blocks: Iterable[TextBlock], *, model: str = DEFAULT_MODEL) -> JD
     return _resolve_analysis(content, sources)
 
 
+def _tag_passages(sources: dict[str, TextBlock]) -> list[dict[str, str]]:
+    section = "unknown"
+    passages = []
+    for sid, block in sources.items():
+        heading = _HEADING.match(block.text)
+        if heading:
+            section = heading.lastgroup
+        passages.append({"source_id": sid, "section": section, "text": block.text})
+    if not any(p["section"] == "required" for p in passages):
+        return passages
+    # With a dedicated requirements section, omit routine duty descriptions.
+    # Preserve original IDs and any explicit qualifications embedded in duties.
+    return [
+        p for p in passages
+        if p["section"] != "duties" or re.search(
+            r"\b(must|required|preferred|qualifications?|years? of experience|"
+            r"yêu cầu|bắt buộc|cần có|kinh nghiệm|ưu tiên|lợi thế)\b", p["text"], re.I
+        )
+    ]
+
+
 def _build_sources(blocks: Iterable[TextBlock]) -> dict[str, TextBlock]:
     sources = {}
     for block in blocks:
         for passage in _PASSAGE_BREAK.split(block.text):
-            if passage := passage.strip():
-                sources[f"S{len(sources) + 1}"] = TextBlock(
-                    text=passage, page_number=block.page_number
-                )
+            # Split embedded headings only after assigning sentence boundaries.
+            starts = [0, *(m.start() for m in _HEADING.finditer(passage) if m.start())]
+            for start, end in zip(starts, starts[1:] + [len(passage)]):
+                if text := passage[start:end].strip():
+                    sources[f"S{len(sources) + 1}"] = TextBlock(
+                        text=text, page_number=block.page_number
+                    )
     return sources
 
 
