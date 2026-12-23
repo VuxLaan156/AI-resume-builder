@@ -1,7 +1,9 @@
 """Compare retrieval methods on the five JD PDFs in this directory."""
 
 import argparse
+import csv
 from pathlib import Path
+from time import perf_counter
 from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client import QdrantClient, models
@@ -9,8 +11,8 @@ from qdrant_client import QdrantClient, models
 from backend.app.services.rag.chunker import chunk_blocks
 from backend.app.services.rag.document_loader import load_document
 from backend.app.services.rag.embedder import get_embedder
-from backend.app.services.rag.pipeline import SearchChunk, rank_hybrid
-from backend.app.services.rag.retriever import lexical_indices
+from backend.app.services.rag.pipeline import SearchChunk, fuse_candidates
+from backend.app.services.rag.retriever import lexical_indices, rerank_chunks
 from backend.app.services.rag.vector_store import VECTOR_SIZE
 
 # Each case lists (page, source quote) pairs for facts the answer should cover.
@@ -65,7 +67,7 @@ def normalize(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
-def evaluate(directory: Path, lexical_only: bool) -> None:
+def evaluate(directory: Path, lexical_only: bool, output: Path | None = None) -> None:
     chunks, document_ids = load_corpus(directory)
     cases = []
     for number, topic, query, evidence in CASES:
@@ -83,7 +85,10 @@ def evaluate(directory: Path, lexical_only: bool) -> None:
             labels[quote] = matching
         cases.append((number, topic, query, labels))
 
-    methods = ["BM25"] if lexical_only else ["BM25", "Semantic", "Hybrid + rerank"]
+    methods = ["BM25+"] if lexical_only else ["BM25+", "Semantic", "Hybrid", "Hybrid + rerank"]
+    rows = []
+    names = {doc: number for number, doc in document_ids.items()}
+    chunk_names = {c.chunk_id: f"JD{names[c.document_id]}-C{i}" for i, c in enumerate(chunks, 1)}
     results = {method: [] for method in methods}
     by_id = {str(chunk.chunk_id): chunk for chunk in chunks}
     if not lexical_only:
@@ -105,19 +110,43 @@ def evaluate(directory: Path, lexical_only: bool) -> None:
                 ],
             )
 
+            print("Warming up models...", flush=True)
+            embedder.embed_query(cases[0][2])
+            rerank_chunks(cases[0][2], chunks[:20], 5)
+
         print(f"{len(cases)} queries | {len(chunks)} chunks | {len(document_ids)} JDs")
         for number, topic, query, labels in cases:
+            print(f"\nJD {number} | {topic} | {query}", flush=True)
+            start = perf_counter()
             lexical = [chunks[index] for index in lexical_indices(query, chunks, 20)]
-            rankings = {"BM25": lexical}
+            lexical_end = perf_counter()
+            rankings = {"BM25+": lexical}
+            elapsed = {"BM25+": lexical_end - start}
             if qdrant is not None:
+                semantic_start = perf_counter()
                 points = qdrant.query_points(
                     "evaluation", query=embedder.embed_query(query), limit=20
                 ).points
                 semantic = [by_id[str(point.id)] for point in points]
+                semantic_end = perf_counter()
+                fused = fuse_candidates(lexical, semantic)
+                fusion_end = perf_counter()
+                baseline = fused[:5]
+                baseline_end = perf_counter()
+                reranked = rerank_chunks(query, fused, 5)
+                rerank_end = perf_counter()
                 rankings["Semantic"] = semantic
-                rankings["Hybrid + rerank"] = rank_hybrid(query, lexical, semantic)
+                rankings["Hybrid"] = baseline
+                rankings["Hybrid + rerank"] = reranked
+                elapsed["Semantic"] = semantic_end - semantic_start
+                # Charge both paths for the same sequential retrieval and fusion.
+                shared = elapsed["BM25+"] + (fusion_end - semantic_start)
+                elapsed["Hybrid"] = shared + (baseline_end - fusion_end)
+                elapsed["Hybrid + rerank"] = shared + (rerank_end - baseline_end)
+                for quote, ids in labels.items():
+                    positions = [i for i, c in enumerate(fused, 1) if c.chunk_id in ids]
+                    print(f"  Fusion ranks {positions}: {quote}")
 
-            print(f"\nJD {number} | {topic} | {query}")
             for method, ranking in rankings.items():
                 ranked_ids = [chunk.chunk_id for chunk in ranking[:5]]
                 relevant = set().union(*labels.values())
@@ -127,22 +156,40 @@ def evaluate(directory: Path, lexical_only: bool) -> None:
                 )
                 missed = [quote for quote, ids in labels.items() if ids.isdisjoint(ranked_ids)]
                 found = len(labels) - len(missed)
-                results[method].append((topic, rank, found, len(labels)))
-                print(f"  {method:16} first={rank or 'miss'} | evidence={found}/{len(labels)}")
+                ms = elapsed[method] * 1000
+                rr = 1 / rank if rank else 0
+                results[method].append((topic, rr, found, len(labels), ms))
+                top = [chunk_names[c] for c in ranked_ids]
+                rows.append([
+                    number, topic, method, rank, found, len(labels),
+                    round(found / len(labels), 6), round(rr, 6), round(ms, 3),
+                    *top, *([""] * (5 - len(top))), " | ".join(missed),
+                ])
+                print(f"  {method:16} first={rank or 'miss'} | evidence={found}/{len(labels)} | {ms:.2f} ms")
                 if missed:
                     print(f"    Missing evidence: {'; '.join(missed)}")
+
+        if output is not None:
+            with output.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.writer(stream, lineterminator="\n")
+                writer.writerow(["jd", "topic", "method", "first_rank", "found", "total",
+                                 "recall_at_5", "rr_at_5", "latency_ms", "top1", "top2",
+                                 "top3", "top4", "top5", "missed"])
+                writer.writerows(rows)
 
         for group in ("skills", "requirements", "overall"):
             print(f"\n{group.title()}")
             for method, records in results.items():
                 scores = [record for record in records if group in (record[0], "overall")]
-                hits = sum(rank is not None for _, rank, _, _ in scores)
-                mrr = sum(1 / rank for _, rank, _, _ in scores if rank is not None) / len(scores)
-                evidence = sum(found for _, _, found, _ in scores)
-                total = sum(expected for _, _, _, expected in scores)
+                _, reciprocal_ranks, found, expected, times = zip(*scores)
+                hits = sum(rr > 0 for rr in reciprocal_ranks)
+                mrr = sum(reciprocal_ranks) / len(scores)
+                evidence = sum(found)
+                total = sum(expected)
                 print(
                     f"  {method:16} Hit@5 {hits}/{len(scores)} | MRR@5 {mrr:.3f}"
                     f" | Evidence recall@5 {evidence}/{total} ({evidence / total:.0%})"
+                    f" | Mean latency {sum(times) / len(scores):.2f} ms"
                 )
     finally:
         if qdrant is not None:
@@ -152,6 +199,7 @@ def evaluate(directory: Path, lexical_only: bool) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=Path(__file__).parent)
+    parser.add_argument("--output", type=Path, help="Save per-query rankings and metrics as CSV.")
     parser.add_argument("--lexical-only", action="store_true", help="Run BM25 without loading models.")
     args = parser.parse_args()
-    evaluate(args.directory, args.lexical_only)
+    evaluate(args.directory, args.lexical_only, args.output)

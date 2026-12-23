@@ -1,60 +1,60 @@
-# Retrieval evaluation on five job descriptions
+# Reranker contribution on five job descriptions
 
-## Method
+Reranking recovered **8 additional evidence items** across six queries.
+Evidence Recall@5 rose from 11/21 to 19/21 (+38.1 percentage points)
+and MRR@5 rose by 0.225. Four queries had unchanged evidence coverage.
+No query lost a labeled fact. The cost was **21.37 seconds extra per
+query** on this CPU.
 
-The benchmark used five JD PDFs, 26 text chunks, and 10 queries in English
-and Vietnamese. Each JD had one skills query and one requirements query.
-The queries were scored against 21 manually labeled evidence items. Each
-label identified a JD, a page, and a source quote. A result counted as
-evidence when a returned chunk contained that quote on the expected page.
-Overlapping chunks could satisfy the same label only once.
+| Method | Skills | Requirements | Evidence Recall@5 | Hit@5 | MRR@5 | Mean latency |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25+ | 9/10 | 9/11 | 18/21 (85.7%) | 10/10 | 0.545 | 3.08 ms |
+| Semantic | 2/10 | 5/11 | 7/21 (33.3%) | 5/10 | 0.270 | 30.86 ms |
+| Hybrid | 5/10 | 6/11 | 11/21 (52.4%) | 8/10 | 0.400 | 33.99 ms |
+| Hybrid + rerank | 8/10 | 11/11 | 19/21 (90.5%) | 9/10 | 0.625 | 21,403.97 ms |
 
-Every query searched all five JDs. BM25+ ranked text by keyword matches.
-Semantic search ranked embeddings by cosine similarity in in-memory
-Qdrant. The hybrid method fused up to 20 candidates per branch and
-reranked up to 20 fused candidates with the multilingual cross-encoder.
-All scores below come from the run with the configured models.
+## Where the ranking changed
 
-**Hit@5** counts queries with at least one labeled item in the top five.
-**MRR@5** averages the reciprocal rank of the first relevant chunk, with
-misses scored as zero. **Evidence recall@5** counts how many labeled
-items appeared anywhere in the top five.
+- For JD 4 requirements, the chunk containing both facts moved from
+  fusion rank 8 to reranked rank 4. This was the only new query hit.
+- For JD 5 skills, BM25+ ranked the chunk covering nonlinear optimization
+  and Python with PyTorch third. Fusion placed it seventh. The reranker
+  saw it but left it outside the top five. Both hybrid paths missed both facts.
+- For JD 2 skills, the first relevant chunk stayed first, yet reranking
+  recovered the missing framework names from fusion rank 8. MRR alone
+  would miss this gain.
 
-## Results
+BM25+ is a strong choice for interactive skills lookup. Reranked hybrid
+retrieval covered all 11 requirements and may justify the delay for batch
+extraction. Its overall advantage over BM25+ was only one net fact.
+Validate on more JDs and target hardware before changing production defaults.
+The labels measure selected source facts, not generated answer quality.
 
-| Retriever | Skills evidence | Requirements evidence | Overall evidence | Hit@5 | MRR@5 |
-|---|---:|---:|---:|---:|---:|
-| BM25+ | **9/10 (90%)** | 9/11 (82%) | 18/21 (86%) | **10/10** | 0.545 |
-| Semantic | 2/10 (20%) | 5/11 (45%) | 7/21 (33%) | 5/10 | 0.270 |
-| Hybrid + rerank | 8/10 (80%) | **11/11 (100%)** | **19/21 (90%)** | 9/10 | **0.625** |
+## Method and reproduction
 
-BM25+ found at least one relevant chunk for every query and recovered the
-most skill evidence. For JD 1, it found the programming libraries but
-missed SQL/NoSQL. Hybrid recovered both facts. For JD 5, BM25+ missed the
-postgraduate degree and equivalent research experience, while hybrid
-found all three labeled requirements. Hybrid missed both labeled skill
-items for that same JD, which were nonlinear optimization and Python
-with PyTorch.
+Ten English and Vietnamese queries searched all 26 chunks from five PDFs.
+Each JD had one skills query and one requirements query. A label matches
+a quote on the specified JD page, counted once even across overlapping
+chunks. Recall pools all 21 labels. Hit@5 counts queries with any matching
+chunk. MRR@5 averages the reciprocal first matching rank, with zero for misses.
 
-## Conclusion
+BM25+ and multilingual MiniLM cosine search in in-memory Qdrant each
+returned up to 20 chunks. Both hybrid paths shared the same reciprocal
+rank fusion (k=60). One took the first five directly. The other used
+BAAI/bge-reranker-v2-m3 to select five from the same top 20.
 
-Use **BM25+ for skill lookup** and **hybrid retrieval with reranking for
-requirements lookup** as initial defaults. On this set, BM25+ covered more
-skill evidence, while hybrid covered every labeled requirement and ranked
-the first relevant result higher on average across all tasks. Semantic
-search added useful evidence for JD 5 despite its lower overall coverage
-when run on its own.
+One timed pass per query after a warm-up on an Intel Core i7-13620H,
+PyTorch 2.15.0 CPU, four OpenMP threads. Both hybrid estimates include
+the same serial lexical search, query embedding, vector search and fusion
+time plus their own selection step. Timings exclude model loading, corpus
+indexing, database reads and generation. They are indicative on this machine.
 
-Treat these defaults as provisional. Five JDs and one query per task per
-JD make this a small benchmark. The labels cover selected facts, so the
-scores measure retrieval of those facts rather than exhaustive extraction
-or the accuracy of generated answers. Inspect the JD 5 skill query at
-each stage of the hybrid pipeline to locate where its evidence dropped
-out, then repeat the comparison on more JDs before changing the production
-default.
-
-Run the benchmark from the repository root.
+[Per-query results](retrieval_results.csv) include ranks, missed quotes and
+latency. JDn-Cm identifies JD n and the one-based chunk index m across the
+full corpus in JD order. Run from the repository root with cached models.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever
+$env:HF_HUB_OFFLINE = "1"
+$env:OMP_NUM_THREADS = "4"
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --output backend/tests/retrieval_results.csv
 ```
