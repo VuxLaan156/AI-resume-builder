@@ -12,6 +12,10 @@ if TYPE_CHECKING:
 
 from ..DocumentExtractor import TextBlock
 
+RERANKER_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+RERANK_CANDIDATES = 15
+
+
 def _tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", normalize("NFC", text).casefold())
 
@@ -19,13 +23,14 @@ def _tokenize(text: str) -> list[str]:
 def _get_reranker() -> CrossEncoder:
     from sentence_transformers import CrossEncoder
 
-    return CrossEncoder("BAAI/bge-reranker-v2-m3")
+    return CrossEncoder(RERANKER_MODEL)
+
 
 def retrieve_chunks(
     query: str,
     chunks: Sequence[TextBlock],
     *,
-    candidate_k: int = 20,
+    candidate_k: int = RERANK_CANDIDATES,
     top_k: int = 5,
 ) -> list[TextBlock]:
     """Rerank lexical matches from chunks already scoped to the current user."""

@@ -1,4 +1,4 @@
-"""Run a live JD extraction smoke test with NVIDIA Nemotron Bolt."""
+"""Run a live JD extraction smoke test with OpenAI GPT-5.4 mini."""
 
 import argparse
 from pathlib import Path

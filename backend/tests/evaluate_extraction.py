@@ -7,7 +7,6 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from unittest.mock import patch
 
 import requests
 from dotenv import dotenv_values
@@ -21,40 +20,80 @@ from backend.app.services.rag.document_loader import load_document
 
 ROOT = Path(__file__).parent
 GEMINI_MODEL = "gemini-3.8-flash"
-OPENAI_MODEL = "gpt-5.4-mini"
+OPENAI_MODEL = DEFAULT_MODEL
+NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
+_NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 
 
-def analyze_openai(blocks, key: str) -> JDAnalysis:
+def analyze_nvidia(blocks) -> JDAnalysis:
+    """Extract qualifications with NVIDIA Nemotron and resolve their source IDs."""
     sources = _build_sources(blocks)
     if not sources:
-        raise ValueError("No extractable text")
+        raise ValueError("The job description has no extractable text")
+
+    api_key = os.environ.get("NVIDIA_API_KEY") or dotenv_values(_ENV_FILE).get("NVIDIA_API_KEY")
+    if not api_key:
+        raise ValueError("Set NVIDIA_API_KEY in infrastructure/.env")
+
     passages = _tag_passages(sources)
-    schema = _source_id_schema(list(sources))
-    for obj in [schema, *schema["$defs"].values()]:
-        if "properties" in obj:
-            obj["required"] = list(obj["properties"])
-            for field in obj["properties"].values():
-                field.pop("default", None)
-    payload = {
-        "model": OPENAI_MODEL, "store": False,
-        "instructions": _SYSTEM_PROMPT, "input": json.dumps(passages, ensure_ascii=False),
-        "text": {"format": {"type": "json_schema", "name": "jd_analysis",
-                            "strict": True, "schema": schema}},
-        "max_output_tokens": 8192,
-    }
-    with requests.post("https://api.openai.com/v1/responses",
-                       headers={"Authorization": f"Bearer {key}"}, json=payload,
-                       timeout=(10, 180), allow_redirects=False) as response:
-        if not response.ok:
-            error = response.json().get("error", {})
-            print("OpenAI error:", error.get("code"), error.get("param"), flush=True)
+    schema = _source_id_schema([p["source_id"] for p in passages])
+    with requests.post(
+        _NVIDIA_CHAT_URL,
+        headers={"Authorization": f"Bearer {api_key}", "Accept": "text/event-stream"},
+        json={
+            "model": NVIDIA_MODEL,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": f"{_SYSTEM_PROMPT}\nJSON schema:\n{json.dumps(schema)}",
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(passages, ensure_ascii=False),
+                },
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "jd_analysis",
+                    "schema": schema,
+                },
+            },
+            "temperature": 0,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "max_tokens": 4096,
+            "stream": True,
+        },
+        stream=True,
+        timeout=(10, 360),
+    ) as response:
         response.raise_for_status()
-        data = response.json()
-    if data.get("status") != "completed":
-        raise ValueError("Incomplete OpenAI response")
-    text = "".join(part["text"] for msg in data["output"] if msg["type"] == "message"
-                   for part in msg["content"] if part["type"] == "output_text")
-    return _resolve_analysis(text, sources)
+        content, finish_reason = _read_completion(response)
+    if finish_reason == "length":
+        raise ValueError("The model response was truncated")
+    if finish_reason != "stop" or not content:
+        raise ValueError("NVIDIA did not return a complete extraction")
+    return _resolve_analysis(content, sources)
+
+
+def _read_completion(response: requests.Response) -> tuple[str, str | None]:
+    fragments = []
+    finish_reason = None
+    for line in response.iter_lines():
+        if not line.startswith(b"data:"):
+            continue
+        data = line[5:].strip()
+        if data == b"[DONE]":
+            break
+        event = json.loads(data)
+        if event.get("error"):
+            raise ValueError("NVIDIA returned an error during extraction")
+        for choice in event.get("choices", []):
+            fragment = choice.get("delta", {}).get("content")
+            if fragment:
+                fragments.append(fragment)
+            finish_reason = choice.get("finish_reason") or finish_reason
+    return "".join(fragments), finish_reason
 
 
 def analyze_gemini(blocks, model: str, key: str) -> JDAnalysis:
@@ -161,8 +200,8 @@ def review(output: Path) -> None:
 
 
 def collect(output: Path, gemini: str | None = None, openai: bool = False) -> None:
-    if gemini or openai:
-        variable = "OPENAI_API_KEY" if openai else "GEMINI_API_KEY"
+    if gemini:
+        variable = "GEMINI_API_KEY"
         key = os.getenv(variable) or dotenv_values(_ENV_FILE).get(variable)
         if not key:
             raise SystemExit(f"Set {variable} in infrastructure/.env or the environment.")
@@ -173,14 +212,14 @@ def collect(output: Path, gemini: str | None = None, openai: bool = False) -> No
         target = output / f"jd{jd}.json"
         if target.exists():
             return
-        print(f"JD {jd} | {OPENAI_MODEL if openai else gemini or DEFAULT_MODEL}", flush=True)
+        print(f"JD {jd} | {OPENAI_MODEL if openai else gemini or NVIDIA_MODEL}", flush=True)
         blocks = load_document(pdf)
         if openai:
-            result = analyze_openai(blocks, key)
+            result = analyze_jd(blocks)
         elif gemini:
             result = analyze_gemini(blocks, gemini, key)
         else:
-            result = analyze_jd(blocks)
+            result = analyze_nvidia(blocks)
         target.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
         print(f"Saved JD {jd}", flush=True)
 
@@ -204,21 +243,13 @@ def collect(output: Path, gemini: str | None = None, openai: bool = False) -> No
                 return
         raise SystemExit(f"No response for JDs {pending}")
 
-    # Allow for queueing on NVIDIA's hosted endpoint during this benchmark only.
-    post = requests.post
-
-    def extended_post(*args, **kwargs):
-        kwargs["timeout"] = (10, 360)
-        return post(*args, **kwargs)
-
-    with patch("backend.app.services.jd_analyzer.requests.post", extended_post):
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            jobs = {jd: pool.submit(run, jd) for jd in range(1, 6)}
-            for jd, job in jobs.items():
-                if error := job.exception():
-                    print(f"JD {jd}: {error}", flush=True)
-            if any(job.exception() for job in jobs.values()):
-                raise SystemExit(1)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        jobs = {jd: pool.submit(run, jd) for jd in range(1, 6)}
+        for jd, job in jobs.items():
+            if error := job.exception():
+                print(f"JD {jd}: {error}", flush=True)
+        if any(job.exception() for job in jobs.values()):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

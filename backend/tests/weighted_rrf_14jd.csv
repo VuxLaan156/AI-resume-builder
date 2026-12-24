@@ -1,0 +1,61 @@
+jd,topic,evidence,rank_50_50,rank_60_40,rank_40_60,rank_30_70,rank_70_30
+1,skills,"PyTorch, TensorFlow, Scikit-learn",4,4,3,4,4
+1,skills,SQL/NoSQL,4,4,3,4,4
+1,requirements,Tốt nghiệp Đại học trở lên,7,7,7,6,6
+1,requirements,phát triển và triển khai các mô hình,7,7,7,6,6
+2,skills,"LangChain, LlamaIndex",14,14,,,14
+2,skills,"Qdrant, Milvus, Pinecone",1,1,1,1,1
+2,requirements,backend/API bất đồng bộ,,17,,,17
+2,requirements,xử lý dữ liệu đa định dạng,2,2,2,2,2
+3,skills,"OpenCV, PyTorch, Torchvision",10,8,,,8
+3,skills,"mAP, IoU, MOTA",3,3,2,2,3
+3,requirements,"Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông",4,4,5,7,4
+3,requirements,ánh sáng yếu,1,1,1,1,1
+4,skills,Terraform hoặc Ansible,4,4,4,4,3
+4,skills,"Prometheus, Grafana, OpenTelemetry",4,4,4,4,3
+4,requirements,"DevOps, Cloud Infrastructure hoặc MLOps",7,7,7,7,7
+4,requirements,"Docker, Kubernetes và ít nhất một nền tảng đám mây",7,7,7,7,7
+5,skills,tối ưu hóa phi tuyến,7,5,8,11,5
+5,skills,Python và PyTorch,7,5,8,11,5
+5,requirements,Bằng Thạc sĩ hoặc Tiến sĩ,11,,8,8,
+5,requirements,kinh nghiệm nghiên cứu ứng dụng tương đương,11,,8,8,
+5,requirements,dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học,3,3,3,3,3
+6,skills,Thành thạo Excel và phần mềm kế toán/ERP.,3,3,4,4,3
+6,skills,bảo mật thông tin,3,3,4,4,3
+6,requirements,"Tốt nghiệp Đại học trở lên chuyên ngành Kế toán, Kiểm toán, Tài chính.",10,,9,9,
+6,requirements,Có từ 1 năm kinh nghiệm ở vị trí tương đương.,10,,9,9,
+7,skills,"Outstanding communication skills, both written and spoken",2,2,2,2,2
+7,skills,Proven organisation skills and ability to meet deadlines with quality results,2,2,2,2,2
+7,requirements,3-5 years’ experience in the hospitality industry,7,,7,7,
+7,requirements,Food Safety and Hygiene Certificate level 2 or 3,9,,9,9,
+8,skills,"thành thạo Email, MS 365 và các công cụ Office",11,,11,11,
+8,skills,"kỹ năng nghe, nói, đọc, viết đáp ứng yêu cầu trao đổi với khách hàng nước ngoài",,,17,17,
+8,requirements,Tối thiểu 03 năm kinh nghiệm làm việc trong lĩnh vực tương đương,3,5,3,2,5
+8,requirements,Có chứng chỉ hoặc kiến thức vững về ISO/IEC 17025 là lợi thế.,13,13,,,13
+9,skills,Advanced problem-solving experience (8D Method),12,,9,9,
+9,skills,Knowledge of Process Capability studies and gauge R & R’s in support of PPAP activities is highly desirable,12,,9,9,
+9,requirements,The ideal candidate will have five years of related experience and/or training; or equivalent combination of training and experience.,3,3,3,4,2
+9,requirements,Individual must have ability to make independent decisions that may be of a complex nature.,8,8,,,8
+10,skills,Nắm vững nghiệp vụ khai báo hải quan và xử lý chứng từ xuất nhập khẩu.,1,1,1,1,1
+10,skills,"Thành thạo Microsoft Office, đặc biệt là Excel và Word.",3,5,2,2,5
+10,requirements,Ứng viên có từ 1-2 năm kinh nghiệm ở vị trí tương đương.,8,,8,8,
+10,requirements,"Ưu tiên ứng viên có kinh nghiệm làm việc tại công ty sản xuất, thương mại hoặc doanh nghiệp có hoạt động xuất khẩu.",8,,8,8,
+11,skills,Familiarity with NEC contracts and cost management best practices,1,1,1,1,1
+11,skills,Producing cost reports and cost forecasting,4,4,4,3,4
+11,requirements,Degree-qualified and working towards (or already have) chartered status,2,2,2,3,2
+11,requirements,"Quantity Surveying & Estimating, ideally in large-scale infrastructure projects",2,2,2,3,2
+12,skills,"Quan trắc hiện trường: Nước, khí, đất, trầm tích, bùn, chất thải rắn,…",1,1,1,1,1
+12,skills,"Thực hiện, duy trì và phát triển phòng Phân tích tuân thủ theo ISO/IEC 17025, VIMCERTS 052.",1,1,1,1,1
+12,requirements,Kinh nghiệm (Experiences): Không yêu cầu,3,3,4,4,2
+12,requirements,"Tốt nghiệp trung cấp trở lên về chuyên ngành hóa, môi trường hoặc các ngành có liên quan.",3,3,4,4,2
+12,requirements,Sẵn sàng đi công tác xa khi có yêu cầu.,3,3,4,4,2
+13,skills,Hands-on experience with oscilloscopes and logic analyzers for hardware/software troubleshooting.,14,,11,11,
+13,skills,"Ability to analyze measurement data using Python, JMP or MATLAB",14,,11,11,
+13,requirements,Master's degree or above,9,9,,,9
+13,requirements,Open to fresh graduates and candidates with up to 2 years of relevant work experience.,5,6,5,6,6
+13,requirements,Willingness to travel overseas for equipment delivery and production support.,2,2,2,2,2
+14,skills,"Good computer skills (Excel, Word, PowerPoint)",,,,,
+14,skills,Ability to type 45wpm,,,,,
+14,requirements,Bachelor's Degree or equivalent work experience,11,,11,11,
+14,requirements,1 year of Air Export specific experience,11,,11,11,
+14,requirements,IATA certification (preferred),,,,,

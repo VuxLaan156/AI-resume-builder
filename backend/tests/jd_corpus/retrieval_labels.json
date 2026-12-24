@@ -1,0 +1,419 @@
+[
+  {
+    "jd": "JD06",
+    "topic": "skills",
+    "language": "vi",
+    "query": "Kế toán thanh toán tại Chinh Dai cần thành thạo những công cụ nào và phải bảo vệ thông tin ra sao?",
+    "evidence": [
+      {
+        "id": "JD06-skills-1",
+        "line": 18,
+        "start": 857,
+        "end": 898,
+        "quote": "Thành thạo Excel và phần mềm kế toán/ERP."
+      },
+      {
+        "id": "JD06-skills-2",
+        "line": 19,
+        "start": 950,
+        "end": 967,
+        "quote": "bảo mật thông tin"
+      }
+    ]
+  },
+  {
+    "jd": "JD06",
+    "topic": "requirements",
+    "language": "en",
+    "query": "What degree level, fields of study and minimum prior experience does Chinh Dai expect for its payment accountant?",
+    "evidence": [
+      {
+        "id": "JD06-requirements-1",
+        "line": 16,
+        "start": 740,
+        "end": 810,
+        "quote": "Tốt nghiệp Đại học trở lên chuyên ngành Kế toán, Kiểm toán, Tài chính."
+      },
+      {
+        "id": "JD06-requirements-2",
+        "line": 17,
+        "start": 811,
+        "end": 856,
+        "quote": "Có từ 1 năm kinh nghiệm ở vị trí tương đương."
+      }
+    ]
+  },
+  {
+    "jd": "JD07",
+    "topic": "skills",
+    "language": "en",
+    "query": "What communication and organisational skills does The Savoy expect from its Pastry Chef de Partie?",
+    "evidence": [
+      {
+        "id": "JD07-skills-1",
+        "line": 31,
+        "start": 1898,
+        "end": 1955,
+        "quote": "Outstanding communication skills, both written and spoken"
+      },
+      {
+        "id": "JD07-skills-2",
+        "line": 34,
+        "start": 2116,
+        "end": 2193,
+        "quote": "Proven organisation skills and ability to meet deadlines with quality results"
+      }
+    ]
+  },
+  {
+    "jd": "JD07",
+    "topic": "requirements",
+    "language": "vi",
+    "query": "Vị trí Pastry Chef de Partie tại The Savoy yêu cầu bao nhiêu năm trong ngành dịch vụ khách sạn và chứng nhận an toàn thực phẩm cấp nào?",
+    "evidence": [
+      {
+        "id": "JD07-requirements-1",
+        "line": 29,
+        "start": 1772,
+        "end": 1821,
+        "quote": "3-5 years’ experience in the hospitality industry"
+      },
+      {
+        "id": "JD07-requirements-2",
+        "line": 37,
+        "start": 2253,
+        "end": 2301,
+        "quote": "Food Safety and Hygiene Certificate level 2 or 3"
+      }
+    ]
+  },
+  {
+    "jd": "JD08",
+    "topic": "skills",
+    "language": "en",
+    "query": "Which office tools and English communication abilities does the Eurofins testing results team lead in Cần Thơ need?",
+    "evidence": [
+      {
+        "id": "JD08-skills-1",
+        "line": 41,
+        "start": 2144,
+        "end": 2190,
+        "quote": "thành thạo Email, MS 365 và các công cụ Office"
+      },
+      {
+        "id": "JD08-skills-2",
+        "line": 40,
+        "start": 2003,
+        "end": 2082,
+        "quote": "kỹ năng nghe, nói, đọc, viết đáp ứng yêu cầu trao đổi với khách hàng nước ngoài"
+      }
+    ]
+  },
+  {
+    "jd": "JD08",
+    "topic": "requirements",
+    "language": "vi",
+    "query": "Trưởng nhóm Tư vấn kết quả thử nghiệm tại Cần Thơ cần tối thiểu bao nhiêu năm kinh nghiệm và chứng chỉ hoặc kiến thức nào là lợi thế?",
+    "evidence": [
+      {
+        "id": "JD08-requirements-1",
+        "line": 38,
+        "start": 1652,
+        "end": 1716,
+        "quote": "Tối thiểu 03 năm kinh nghiệm làm việc trong lĩnh vực tương đương"
+      },
+      {
+        "id": "JD08-requirements-2",
+        "line": 47,
+        "start": 2377,
+        "end": 2438,
+        "quote": "Có chứng chỉ hoặc kiến thức vững về ISO/IEC 17025 là lợi thế."
+      }
+    ]
+  },
+  {
+    "jd": "JD09",
+    "topic": "skills",
+    "language": "vi",
+    "query": "Bosch đánh giá cao phương pháp giải quyết vấn đề nào và kiến thức đo lường nào để hỗ trợ PPAP cho vị trí Quality Engineer?",
+    "evidence": [
+      {
+        "id": "JD09-skills-1",
+        "line": 37,
+        "start": 2925,
+        "end": 2972,
+        "quote": "Advanced problem-solving experience (8D Method)"
+      },
+      {
+        "id": "JD09-skills-2",
+        "line": 38,
+        "start": 3060,
+        "end": 3167,
+        "quote": "Knowledge of Process Capability studies and gauge R & R’s in support of PPAP activities is highly desirable"
+      }
+    ]
+  },
+  {
+    "jd": "JD09",
+    "topic": "requirements",
+    "language": "en",
+    "query": "What combination of training or experience is acceptable for the Bosch Quality Engineer, and what independent decisions must they be able to make?",
+    "evidence": [
+      {
+        "id": "JD09-requirements-1",
+        "line": 35,
+        "start": 2463,
+        "end": 2596,
+        "quote": "The ideal candidate will have five years of related experience and/or training; or equivalent combination of training and experience."
+      },
+      {
+        "id": "JD09-requirements-2",
+        "line": 41,
+        "start": 3436,
+        "end": 3527,
+        "quote": "Individual must have ability to make independent decisions that may be of a complex nature."
+      }
+    ]
+  },
+  {
+    "jd": "JD10",
+    "topic": "skills",
+    "language": "vi",
+    "query": "Chuyên viên xuất nhập khẩu ở Hưng Yên cần nắm vững nghiệp vụ hải quan nào và sử dụng thành thạo những phần mềm văn phòng nào?",
+    "evidence": [
+      {
+        "id": "JD10-skills-1",
+        "line": 60,
+        "start": 4211,
+        "end": 4281,
+        "quote": "Nắm vững nghiệp vụ khai báo hải quan và xử lý chứng từ xuất nhập khẩu."
+      },
+      {
+        "id": "JD10-skills-2",
+        "line": 64,
+        "start": 4499,
+        "end": 4554,
+        "quote": "Thành thạo Microsoft Office, đặc biệt là Excel và Word."
+      }
+    ]
+  },
+  {
+    "jd": "JD10",
+    "topic": "requirements",
+    "language": "en",
+    "query": "For the import/export specialist in Hưng Yên, how much experience is expected and which types of employers are preferred?",
+    "evidence": [
+      {
+        "id": "JD10-requirements-1",
+        "line": 56,
+        "start": 3889,
+        "end": 3945,
+        "quote": "Ứng viên có từ 1-2 năm kinh nghiệm ở vị trí tương đương."
+      },
+      {
+        "id": "JD10-requirements-2",
+        "line": 57,
+        "start": 3946,
+        "end": 4061,
+        "quote": "Ưu tiên ứng viên có kinh nghiệm làm việc tại công ty sản xuất, thương mại hoặc doanh nghiệp có hoạt động xuất khẩu."
+      }
+    ]
+  },
+  {
+    "jd": "JD11",
+    "topic": "skills",
+    "language": "en",
+    "query": "Which contract environment should the Turner & Townsend Quantity Surveyor know, and what cost reporting work is involved after award?",
+    "evidence": [
+      {
+        "id": "JD11-skills-1",
+        "line": 42,
+        "start": 3228,
+        "end": 3293,
+        "quote": "Familiarity with NEC contracts and cost management best practices"
+      },
+      {
+        "id": "JD11-skills-2",
+        "line": 32,
+        "start": 2658,
+        "end": 2701,
+        "quote": "Producing cost reports and cost forecasting"
+      }
+    ]
+  },
+  {
+    "jd": "JD11",
+    "topic": "requirements",
+    "language": "vi",
+    "query": "Ứng viên Quantity Surveyor của Turner & Townsend cần bằng cấp và tình trạng chartered như thế nào, và kinh nghiệm dự án nào được ưu tiên?",
+    "evidence": [
+      {
+        "id": "JD11-requirements-1",
+        "line": 41,
+        "start": 3128,
+        "end": 3199,
+        "quote": "Degree-qualified and working towards (or already have) chartered status"
+      },
+      {
+        "id": "JD11-requirements-2",
+        "line": 40,
+        "start": 3015,
+        "end": 3094,
+        "quote": "Quantity Surveying & Estimating, ideally in large-scale infrastructure projects"
+      }
+    ]
+  },
+  {
+    "jd": "JD12",
+    "topic": "skills",
+    "language": "en",
+    "query": "Which environmental samples does the Eurofins field officer in HCM monitor, and which laboratory standards apply?",
+    "evidence": [
+      {
+        "id": "JD12-skills-1",
+        "line": 6,
+        "start": 102,
+        "end": 172,
+        "quote": "Quan trắc hiện trường: Nước, khí, đất, trầm tích, bùn, chất thải rắn,…"
+      },
+      {
+        "id": "JD12-skills-2",
+        "line": 12,
+        "start": 626,
+        "end": 717,
+        "quote": "Thực hiện, duy trì và phát triển phòng Phân tích tuân thủ theo ISO/IEC 17025, VIMCERTS 052."
+      }
+    ]
+  },
+  {
+    "jd": "JD12",
+    "topic": "requirements",
+    "language": "vi",
+    "query": "Nhân viên lấy mẫu môi trường của Eurofins có cần kinh nghiệm trước đó không, trình độ tối thiểu và yêu cầu đi công tác là gì?",
+    "evidence": [
+      {
+        "id": "JD12-requirements-1",
+        "line": 19,
+        "start": 1048,
+        "end": 1088,
+        "quote": "Kinh nghiệm (Experiences): Không yêu cầu"
+      },
+      {
+        "id": "JD12-requirements-2",
+        "line": 20,
+        "start": 1151,
+        "end": 1240,
+        "quote": "Tốt nghiệp trung cấp trở lên về chuyên ngành hóa, môi trường hoặc các ngành có liên quan."
+      },
+      {
+        "id": "JD12-requirements-3",
+        "line": 26,
+        "start": 1457,
+        "end": 1496,
+        "quote": "Sẵn sàng đi công tác xa khi có yêu cầu."
+      }
+    ]
+  },
+  {
+    "jd": "JD13",
+    "topic": "skills",
+    "language": "vi",
+    "query": "Kỹ sư firmware thiết bị của Western Digital cần dùng dụng cụ nào để gỡ lỗi và phần mềm nào để phân tích số liệu đo?",
+    "evidence": [
+      {
+        "id": "JD13-skills-1",
+        "line": 28,
+        "start": 3713,
+        "end": 3810,
+        "quote": "Hands-on experience with oscilloscopes and logic analyzers for hardware/software troubleshooting."
+      },
+      {
+        "id": "JD13-skills-2",
+        "line": 28,
+        "start": 3811,
+        "end": 3874,
+        "quote": "Ability to analyze measurement data using Python, JMP or MATLAB"
+      }
+    ]
+  },
+  {
+    "jd": "JD13",
+    "topic": "requirements",
+    "language": "en",
+    "query": "What minimum degree, experience range and overseas travel commitment does Western Digital specify for the equipment firmware role?",
+    "evidence": [
+      {
+        "id": "JD13-requirements-1",
+        "line": 25,
+        "start": 2732,
+        "end": 2756,
+        "quote": "Master's degree or above"
+      },
+      {
+        "id": "JD13-requirements-2",
+        "line": 25,
+        "start": 2933,
+        "end": 3019,
+        "quote": "Open to fresh graduates and candidates with up to 2 years of relevant work experience."
+      },
+      {
+        "id": "JD13-requirements-3",
+        "line": 30,
+        "start": 4295,
+        "end": 4372,
+        "quote": "Willingness to travel overseas for equipment delivery and production support."
+      }
+    ]
+  },
+  {
+    "jd": "JD14",
+    "topic": "skills",
+    "language": "en",
+    "query": "Which desktop applications and typing speed does Expeditors expect for its Air Export Agent?",
+    "evidence": [
+      {
+        "id": "JD14-skills-1",
+        "line": 29,
+        "start": 1578,
+        "end": 1624,
+        "quote": "Good computer skills (Excel, Word, PowerPoint)"
+      },
+      {
+        "id": "JD14-skills-2",
+        "line": 30,
+        "start": 1625,
+        "end": 1646,
+        "quote": "Ability to type 45wpm"
+      }
+    ]
+  },
+  {
+    "jd": "JD14",
+    "topic": "requirements",
+    "language": "vi",
+    "query": "Vị trí Air Export Agent tại Expeditors chấp nhận gì thay cho bằng đại học, cần bao lâu làm xuất khẩu hàng không và ưu tiên chứng chỉ nào?",
+    "evidence": [
+      {
+        "id": "JD14-requirements-1",
+        "line": 24,
+        "start": 1252,
+        "end": 1299,
+        "quote": "Bachelor's Degree or equivalent work experience"
+      },
+      {
+        "id": "JD14-requirements-2",
+        "line": 25,
+        "start": 1300,
+        "end": 1340,
+        "quote": "1 year of Air Export specific experience"
+      },
+      {
+        "id": "JD14-requirements-3",
+        "line": 31,
+        "start": 1647,
+        "end": 1677,
+        "quote": "IATA certification (preferred)"
+      }
+    ]
+  }
+]
