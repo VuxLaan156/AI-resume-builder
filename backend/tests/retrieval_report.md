@@ -13,7 +13,7 @@ several chunks contain it. A blank rank means no match in the first 20.
 | 15 | 18/21 (85.7%) | [16/21](retrieval_results_15.csv) |
 | 20 | 21/21 (100%) | [19/21](retrieval_results.csv) |
 
-At the current limit of 10, all four misses occurred before reranking.
+At the original limit of 10, all four misses occurred before reranking.
 JD 2's backend requirement ranked 11th, JD 3's vision libraries ranked 16th,
 and two JD 5 education or experience quotes ranked 18th. With 20 candidates,
 the reranker dropped both JD 5 skills quotes from rank 7 out of the top five.
@@ -77,8 +77,8 @@ indexing, database reads and generation. They are indicative on this machine.
 
 [Per-query results](retrieval_results.csv) include ranks, missed quotes and
 latency. JDn-Cm identifies JD n and the one-based chunk index m across the
-full corpus in JD order. The current default uses 10 candidates. Run from the
-repository root with cached models to refresh the 10-candidate results.
+full corpus in JD order. The current default is [MiniLM with 15 candidates](reranker_comparison.md).
+Use commit `b45ec71` and cached models to reproduce the historical 10-candidate BGE results.
 
 ```powershell
 $env:HF_HUB_OFFLINE = "1"

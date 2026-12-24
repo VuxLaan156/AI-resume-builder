@@ -21,9 +21,9 @@ against the returned top five, independently of candidate recall.
 These are development results. JD15–20 remain reserved. Timing is from
 separate single passes, and even the unchanged methods ran slower during
 the second pass. The entire latency increase cannot be attributed to the
-candidate count. The production cutoff remains 10.
+candidate count. The app now uses [MiniLM with 15 candidates](reranker_comparison.md).
 
-Reproduce the 15-candidate run in PowerShell from the project root. The
+Reproduce this historical BGE run at commit `b45ec71` in PowerShell from the project root. The
 override is local to this benchmark process.
 
 ```powershell
@@ -136,7 +136,7 @@ selects the final five. Timings exclude model loading, indexing and generation.
 Recall pools distinct labeled quotes per query. Hit counts queries with any
 matching chunk. MRR averages reciprocal first matching rank, zero for a miss.
 
-Run from the repository root with cached models and local development snapshots.
+Use commit `b45ec71` for these historical BGE commands with cached models and local development snapshots.
 
 ```powershell
 $env:HF_HUB_OFFLINE = "1"

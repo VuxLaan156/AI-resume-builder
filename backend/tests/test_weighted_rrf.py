@@ -1,7 +1,8 @@
 import unittest
+from unittest.mock import patch
 from uuid import UUID
 
-from backend.app.services.rag.pipeline import SearchChunk, fuse_candidates
+from backend.app.services.rag.pipeline import SearchChunk, fuse_candidates, rank_hybrid
 
 
 class WeightedRRFTests(unittest.TestCase):
@@ -14,6 +15,13 @@ class WeightedRRFTests(unittest.TestCase):
     def test_shared_candidate_accumulates_and_ties_keep_lexical_order(self):
         a, b, c = self.a, self.b, self.c
         self.assertEqual(fuse_candidates([a, c], [b, c]), [c, a, b])
+
+    @patch("backend.app.services.rag.pipeline.rerank_chunks")
+    def test_hybrid_default_reranks_fifteen_equal_weight_candidates(self, rerank):
+        chunks = [SearchChunk(chunk_id=UUID(int=i), document_id=UUID(int=0), text=str(i))
+                  for i in range(40)]
+        rank_hybrid("test", chunks[::2], chunks[1::2])
+        rerank.assert_called_once_with("test", chunks[:15], 5)
 
     def test_weight_changes_order_before_truncation(self):
         a, b = self.a, self.b

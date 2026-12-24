@@ -12,7 +12,7 @@ from ..DocumentExtractor import TextBlock
 from .chunker import chunk_blocks
 from .document_loader import load_document
 from .embedder import get_embedder
-from .retriever import lexical_indices, rerank_chunks
+from .retriever import RERANK_CANDIDATES, lexical_indices, rerank_chunks
 from .vector_store import search_point_ids, store_points
 
 
@@ -108,7 +108,7 @@ def rank_hybrid(
 
 
 def fuse_candidates(
-    lexical: list[SearchChunk], semantic: list[SearchChunk], *, limit: int = 10,
+    lexical: list[SearchChunk], semantic: list[SearchChunk], *, limit: int = RERANK_CANDIDATES,
     lexical_weight: float = 0.5,
 ) -> list[SearchChunk]:
     """Weight lexical ranks by lexical_weight and semantic ranks by its complement."""
