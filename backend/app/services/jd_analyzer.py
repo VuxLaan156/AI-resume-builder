@@ -11,8 +11,7 @@ from dotenv import dotenv_values
 from ..schemas.job_descriptions import JDAnalysis
 from .DocumentExtractor import TextBlock
 
-DEFAULT_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
-_NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+DEFAULT_MODEL = "gpt-5.4-mini"
 _ENV_FILE = Path(__file__).resolve().parents[3] / "infrastructure" / ".env"
 _PASSAGE_BREAK = re.compile(r"(?<=[.!?;])\s+|\n[ \t]*\n|\n(?=[ \t]*[-•▪]\s)")
 _HEADINGS = {
@@ -74,53 +73,51 @@ Leave unmentioned fields null or empty. Return only the schema's JSON object.
 
 
 def analyze_jd(blocks: Iterable[TextBlock], *, model: str = DEFAULT_MODEL) -> JDAnalysis:
-    """Extract qualifications with NVIDIA Nemotron and resolve their source IDs."""
+    """Extract qualifications through the OpenAI Responses API and validate citations."""
     sources = _build_sources(blocks)
     if not sources:
-        raise ValueError("The job description has no extractable text")
-
-    api_key = os.environ.get("NVIDIA_API_KEY") or dotenv_values(_ENV_FILE).get("NVIDIA_API_KEY")
-    if not api_key:
-        raise ValueError("Set NVIDIA_API_KEY in infrastructure/.env")
-
+        raise ValueError("No extractable text")
     passages = _tag_passages(sources)
-    schema = _source_id_schema([p["source_id"] for p in passages])
+    sources = {p["source_id"]: sources[p["source_id"]] for p in passages}
+    key = os.environ.get("OPENAI_API_KEY") or dotenv_values(_ENV_FILE).get("OPENAI_API_KEY")
+    if not key:
+        raise ValueError("Set OPENAI_API_KEY in infrastructure/.env or the environment")
+
+    # Strict structured output requires all properties, including nullable fields.
+    schema = _source_id_schema(list(sources))
+    for obj in [schema, *schema["$defs"].values()]:
+        if "properties" in obj:
+            obj["required"] = list(obj["properties"])
+            for field in obj["properties"].values():
+                field.pop("default", None)
+    payload = {
+        "model": model, "store": False,
+        "instructions": _SYSTEM_PROMPT, "input": json.dumps(passages, ensure_ascii=False),
+        "text": {"format": {"type": "json_schema", "name": "jd_analysis",
+                            "strict": True, "schema": schema}},
+        "max_output_tokens": 8192,
+    }
     with requests.post(
-        _NVIDIA_CHAT_URL,
-        headers={"Authorization": f"Bearer {api_key}", "Accept": "text/event-stream"},
-        json={
-            "model": model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": f"{_SYSTEM_PROMPT}\nJSON schema:\n{json.dumps(schema)}",
-                },
-                {
-                    "role": "user",
-                    "content": json.dumps(passages, ensure_ascii=False),
-                },
-            ],
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "jd_analysis",
-                    "schema": schema,
-                },
-            },
-            "temperature": 0,
-            "chat_template_kwargs": {"enable_thinking": False},
-            "max_tokens": 4096,
-            "stream": True,
-        },
-        stream=True,
-        timeout=(10, 120),
+        "https://api.openai.com/v1/responses",
+        headers={"Authorization": f"Bearer {key}"},
+        json=payload,
+        timeout=(10, 180),
+        allow_redirects=False,
     ) as response:
         response.raise_for_status()
-        content, finish_reason = _read_completion(response)
-    if finish_reason == "length":
-        raise ValueError("The model response was truncated")
-    if finish_reason != "stop" or not content:
-        raise ValueError("NVIDIA did not return a complete extraction")
+        data = response.json()
+    if not isinstance(data, dict) or data.get("status") != "completed":
+        raise ValueError("Incomplete OpenAI response")
+    try:
+        content = "".join(
+            part["text"]
+            for message in data["output"] if message["type"] == "message"
+            for part in message["content"] if part["type"] == "output_text"
+        )
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Invalid OpenAI response") from exc
+    if not content:
+        raise ValueError("OpenAI returned no extraction")
     return _resolve_analysis(content, sources)
 
 
@@ -199,26 +196,6 @@ def _resolve_analysis(content: str, sources: dict[str, TextBlock]) -> JDAnalysis
         if evidence is None or _normalized(analysis.title) not in _normalized(evidence.source_quote):
             raise ValueError("The job title must appear in its cited passage")
     return analysis
-
-
-def _read_completion(response: requests.Response) -> tuple[str, str | None]:
-    fragments = []
-    finish_reason = None
-    for line in response.iter_lines():
-        if not line.startswith(b"data:"):
-            continue
-        data = line[5:].strip()
-        if data == b"[DONE]":
-            break
-        event = json.loads(data)
-        if event.get("error"):
-            raise ValueError("NVIDIA returned an error during extraction")
-        for choice in event.get("choices", []):
-            fragment = choice.get("delta", {}).get("content")
-            if fragment:
-                fragments.append(fragment)
-            finish_reason = choice.get("finish_reason") or finish_reason
-    return "".join(fragments), finish_reason
 
 
 def _normalized(text: str) -> str:

@@ -7,7 +7,7 @@
 
 ## Interview context
 
-The extraction work covered English and Vietnamese heading detection, requirements spanning page breaks, filtering job duties and preserving alternatives. Three regression tests passed. The evaluation compared one run per revision on the same five documents used for tuning. The final run captured 160 of 162 facts and classified 158 correctly. These are development-set recall figures. Production uses NVIDIA and its accuracy remains unverified.
+The extraction work covered English and Vietnamese heading detection, requirements spanning page breaks, filtering job duties and preserving alternatives. Three regression tests passed. The evaluation compared one run per revision on the same five documents used for tuning. The final run captured 160 of 162 facts and classified 158 correctly. These are development-set recall figures. The JD API now defaults to GPT-5.4 mini.
 
 The [14-JD benchmark](backend/tests/retrieval_comparison.md) used BM25+, multilingual MiniLM, Qdrant and equal-weight reciprocal rank fusion. Hybrid search alone recovered 29 of 60 labels. BGE reranking recovered 44 with 10 candidates and 55 with 15 candidates. Mean CPU latency was 7.17 and 20.35 seconds per query respectively in separate runs. Production retained the 10-candidate cutoff. The six reserved test JDs were excluded.
 

@@ -81,6 +81,9 @@ to the source document.
 
 Run `python -m alembic upgrade head` from the repository root before using
 the JD endpoints. Both endpoints require HTTP Basic authentication.
+Set `OPENAI_API_KEY` in the backend environment or `infrastructure/.env`.
+Analysis sends the selected JD passages to OpenAI's GPT-5.4 mini using the
+Responses API with `store=false`. Reading saved results makes no model call.
 
 - `POST /job-descriptions/analyze` accepts either `{"text":"..."}` or
   `{"document_id":"<uuid>"}` for an uploaded job description owned by the
