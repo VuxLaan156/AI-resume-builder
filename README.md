@@ -116,6 +116,29 @@ checked for relevance and unsupported claims.
 Qdrant is used for vector storage and semantic retrieval. PostgreSQL
 remains responsible for structured application data and relationships.
 
+#### Candidate–JD matching
+
+Send an authenticated `POST /job-descriptions/{job_id}/match` with no body.
+Use the ID returned by `POST /job-descriptions/analyze`. The endpoint reads
+the saved analysis and recomputes the report on each request. It does not
+save the report or generate a resume.
+
+Each result preserves the JD requirement, priority, quote and page. The
+report counts `matched`, `partial` and `unsupported` requirements. Partial
+means some conditions remain unverified, such as years of experience.
+Unsupported means no supporting evidence was found in the material reviewed.
+One hybrid search selects up to five completed personal document chunks
+for the entire JD, so relevant passages can be missed.
+
+When requirements and candidate evidence exist, GPT-5.4 mini receives the
+requirements, professional profile fields and retrieved passages through
+the OpenAI API with `store=false`. This uses `OPENAI_API_KEY` and incurs
+API charges. Account and contact fields are excluded, though free text
+may contain personal information. The server verifies each candidate quote
+against its source and returns the profile record ID or document ID, chunk
+ID and available page number. Review the cited text to check the model's
+interpretation.
+
 ### 4.5 Resume Generation and Templates
 
 Users can select a resume template and generate a resume for a

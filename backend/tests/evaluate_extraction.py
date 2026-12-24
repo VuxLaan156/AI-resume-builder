@@ -13,10 +13,11 @@ from dotenv import dotenv_values
 
 from backend.app.schemas.job_descriptions import JDAnalysis
 from backend.app.services.jd_analyzer import (
-    DEFAULT_MODEL, _ENV_FILE, _SYSTEM_PROMPT, _build_sources, _resolve_analysis,
+    DEFAULT_MODEL, _SYSTEM_PROMPT, _build_sources, _resolve_analysis,
     _source_id_schema, _tag_passages, analyze_jd,
 )
 from backend.app.services.rag.document_loader import load_document
+from backend.app.services.structured_response import _ENV_FILE
 
 ROOT = Path(__file__).parent
 GEMINI_MODEL = "gemini-3.8-flash"

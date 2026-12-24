@@ -1,4 +1,5 @@
 """Run against migrated PostgreSQL with JD_TEST_POSTGRES=1. All writes roll back."""
+import json
 import os
 import unittest
 from pathlib import Path
@@ -14,9 +15,10 @@ from sqlalchemy.orm import Session
 from backend.app.api import job_descriptions as api
 from backend.app.api.dependencies import get_current_user
 from backend.app.db.session import get_engine, get_session
-from backend.app.models.documents import Document
+from backend.app.models.documents import Document, DocumentChunk
 from backend.app.models.job_descriptions import JobDescription
-from backend.app.models.profile import User
+from backend.app.models.profile import Profile, User
+from backend.app.models.skill import Skill
 from backend.app.schemas.job_descriptions import JDAnalysis
 
 
@@ -73,6 +75,62 @@ class JobPersistenceTests(unittest.TestCase):
         self.assertEqual(self.client.get(url).json(), {**saved, "description": text})
         self.user = self.users[1]
         self.assertEqual(self.client.get(url).status_code, 404)
+
+    @patch("backend.app.services.rag.pipeline.rerank_chunks", side_effect=lambda q, rows, k: rows)
+    @patch("backend.app.services.candidate_matching.structured_response")
+    def test_match_is_owner_scoped_and_cites_only_candidate_data(self, model, rerank):
+        self.analyze.return_value = JDAnalysis.model_validate({
+            "required_skills": [{"name": "Python", "source_quote": "Python required"}],
+            "experience_requirements": [{"text": "3 years SQL", "source_quote": "3 years SQL",
+                                         "level": "required", "min_years": 3}],
+        })
+        saved = self.client.post("/job-descriptions/analyze", json={"text": "Python and SQL"}).json()
+        url = f"/job-descriptions/{saved['id']}/match"
+        self.user = self.users[1]
+        self.assertEqual(self.client.post(url).status_code, 404)
+        self.user = self.users[0]
+        model.assert_not_called()
+        for user in self.users:
+            profile = Profile(user_id=user.id, contact_info={"phone": "private"})
+            self.session.add(profile)
+            self.session.flush()
+            skill = Skill(profile_id=profile.id, skill_name="Python" if user == self.user else "private")
+            self.session.add(skill)
+            if user == self.user:
+                own_skill = skill
+            for category, status in [("personal", "completed"), ("job_description", "completed"),
+                                     ("personal", "pending")]:
+                doc = Document(user_id=user.id, category=category, processing_status=status,
+                               file_name="cv.txt", file_path=str(uuid4()))
+                self.session.add(doc)
+                self.session.flush()
+                allowed = user == self.user and category == "personal" and status == "completed"
+                chunk = DocumentChunk(document_id=doc.id, chunk_order=0, page_number=2,
+                                      chunk_content="Used SQL" if allowed else "SQL private")
+                self.session.add(chunk)
+                if allowed:
+                    own_chunk = chunk
+        self.session.flush()
+        model.return_value = json.dumps({"decisions": [
+            {"requirement_id": "R2", "status": "partial",
+             "citations": [{"source_id": "S2", "quote": "Used SQL"}]},
+            {"requirement_id": "R1", "status": "matched",
+             "citations": [{"source_id": "S1", "quote": "Python"}]},
+        ]})
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertNotIn("private", str(model.call_args.kwargs["inputs"]))
+        self.assertEqual(len(rerank.call_args.args[1]), 1)
+        data = response.json()
+        self.assertEqual((data["matched"], data["partial"], data["unsupported"]), (1, 1, 0))
+        skill_result, experience = data["results"]
+        self.assertEqual(skill_result["evidence"][0]["source_id"], str(own_skill.id))
+        self.assertEqual(experience["evidence"][0], {
+            "source_type": "document", "source_id": str(own_chunk.document_id),
+            "chunk_id": str(own_chunk.id), "page_number": 2, "quote": "Used SQL",
+        })
+        model.return_value = '{"decisions":[]}'
+        self.assertEqual(self.client.post(url).status_code, 502)
 
     def test_document_reanalysis_and_failed_retry(self):
         with TemporaryDirectory() as folder, patch.object(api, "UPLOAD_DIRECTORY", Path(folder)):
