@@ -108,14 +108,19 @@ def rank_hybrid(
 
 
 def fuse_candidates(
-    lexical: list[SearchChunk], semantic: list[SearchChunk], *, limit: int = 10
+    lexical: list[SearchChunk], semantic: list[SearchChunk], *, limit: int = 10,
+    lexical_weight: float = 0.5,
 ) -> list[SearchChunk]:
-    """Return the top reciprocal-rank fusion candidates before reranking."""
+    """Weight lexical ranks by lexical_weight and semantic ranks by its complement."""
+    if not 0 <= lexical_weight <= 1:
+        raise ValueError("lexical_weight must be between 0 and 1")
     scores: dict[UUID, float] = defaultdict(float)
     candidates: dict[UUID, SearchChunk] = {}
-    for ranking in (lexical, semantic):
+    for ranking, weight in ((lexical, lexical_weight), (semantic, 1 - lexical_weight)):
+        if not weight:
+            continue
         for position, chunk in enumerate(ranking, start=1):
-            scores[chunk.chunk_id] += 1 / (60 + position)
+            scores[chunk.chunk_id] += weight / (60 + position)
             candidates[chunk.chunk_id] = chunk
     fused = sorted(candidates.values(), key=lambda chunk: scores[chunk.chunk_id], reverse=True)
     return fused[:limit]

@@ -1,7 +1,8 @@
-"""Compare retrieval methods on the five JD PDFs in this directory."""
+"""Compare retrieval methods on the original PDFs or the expanded development set."""
 
 import argparse
 import csv
+import json
 from pathlib import Path
 from time import perf_counter
 from uuid import NAMESPACE_URL, uuid5
@@ -41,13 +42,42 @@ CASES = [
 ]
 
 
-def load_corpus(directory: Path):
+def development_cases(directory: Path):
+    root = directory / "jd_corpus"
+    rows = json.loads((root / "retrieval_labels.json").read_text(encoding="utf-8"))
+    expected = {(f"JD{n:02d}", topic) for n in range(6, 15) for topic in ("skills", "requirements")}
+    cases = []
+    for row in rows:
+        jd, topic = row["jd"], row["topic"]
+        if (jd, topic) not in expected:
+            raise ValueError(f"Unexpected or duplicate development case: {jd} {topic}")
+        expected.remove((jd, topic))
+        text = load_document(root / "development" / f"{jd}.txt")[0].text
+        evidence = []
+        for item in row["evidence"]:
+            start, end, quote = item["start"], item["end"], item["quote"]
+            if (not quote or not 0 <= start < end <= len(text)
+                    or text[start:end] != quote or text.count(quote) != 1
+                    or text.count("\n", 0, start) + 1 != item["line"]):
+                raise ValueError(f"Evidence no longer matches {jd}: {item['id']}")
+            evidence.append((None, quote))
+        if not evidence or len(set(evidence)) != len(evidence):
+            raise ValueError(f"Missing or duplicate evidence: {jd} {topic}")
+        cases.append((int(jd[2:]), topic, row["query"], evidence))
+    if expected:
+        raise ValueError(f"Missing development cases: {sorted(expected)}")
+    return cases
+
+
+def load_corpus(directory: Path, queries=CASES):
     chunks = []
     document_ids = {}
-    for number in sorted({case[0] for case in CASES}):
-        sources = sorted(directory.glob(f"JD {number} - *.pdf"))
+    for number in sorted({case[0] for case in queries}):
+        pattern = (f"JD {number} - *.pdf" if number <= 5
+                   else f"jd_corpus/development/JD{number:02d}.txt")
+        sources = sorted(directory.glob(pattern))
         if len(sources) != 1:
-            raise ValueError(f"Expected exactly one JD {number} PDF in {directory}")
+            raise ValueError(f"Expected exactly one {pattern} in {directory}")
         source = sources[0]
         document_id = uuid5(NAMESPACE_URL, source.name)
         document_ids[number] = document_id
@@ -68,24 +98,33 @@ def normalize(text: str) -> str:
 
 
 CUTOFFS = (5, 10, 15, 20)
+LEXICAL_PERCENTAGES = (50, 60, 40, 30, 70)
 
 
-def report_candidates(rows, output: Path | None) -> None:
+def report_candidates(rows, output: Path | None, sweep: bool = False) -> None:
+    columns = ([f"rank_{p}_{100-p}" for p in LEXICAL_PERCENTAGES]
+               if sweep else ["first_fusion_rank"])
     if output is not None:
         with output.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")
-            writer.writerow(["jd", "topic", "evidence", "first_fusion_rank"])
+            writer.writerow(["jd", "topic", "evidence", *columns])
             writer.writerows(rows)
-    for k in CUTOFFS:
-        found = sum(rank is not None and rank <= k for _, _, _, rank in rows)
-        print(f"Candidate recall@{k}: {found}/{len(rows)} ({found / len(rows):.1%})")
+    for index, column in enumerate(columns, 3):
+        if sweep:
+            print(f"\nBM25+ / Semantic: {column.removeprefix('rank_').replace('_', '/')}")
+        for k in CUTOFFS:
+            found = sum(row[index] is not None and row[index] <= k for row in rows)
+            print(f"Candidate recall@{k}: {found}/{len(rows)} ({found / len(rows):.1%})")
 
 
 def evaluate(directory: Path, lexical_only: bool, output: Path | None = None,
-             candidates_only: bool = False) -> None:
-    chunks, document_ids = load_corpus(directory)
+             candidates_only: bool = False, include_development: bool = False,
+             weight_sweep: bool = False) -> None:
+    candidates_only = candidates_only or weight_sweep
+    queries = CASES + development_cases(directory) if include_development else CASES
+    chunks, document_ids = load_corpus(directory, queries)
     cases = []
-    for number, topic, query, evidence in CASES:
+    for number, topic, query, evidence in queries:
         labels = {}
         for page, quote in evidence:
             matching = {
@@ -146,10 +185,17 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None,
                 semantic = [by_id[str(point.id)] for point in points]
                 semantic_end = perf_counter()
                 if candidates_only:
-                    fused = fuse_candidates(lexical, semantic, limit=max(CUTOFFS))
+                    # Keep retrieval fixed across weights, including tie order.
+                    rankings_by_weight = [
+                        fuse_candidates(lexical, semantic, limit=max(CUTOFFS), lexical_weight=p / 100)
+                        for p in (LEXICAL_PERCENTAGES if weight_sweep else (50,))
+                    ]
                     for quote, ids in labels.items():
-                        rank = next((i for i, c in enumerate(fused, 1) if c.chunk_id in ids), None)
-                        rows.append((number, topic, quote, rank))
+                        ranks = [
+                            next((i for i, c in enumerate(fused, 1) if c.chunk_id in ids), None)
+                            for fused in rankings_by_weight
+                        ]
+                        rows.append((number, topic, quote, *ranks))
                     continue
                 fused = fuse_candidates(lexical, semantic)
                 fusion_end = perf_counter()
@@ -192,7 +238,7 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None,
                     print(f"    Missing evidence: {'; '.join(missed)}")
 
         if candidates_only:
-            report_candidates(rows, output)
+            report_candidates(rows, output, weight_sweep)
             return
 
         if output is not None:
@@ -226,9 +272,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=Path(__file__).parent)
     parser.add_argument("--output", type=Path, help="Save evaluation results as CSV.")
+    parser.add_argument("--include-development", action="store_true",
+                        help="Include JD06–JD14 alongside the original five PDFs.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--lexical-only", action="store_true", help="Run BM25 without loading models.")
     mode.add_argument("--candidates-only", action="store_true",
                       help="Measure evidence recall at fusion ranks 5, 10, 15 and 20 without reranking.")
+    mode.add_argument("--weight-sweep", action="store_true",
+                      help="Compare five BM25+/semantic RRF weights before reranking.")
     args = parser.parse_args()
-    evaluate(args.directory, args.lexical_only, args.output, args.candidates_only)
+    evaluate(args.directory, args.lexical_only, args.output, args.candidates_only,
+             args.include_development, args.weight_sweep)

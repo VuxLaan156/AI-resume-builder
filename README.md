@@ -79,12 +79,22 @@ to the source document.
 
 ### 4.3 Job Description Management
 
-A job description can be created from an uploaded JD document or, if
-supported by the application, entered manually.
+Run `python -m alembic upgrade head` from the repository root before using
+the JD endpoints. Both endpoints require HTTP Basic authentication.
 
-The structured job description may contain: - Job title. - Company
-name. - Job description and requirements. - A reference to the original
-source document, when applicable.
+- `POST /job-descriptions/analyze` accepts either `{"text":"..."}` or
+  `{"document_id":"<uuid>"}` for an uploaded job description owned by the
+  caller. A successful response includes the analysis fields, the saved
+  JD's `id`, and a nullable `source_document_id`.
+- `GET /job-descriptions/{job_id}` returns the saved analysis and original
+  extracted text in `description`. An unknown ID or another user's JD
+  returns HTTP 404.
+
+Each pasted JD creates a new record. Reanalyzing an uploaded document
+updates its existing record without changing its ID. Failed analyses leave
+the previous result intact. PostgreSQL stores the validated analysis and
+citations in JSONB. A missing title remains null in the API and uses
+`Untitled job description` in the non-null database title column.
 
 The JD is used to identify relevant skills, qualifications, and
 experience for resume customization.

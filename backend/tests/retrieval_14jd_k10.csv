@@ -1,0 +1,113 @@
+jd,topic,method,first_rank,found,total,recall_at_5,rr_at_5,latency_ms,top1,top2,top3,top4,top5,missed
+1,skills,BM25+,,0,2,0.0,0,11.124,JD1-C1,JD1-C6,JD13-C65,JD9-C42,JD11-C53,"PyTorch, TensorFlow, Scikit-learn | SQL/NoSQL"
+1,skills,Semantic,,0,2,0.0,0,35.073,JD2-C10,JD5-C25,JD4-C20,JD1-C1,JD2-C8,"PyTorch, TensorFlow, Scikit-learn | SQL/NoSQL"
+1,skills,Hybrid,4,2,2,1.0,0.25,46.296,JD1-C1,JD4-C20,JD13-C65,JD1-C4,JD1-C2,
+1,skills,Hybrid + rerank,1,2,2,1.0,1.0,8090.636,JD1-C4,JD1-C3,JD13-C65,JD1-C1,JD4-C20,
+1,requirements,BM25+,,0,2,0.0,0,9.389,JD7-C31,JD1-C6,JD13-C65,JD1-C1,JD9-C42,Tốt nghiệp Đại học trở lên | phát triển và triển khai các mô hình
+1,requirements,Semantic,,0,2,0.0,0,29.809,JD1-C1,JD1-C2,JD4-C20,JD4-C18,JD5-C25,Tốt nghiệp Đại học trở lên | phát triển và triển khai các mô hình
+1,requirements,Hybrid,,0,2,0.0,0,39.295,JD1-C1,JD4-C20,JD9-C42,JD5-C26,JD4-C17,Tốt nghiệp Đại học trở lên | phát triển và triển khai các mô hình
+1,requirements,Hybrid + rerank,2,2,2,1.0,0.5,7726.985,JD1-C1,JD1-C3,JD1-C2,JD5-C26,JD4-C20,
+2,skills,BM25+,1,2,2,1.0,1.0,8.622,JD2-C10,JD2-C9,JD2-C11,JD2-C7,JD1-C4,
+2,skills,Semantic,2,1,2,0.5,0.5,20.519,JD2-C7,JD2-C10,JD1-C2,JD4-C20,JD1-C1,"LangChain, LlamaIndex"
+2,skills,Hybrid,1,1,2,0.5,1.0,29.212,JD2-C10,JD2-C7,JD1-C1,JD2-C8,JD2-C11,"LangChain, LlamaIndex"
+2,skills,Hybrid + rerank,1,1,2,0.5,1.0,7938.819,JD2-C10,JD2-C7,JD2-C11,JD2-C8,JD1-C1,"LangChain, LlamaIndex"
+2,requirements,BM25+,4,1,2,0.5,0.25,7.869,JD13-C66,JD2-C7,JD2-C11,JD2-C10,JD13-C60,backend/API bất đồng bộ
+2,requirements,Semantic,5,1,2,0.5,0.2,32.353,JD2-C7,JD1-C1,JD1-C2,JD4-C17,JD2-C10,backend/API bất đồng bộ
+2,requirements,Hybrid,2,1,2,0.5,0.5,40.294,JD2-C7,JD2-C10,JD2-C11,JD13-C64,JD13-C65,backend/API bất đồng bộ
+2,requirements,Hybrid + rerank,2,1,2,0.5,0.5,8047.553,JD2-C11,JD2-C10,JD2-C7,JD1-C1,JD13-C65,backend/API bất đồng bộ
+3,skills,BM25+,3,1,2,0.5,0.333333,8.383,JD3-C12,JD3-C16,JD3-C15,JD9-C42,JD13-C63,"OpenCV, PyTorch, Torchvision"
+3,skills,Semantic,2,1,2,0.5,0.5,24.87,JD3-C12,JD3-C15,JD3-C16,JD3-C13,JD2-C10,"OpenCV, PyTorch, Torchvision"
+3,skills,Hybrid,3,1,2,0.5,0.333333,33.303,JD3-C12,JD3-C16,JD3-C15,JD3-C13,JD9-C42,"OpenCV, PyTorch, Torchvision"
+3,skills,Hybrid + rerank,1,2,2,1.0,1.0,7584.046,JD3-C15,JD3-C16,JD3-C14,JD3-C12,JD13-C63,
+3,requirements,BM25+,1,2,2,1.0,1.0,8.866,JD3-C15,JD3-C14,JD1-C3,JD3-C16,JD3-C12,
+3,requirements,Semantic,1,1,2,0.5,1.0,27.19,JD3-C15,JD3-C12,JD3-C16,JD3-C13,JD2-C10,"Khoa học Máy tính, Kỹ thuật Điện tử Viễn thông"
+3,requirements,Hybrid,1,2,2,1.0,1.0,36.118,JD3-C15,JD3-C12,JD3-C16,JD3-C14,JD2-C10,
+3,requirements,Hybrid + rerank,1,2,2,1.0,1.0,7772.753,JD3-C15,JD3-C14,JD3-C12,JD3-C16,JD3-C13,
+4,skills,BM25+,4,2,2,1.0,0.25,7.452,JD4-C17,JD11-C52,JD13-C65,JD4-C19,JD4-C21,
+4,skills,Semantic,,0,2,0.0,0,29.696,JD4-C17,JD13-C65,JD4-C18,JD1-C2,JD2-C8,"Terraform hoặc Ansible | Prometheus, Grafana, OpenTelemetry"
+4,skills,Hybrid,4,2,2,1.0,0.25,37.212,JD4-C17,JD13-C65,JD4-C20,JD4-C19,JD13-C60,
+4,skills,Hybrid + rerank,2,2,2,1.0,0.5,7124.233,JD4-C21,JD4-C19,JD4-C20,JD4-C17,JD13-C65,
+4,requirements,BM25+,,0,2,0.0,0,5.709,JD13-C66,JD11-C52,JD13-C65,JD13-C64,JD4-C21,"DevOps, Cloud Infrastructure hoặc MLOps | Docker, Kubernetes và ít nhất một nền tảng đám mây"
+4,requirements,Semantic,,0,2,0.0,0,17.316,JD4-C20,JD4-C18,JD4-C17,JD3-C16,JD1-C1,"DevOps, Cloud Infrastructure hoặc MLOps | Docker, Kubernetes và ít nhất một nền tảng đám mây"
+4,requirements,Hybrid,,0,2,0.0,0,23.069,JD4-C17,JD13-C65,JD4-C21,JD4-C20,JD4-C18,"DevOps, Cloud Infrastructure hoặc MLOps | Docker, Kubernetes và ít nhất một nền tảng đám mây"
+4,requirements,Hybrid + rerank,4,2,2,1.0,0.25,6374.303,JD4-C21,JD4-C17,JD4-C20,JD4-C19,JD4-C18,
+5,skills,BM25+,4,2,2,1.0,0.25,9.125,JD5-C22,JD5-C25,JD5-C26,JD5-C24,JD1-C1,
+5,skills,Semantic,,0,2,0.0,0,25.723,JD5-C22,JD1-C2,JD5-C25,JD1-C1,JD2-C10,tối ưu hóa phi tuyến | Python và PyTorch
+5,skills,Hybrid,,0,2,0.0,0,34.955,JD5-C22,JD5-C25,JD1-C1,JD5-C26,JD2-C8,tối ưu hóa phi tuyến | Python và PyTorch
+5,skills,Hybrid + rerank,5,2,2,1.0,0.2,7925.718,JD5-C22,JD5-C26,JD5-C25,JD1-C1,JD5-C24,
+5,requirements,BM25+,,0,3,0.0,0,7.153,JD5-C22,JD9-C40,JD14-C69,JD5-C26,JD11-C52,Bằng Thạc sĩ hoặc Tiến sĩ | kinh nghiệm nghiên cứu ứng dụng tương đương | dự án mã nguồn mở có tầm ảnh hưởng hoặc công bố khoa học
+5,requirements,Semantic,2,3,3,1.0,0.5,28.969,JD5-C22,JD5-C25,JD5-C26,JD4-C18,JD5-C24,
+5,requirements,Hybrid,3,1,3,0.333333,0.333333,36.185,JD5-C22,JD5-C26,JD5-C25,JD13-C64,JD13-C65,Bằng Thạc sĩ hoặc Tiến sĩ | kinh nghiệm nghiên cứu ứng dụng tương đương
+5,requirements,Hybrid + rerank,2,1,3,0.333333,0.5,7851.417,JD5-C26,JD5-C25,JD5-C22,JD13-C65,JD4-C18,Bằng Thạc sĩ hoặc Tiến sĩ | kinh nghiệm nghiên cứu ứng dụng tương đương
+6,skills,BM25+,2,2,2,1.0,0.5,8.566,JD6-C27,JD6-C28,JD2-C8,JD10-C44,JD12-C58,
+6,skills,Semantic,,0,2,0.0,0,28.326,JD6-C27,JD10-C44,JD10-C47,JD10-C50,JD2-C9,Thành thạo Excel và phần mềm kế toán/ERP. | bảo mật thông tin
+6,skills,Hybrid,3,2,2,1.0,0.333333,36.965,JD6-C27,JD10-C44,JD6-C28,JD10-C47,JD8-C36,
+6,skills,Hybrid + rerank,2,2,2,1.0,0.5,7522.683,JD6-C27,JD6-C28,JD10-C44,JD8-C36,JD10-C50,
+6,requirements,BM25+,,0,2,0.0,0,7.976,JD14-C69,JD7-C32,JD11-C52,JD11-C53,JD11-C56,"Tốt nghiệp Đại học trở lên chuyên ngành Kế toán, Kiểm toán, Tài chính. | Có từ 1 năm kinh nghiệm ở vị trí tương đương."
+6,requirements,Semantic,2,2,2,1.0,0.5,31.317,JD6-C27,JD6-C28,JD8-C35,JD10-C49,JD10-C44,
+6,requirements,Hybrid,,0,2,0.0,0,39.349,JD6-C27,JD10-C44,JD9-C42,JD7-C32,JD9-C40,"Tốt nghiệp Đại học trở lên chuyên ngành Kế toán, Kiểm toán, Tài chính. | Có từ 1 năm kinh nghiệm ở vị trí tương đương."
+6,requirements,Hybrid + rerank,2,2,2,1.0,0.5,7475.655,JD6-C27,JD6-C28,JD10-C44,JD14-C69,JD13-C64,
+7,skills,BM25+,2,2,2,1.0,0.5,7.634,JD7-C29,JD7-C31,JD7-C30,JD13-C66,JD13-C61,
+7,skills,Semantic,2,2,2,1.0,0.5,22.947,JD7-C29,JD7-C31,JD10-C50,JD7-C32,JD7-C30,
+7,skills,Hybrid,2,2,2,1.0,0.5,30.634,JD7-C29,JD7-C31,JD7-C30,JD7-C32,JD11-C53,
+7,skills,Hybrid + rerank,2,2,2,1.0,0.5,5603.75,JD7-C29,JD7-C31,JD7-C32,JD7-C30,JD9-C42,
+7,requirements,BM25+,,0,2,0.0,0,8.682,JD7-C29,JD8-C35,JD10-C49,JD12-C59,JD6-C27,3-5 years’ experience in the hospitality industry | Food Safety and Hygiene Certificate level 2 or 3
+7,requirements,Semantic,2,2,2,1.0,0.5,32.696,JD7-C29,JD7-C31,JD7-C30,JD7-C32,JD8-C35,
+7,requirements,Hybrid,,0,2,0.0,0,41.442,JD7-C29,JD8-C35,JD12-C59,JD10-C49,JD10-C45,3-5 years’ experience in the hospitality industry | Food Safety and Hygiene Certificate level 2 or 3
+7,requirements,Hybrid + rerank,2,2,2,1.0,0.5,7180.261,JD7-C29,JD7-C32,JD7-C31,JD8-C35,JD7-C30,
+8,skills,BM25+,,0,2,0.0,0,7.714,JD7-C31,JD9-C42,JD14-C70,JD13-C65,JD11-C53,"thành thạo Email, MS 365 và các công cụ Office | kỹ năng nghe, nói, đọc, viết đáp ứng yêu cầu trao đổi với khách hàng nước ngoài"
+8,skills,Semantic,4,1,2,0.5,0.25,25.468,JD8-C33,JD13-C66,JD2-C11,JD8-C36,JD10-C50,"kỹ năng nghe, nói, đọc, viết đáp ứng yêu cầu trao đổi với khách hàng nước ngoài"
+8,skills,Hybrid,,0,2,0.0,0,33.247,JD13-C66,JD14-C70,JD8-C33,JD9-C42,JD7-C31,"thành thạo Email, MS 365 và các công cụ Office | kỹ năng nghe, nói, đọc, viết đáp ứng yêu cầu trao đổi với khách hàng nước ngoài"
+8,skills,Hybrid + rerank,,0,2,0.0,0,7762.457,JD8-C33,JD14-C70,JD13-C65,JD14-C69,JD9-C42,"thành thạo Email, MS 365 và các công cụ Office | kỹ năng nghe, nói, đọc, viết đáp ứng yêu cầu trao đổi với khách hàng nước ngoài"
+8,requirements,BM25+,2,1,2,0.5,0.5,9.333,JD8-C33,JD8-C36,JD8-C34,JD4-C21,JD10-C49,Tối thiểu 03 năm kinh nghiệm làm việc trong lĩnh vực tương đương
+8,requirements,Semantic,1,1,2,0.5,1.0,26.106,JD8-C35,JD12-C59,JD8-C34,JD9-C40,JD10-C49,Có chứng chỉ hoặc kiến thức vững về ISO/IEC 17025 là lợi thế.
+8,requirements,Hybrid,3,1,2,0.5,0.333333,35.513,JD8-C34,JD12-C59,JD8-C35,JD10-C49,JD8-C33,Có chứng chỉ hoặc kiến thức vững về ISO/IEC 17025 là lợi thế.
+8,requirements,Hybrid + rerank,4,1,2,0.5,0.25,6235.276,JD8-C33,JD12-C59,JD8-C34,JD8-C35,JD5-C24,Có chứng chỉ hoặc kiến thức vững về ISO/IEC 17025 là lợi thế.
+9,skills,BM25+,,0,2,0.0,0,7.106,JD8-C34,JD8-C33,JD3-C12,JD2-C8,JD5-C23,Advanced problem-solving experience (8D Method) | Knowledge of Process Capability studies and gauge R & R’s in support of PPAP activities is highly desirable
+9,skills,Semantic,,0,2,0.0,0,20.812,JD9-C37,JD10-C50,JD8-C34,JD10-C47,JD9-C38,Advanced problem-solving experience (8D Method) | Knowledge of Process Capability studies and gauge R & R’s in support of PPAP activities is highly desirable
+9,skills,Hybrid,,0,2,0.0,0,27.98,JD8-C34,JD9-C37,JD8-C33,JD5-C23,JD2-C10,Advanced problem-solving experience (8D Method) | Knowledge of Process Capability studies and gauge R & R’s in support of PPAP activities is highly desirable
+9,skills,Hybrid + rerank,,0,2,0.0,0,6077.616,JD9-C37,JD9-C38,JD8-C34,JD2-C8,JD5-C23,Advanced problem-solving experience (8D Method) | Knowledge of Process Capability studies and gauge R & R’s in support of PPAP activities is highly desirable
+9,requirements,BM25+,1,2,2,1.0,1.0,7.365,JD9-C41,JD9-C40,JD9-C42,JD9-C37,JD11-C52,
+9,requirements,Semantic,,0,2,0.0,0,21.039,JD9-C37,JD8-C35,JD8-C33,JD13-C61,JD10-C50,The ideal candidate will have five years of related experience and/or training; or equivalent combination of training and experience. | Individual must have ability to make independent decisions that may be of a complex nature.
+9,requirements,Hybrid,3,1,2,0.5,0.333333,28.449,JD9-C37,JD9-C38,JD9-C40,JD7-C32,JD13-C64,Individual must have ability to make independent decisions that may be of a complex nature.
+9,requirements,Hybrid + rerank,2,2,2,1.0,0.5,5491.346,JD9-C37,JD9-C41,JD9-C40,JD13-C64,JD7-C32,
+10,skills,BM25+,1,1,2,0.5,1.0,7.102,JD10-C49,JD10-C44,JD8-C35,JD8-C36,JD10-C48,"Thành thạo Microsoft Office, đặc biệt là Excel và Word."
+10,skills,Semantic,1,2,2,1.0,1.0,16.527,JD10-C50,JD10-C49,JD8-C36,JD10-C45,JD10-C47,
+10,skills,Hybrid,1,2,2,1.0,1.0,23.693,JD10-C49,JD8-C36,JD10-C50,JD10-C44,JD8-C35,
+10,skills,Hybrid + rerank,2,2,2,1.0,0.5,5375.536,JD10-C44,JD10-C50,JD8-C36,JD10-C49,JD10-C48,
+10,requirements,BM25+,,0,2,0.0,0,5.53,JD13-C66,JD14-C69,JD11-C52,JD14-C68,JD9-C41,"Ứng viên có từ 1-2 năm kinh nghiệm ở vị trí tương đương. | Ưu tiên ứng viên có kinh nghiệm làm việc tại công ty sản xuất, thương mại hoặc doanh nghiệp có hoạt động xuất khẩu."
+10,requirements,Semantic,1,2,2,1.0,1.0,20.2,JD10-C49,JD8-C35,JD10-C44,JD13-C66,JD11-C53,
+10,requirements,Hybrid,,0,2,0.0,0,25.77,JD13-C66,JD14-C69,JD14-C68,JD10-C44,JD9-C42,"Ứng viên có từ 1-2 năm kinh nghiệm ở vị trí tương đương. | Ưu tiên ứng viên có kinh nghiệm làm việc tại công ty sản xuất, thương mại hoặc doanh nghiệp có hoạt động xuất khẩu."
+10,requirements,Hybrid + rerank,2,2,2,1.0,0.5,5936.758,JD10-C44,JD10-C49,JD14-C69,JD9-C40,JD8-C35,
+11,skills,BM25+,2,2,2,1.0,0.5,10.813,JD11-C52,JD11-C56,JD11-C53,JD9-C42,JD11-C55,
+11,skills,Semantic,1,2,2,1.0,1.0,43.301,JD11-C56,JD11-C54,JD10-C47,JD12-C59,JD11-C55,
+11,skills,Hybrid,1,2,2,1.0,1.0,54.179,JD11-C56,JD11-C52,JD11-C54,JD11-C55,JD11-C53,
+11,skills,Hybrid + rerank,2,2,2,1.0,0.5,7474.055,JD11-C52,JD11-C56,JD11-C55,JD11-C53,JD9-C40,
+11,requirements,BM25+,4,2,2,1.0,0.25,9.849,JD11-C52,JD10-C49,JD2-C11,JD11-C56,JD5-C24,
+11,requirements,Semantic,,0,2,0.0,0,36.123,JD11-C52,JD8-C35,JD11-C53,JD12-C59,JD10-C47,"Degree-qualified and working towards (or already have) chartered status | Quantity Surveying & Estimating, ideally in large-scale infrastructure projects"
+11,requirements,Hybrid,2,2,2,1.0,0.5,46.046,JD11-C52,JD11-C56,JD8-C35,JD10-C49,JD5-C24,
+11,requirements,Hybrid + rerank,1,2,2,1.0,1.0,8161.187,JD11-C56,JD11-C52,JD5-C24,JD10-C49,JD11-C53,
+12,skills,BM25+,1,2,2,1.0,1.0,8.543,JD12-C58,JD9-C42,JD11-C54,JD11-C57,JD7-C29,
+12,skills,Semantic,1,2,2,1.0,1.0,28.337,JD12-C58,JD8-C33,JD12-C59,JD10-C47,JD9-C37,
+12,skills,Hybrid,1,2,2,1.0,1.0,36.937,JD12-C58,JD14-C69,JD9-C38,JD9-C40,JD9-C42,
+12,skills,Hybrid + rerank,1,2,2,1.0,1.0,8239.863,JD12-C58,JD8-C33,JD11-C54,JD12-C59,JD9-C40,
+12,requirements,BM25+,1,3,3,1.0,1.0,8.232,JD12-C59,JD12-C58,JD8-C33,JD1-C3,JD8-C35,
+12,requirements,Semantic,,0,3,0.0,0,33.34,JD12-C58,JD8-C33,JD8-C35,JD10-C49,JD14-C69,"Kinh nghiệm (Experiences): Không yêu cầu | Tốt nghiệp trung cấp trở lên về chuyên ngành hóa, môi trường hoặc các ngành có liên quan. | Sẵn sàng đi công tác xa khi có yêu cầu."
+12,requirements,Hybrid,3,3,3,1.0,0.333333,41.624,JD12-C58,JD8-C33,JD12-C59,JD8-C35,JD10-C49,
+12,requirements,Hybrid + rerank,2,3,3,1.0,0.5,8485.625,JD12-C58,JD12-C59,JD8-C35,JD8-C33,JD14-C69,
+13,skills,BM25+,,0,2,0.0,0,7.902,JD2-C8,JD1-C1,JD5-C23,JD3-C14,JD1-C2,"Hands-on experience with oscilloscopes and logic analyzers for hardware/software troubleshooting. | Ability to analyze measurement data using Python, JMP or MATLAB"
+13,skills,Semantic,5,2,2,1.0,0.2,30.247,JD13-C60,JD13-C63,JD2-C9,JD8-C36,JD13-C65,
+13,skills,Hybrid,,0,2,0.0,0,38.209,JD8-C36,JD13-C60,JD2-C9,JD5-C23,JD1-C2,"Hands-on experience with oscilloscopes and logic analyzers for hardware/software troubleshooting. | Ability to analyze measurement data using Python, JMP or MATLAB"
+13,skills,Hybrid + rerank,,0,2,0.0,0,8007.883,JD13-C60,JD5-C23,JD3-C13,JD2-C9,JD1-C2,"Hands-on experience with oscilloscopes and logic analyzers for hardware/software troubleshooting. | Ability to analyze measurement data using Python, JMP or MATLAB"
+13,requirements,BM25+,2,2,3,0.666667,0.5,7.769,JD13-C60,JD13-C66,JD13-C63,JD7-C31,JD14-C69,Open to fresh graduates and candidates with up to 2 years of relevant work experience.
+13,requirements,Semantic,2,1,3,0.333333,0.5,17.904,JD13-C60,JD13-C66,JD8-C36,JD8-C35,JD9-C42,Master's degree or above | Open to fresh graduates and candidates with up to 2 years of relevant work experience.
+13,requirements,Hybrid,2,2,3,0.666667,0.5,25.718,JD13-C60,JD13-C66,JD13-C61,JD14-C69,JD13-C64,Master's degree or above
+13,requirements,Hybrid + rerank,2,3,3,1.0,0.5,4969.148,JD13-C60,JD13-C63,JD13-C66,JD13-C64,JD13-C61,
+14,skills,BM25+,,0,2,0.0,0,5.971,JD14-C68,JD14-C69,JD11-C55,JD9-C42,JD11-C54,"Good computer skills (Excel, Word, PowerPoint) | Ability to type 45wpm"
+14,skills,Semantic,,0,2,0.0,0,13.397,JD14-C68,JD4-C18,JD14-C69,JD10-C50,JD4-C21,"Good computer skills (Excel, Word, PowerPoint) | Ability to type 45wpm"
+14,skills,Hybrid,,0,2,0.0,0,19.42,JD14-C68,JD14-C69,JD13-C65,JD13-C66,JD13-C61,"Good computer skills (Excel, Word, PowerPoint) | Ability to type 45wpm"
+14,skills,Hybrid + rerank,,0,2,0.0,0,5774.472,JD14-C68,JD14-C69,JD9-C42,JD10-C50,JD13-C66,"Good computer skills (Excel, Word, PowerPoint) | Ability to type 45wpm"
+14,requirements,BM25+,,0,3,0.0,0,9.365,JD10-C49,JD10-C45,JD14-C68,JD10-C47,JD10-C48,Bachelor's Degree or equivalent work experience | 1 year of Air Export specific experience | IATA certification (preferred)
+14,requirements,Semantic,3,2,3,0.666667,0.333333,25.898,JD14-C68,JD10-C49,JD14-C69,JD10-C45,JD8-C35,IATA certification (preferred)
+14,requirements,Hybrid,,0,3,0.0,0,35.331,JD10-C49,JD14-C68,JD10-C45,JD10-C47,JD8-C35,Bachelor's Degree or equivalent work experience | 1 year of Air Export specific experience | IATA certification (preferred)
+14,requirements,Hybrid + rerank,,0,3,0.0,0,8462.497,JD14-C68,JD10-C49,JD10-C50,JD8-C35,JD10-C48,Bachelor's Degree or equivalent work experience | 1 year of Air Export specific experience | IATA certification (preferred)

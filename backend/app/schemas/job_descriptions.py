@@ -52,6 +52,15 @@ class JDAnalysis(BaseModel):
     language_requirements: list[Qualification] = Field(default_factory=list)
 
 
+class SavedJDAnalysis(JDAnalysis):
+    id: UUID
+    source_document_id: UUID | None
+
+
+class JobDescriptionRead(SavedJDAnalysis):
+    description: str
+
+
 class JDAnalysisRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
