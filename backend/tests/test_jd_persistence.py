@@ -113,9 +113,9 @@ class JobPersistenceTests(unittest.TestCase):
         self.session.flush()
         model.return_value = json.dumps({"decisions": [
             {"requirement_id": "R2", "status": "partial",
-             "citations": [{"source_id": "S2", "quote": "Used SQL"}]},
+             "evidence_ids": ["E2"]},
             {"requirement_id": "R1", "status": "matched",
-             "citations": [{"source_id": "S1", "quote": "Python"}]},
+             "evidence_ids": ["E1"]},
         ]})
         response = self.client.post(url)
         self.assertEqual(response.status_code, 200, response.text)

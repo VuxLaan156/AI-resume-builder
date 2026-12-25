@@ -36,17 +36,33 @@ class MatchingTests(unittest.TestCase):
         self.model.assert_not_called()
         self.assertEqual(report.results, [])
 
+    def test_date_evidence_resolves_original_fields_on_same_record(self):
+        source = matcher.Source("experience", uuid4(), {
+            "description": "Built APIs", "start_date": "2021-01-01", "end_date": "2024-01-01",
+        })
+        requirement = matcher.requirements(self.analysis)[3]
+        self.model.return_value = json.dumps({"decisions": [
+            {"requirement_id": "R1", "status": "matched", "evidence_ids": ["E2", "E3", "E1"]}
+        ]})
+        result, = matcher._compare({"R1": requirement}, [source])
+        self.assertEqual([e.quote for e in result.evidence],
+                         ["2021-01-01", "2024-01-01", "Built APIs"])
+        self.assertTrue(all(e.source_id == source.record_id for e in result.evidence))
+        records = self.model.call_args.kwargs["inputs"]["sources"]
+        self.assertEqual(records[0]["fields"]["E2"], {"field": "start_date", "value": "2021-01-01"})
+
     def test_rejects_unverifiable_decisions(self):
         requirement = matcher.requirements(self.analysis)[0]
         valid = {"requirement_id": "R1", "status": "matched",
-                 "citations": [{"source_id": "S1", "quote": "Python"}]}
+                 "evidence_ids": ["E1"]}
         for decisions in (
             [], [valid, valid], [dict(valid, requirement_id="R2")],
-            [dict(valid, status="unsupported")], [dict(valid, citations=[])],
-            [dict(valid, citations=[{"source_id": "S2", "quote": "Python"}])],
-            [dict(valid, citations=[{"source_id": "S1", "quote": "skill_name"}])],
-            [dict(valid, citations=[{"source_id": "S1", "quote": "Must know Python"}])],
+            [dict(valid, status="unsupported")], [dict(valid, evidence_ids=[])],
+            [dict(valid, evidence_ids=["E2"])],
+            [dict(valid, evidence_ids=["E1", "E1"])],
+            [dict(valid, evidence_ids=["Python"])],
+            [dict(valid, quote="Python")],
         ):
             self.model.return_value = json.dumps({"decisions": decisions})
             with self.subTest(decisions=decisions), self.assertRaises(ValueError):
-                matcher._compare({"R1": requirement}, {"S1": self.source})
+                matcher._compare({"R1": requirement}, [self.source])

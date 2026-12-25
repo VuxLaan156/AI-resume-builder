@@ -15,6 +15,31 @@ keeping the generated content grounded in the user's actual
 qualifications and experience. It must not invent skills, employment
 history, projects, education, or certifications.
 
+### Architecture of candidate matching
+
+```mermaid
+flowchart TD
+    A[Profile and documents] --> B[FastAPI]
+    C[Job description] --> B
+    B --> D[PostgreSQL records and document chunks]
+    B --> E[JD extraction and validation]
+    E --> F[Saved requirements]
+    D --> G[BM25 keyword search]
+    D --> H[Qdrant vector search]
+    F --> G
+    F --> H
+    G --> I[Merge and rerank passages]
+    H --> I
+    I --> J[Assign evidence IDs]
+    D -->|Profile fields| J
+    F --> K[GPT requirement matching]
+    J --> K
+    K --> L[Validate IDs and resolve original quotes]
+    L --> M[Matched, partial or unsupported]
+```
+
+On one synthetic candidate and 14 job descriptions, the [evidence ID benchmark](backend/tests/matching_14jd/evidence_ids/report.md) delivered 14 valid reports, up from 11. Correct decisions rose from 152 to 186 across 242 requirements. The experiment changed both the prompt and citation format. The [retrieval comparison](backend/tests/matching_14jd/top10/report.md) also tests five versus ten passages.
+
 ## 2. Project Objectives
 
 -   Allow multiple users to register and manage their own accounts and
@@ -134,10 +159,13 @@ When requirements and candidate evidence exist, GPT-5.4 mini receives the
 requirements, professional profile fields and retrieved passages through
 the OpenAI API with `store=false`. This uses `OPENAI_API_KEY` and incurs
 API charges. Account and contact fields are excluded, though free text
-may contain personal information. The server verifies each candidate quote
-against its source and returns the profile record ID or document ID, chunk
-ID and available page number. Review the cited text to check the model's
-interpretation.
+may contain personal information. Each profile field and retrieved passage
+gets a request-local evidence ID. GPT selects IDs, and the server returns
+the original field values or complete passages as quotes alongside the
+profile record ID or document ID, chunk ID and available page number.
+Unknown IDs, duplicate IDs within a decision and missing evidence for a
+positive decision invalidate the report. Review the cited text to check
+the model's interpretation.
 
 ### 4.5 Resume Generation and Templates
 

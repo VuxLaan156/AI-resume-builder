@@ -1,0 +1,30 @@
+{
+  "summary": "Bilingual Vietnamese and English ML engineer with three years in SaaS. Fluent in spoken and written English. I run weekly calls and write implementation emails for overseas clients and engineers.",
+  "skills": ["Python", "PyTorch", "scikit-learn", "Pandas", "NumPy", "PostgreSQL", "Git", "Docker", "Bash scripting"],
+  "degree": "BSc Computer Science",
+  "institution": "Hanoi University of Science and Technology",
+  "graduation_date": "2022-06-01",
+  "experience": {
+    "job_title": "Machine Learning Engineer",
+    "company_name": "Lotus Desk SaaS",
+    "start_date": "2022-07-01",
+    "end_date": "2025-06-30",
+    "description": "Owned training, evaluation, deployment and monitoring of a production ticket classifier. Automated releases with GitHub Actions and Docker on AWS EC2. Independently traced a latency regression to tokenization using Python profiling, fixed it and verified a 31% reduction in p95. Worked closely with product, support and backend teams."
+  },
+  "project": {
+    "project_name": "Support knowledge search",
+    "description": "Prototyped and shipped a bilingual RAG assistant using async FastAPI, asyncio, LangChain, OpenAI API, sentence embeddings and Qdrant. Indexed PDF manuals, tables and internal wiki articles for question answering."
+  },
+  "portfolio": [
+    "Coursework in probability, statistics, linear algebra, optimization, data structures and algorithms. Implemented self-attention in a Transformer encoder and tested attention masks.",
+    "Read English research papers weekly and presented retrieval experiments to engineers and management. Compared two new embedding models in a two-day feasibility study and recommended the cheaper model based on recall.",
+    "Planned weekly milestones and delivered three releases on deadline with regression checks. Tracked release quality in Excel and presented results in PowerPoint.",
+    "Kaggle house price prediction competition participant. Used cross-validation and gradient boosting to predict home prices.",
+    "Volunteer work: built a small OpenCV and PyTorch image classifier with Torchvision and ResNet for a recycling club. Rebalanced training batches for rare classes.",
+    "Exported the ticket classifier to ONNX and applied dynamic INT8 quantization for CPU inference. Monitored prediction drift and API failures in Grafana.",
+    "Search safety review: added prompt injection tests and redacted personal identifiers from support tickets before indexing. Traced prompt versions and response latency with Langfuse.",
+    "Reviewed GitHub Copilot suggestions during development of the search service, wrote unit tests for generated code and rejected unsafe SQL.",
+    "Maintained modular Python packages with type checks, code review and continuous integration. Replaced manual release steps with repeatable scripts.",
+    "Organized a monthly internal reading group. Listened to support agents, clarified their feedback and summarized action items in short written reports."
+  ]
+}
