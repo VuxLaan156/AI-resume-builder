@@ -17,7 +17,7 @@ from ..schemas.candidate_matching import (
     CandidateEvidence, CandidateMatch, MatchStatus, Requirement, RequirementMatch,
 )
 from ..schemas.job_descriptions import JDAnalysis
-from .rag.pipeline import hybrid_search
+from .rag.pipeline import hybrid_search_many
 from .structured_response import structured_response
 
 _PROMPT = """Evaluate professional evidence for each English or Vietnamese requirement.
@@ -38,7 +38,13 @@ Compare the essential conditions with the evidence across all candidate records.
   unrelated degree, negation, or use of the same tool in an unrelated task alone
   cannot establish a specialist qualification. Do not infer credentials or personality.
 
-Require all mandatory AND components. For OR accept any complete alternative.
+For a compound requirement, first separate mandatory components (AND, "và")
+and group alternatives (OR, "hoặc") within each component. Check each component
+independently across all records, even after finding a missing condition.
+One complete alternative satisfies its group. Combine the checks into one decision:
+all mandatory components satisfied = matched; some substantive support but
+incomplete coverage = partial; no substantive support anywhere = unsupported.
+For partial, cite the evidence for the supported parts even when others are missing.
 Treat examples introduced by "such as" or "nh\u01b0" as illustrative. Do not require every
 example when evidence establishes the named capability. For explicit durations,
 count only documented relevant periods, merge overlaps, and cite applicable dates
@@ -107,7 +113,7 @@ class Source:
         )
 
 
-def _sources(session: Session, user_id: UUID, query: str) -> list[Source]:
+def _sources(session: Session, user_id: UUID, queries: list[str]) -> list[Source]:
     sources = []
     profile = session.scalar(select(Profile).where(Profile.user_id == user_id))
     if profile:
@@ -122,7 +128,7 @@ def _sources(session: Session, user_id: UUID, query: str) -> list[Source]:
                 }
                 if values:
                     sources.append(Source(kind, row.id, values))
-    for chunk in hybrid_search(session, user_id, query, category="personal"):
+    for chunk in hybrid_search_many(session, user_id, queries, category="personal"):
         sources.append(Source(
             "document", chunk.document_id, {"text": chunk.text},
             chunk_id=chunk.chunk_id, page_number=chunk.page_number,
@@ -175,8 +181,8 @@ def _compare(items: dict[str, Requirement], sources: list[Source]) -> list[Requi
 
 def match_candidate(session: Session, user_id: UUID, job_id: UUID, analysis: JDAnalysis) -> CandidateMatch:
     items = {f"R{i}": item for i, item in enumerate(requirements(analysis), 1)}
-    query = " ".join([analysis.title or "", *(item.text for item in items.values())]).strip()
-    candidates = _sources(session, user_id, query) if items else []
+    queries = [item.text.strip() for item in items.values() if item.text.strip()]
+    candidates = _sources(session, user_id, queries) if items else []
     results = _compare(items, candidates)
     return CandidateMatch(
         job_id=job_id, results=results,

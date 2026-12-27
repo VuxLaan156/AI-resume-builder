@@ -10,7 +10,7 @@ CLASSES = ("matched", "partial", "unsupported")
 
 
 def write_csv(path, rows):
-    with path.open("w", newline="", encoding="utf8") as f:
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -43,21 +43,25 @@ def partial_f1(rows, jd):
 
 
 def compare(metrics, predictions, k, output):
-    base = ROOT if k == 5 else OUTPUT
-    with (base / "predictions.csv").open(encoding="utf8") as f:
+    base = ROOT if output == OUTPUT else OUTPUT
+    per_requirement = output == ROOT / "per_requirement"
+    if per_requirement:
+        base = ROOT / "compound"
+    with (base / "predictions.csv").open(encoding="utf-8-sig") as f:
         previous = list(csv.DictReader(f))
     for old, new in zip(previous, predictions, strict=True):
         if any(old[k] != new[k] for k in ("jd", "id", "digest", "expected")):
             raise ValueError("Baseline requirement or reference label changed")
-    with (base / "metrics.csv").open(encoding="utf8") as f:
+    with (base / "metrics.csv").open(encoding="utf-8-sig") as f:
         baseline = list(csv.DictReader(f))
     rows = []
     for old, new in zip(baseline, metrics, strict=True):
         if old["jd"] != new["jd"] or old["model"] != new["model"]:
             raise ValueError("Baseline JD or model changed")
         pages = new["pages"].split()
-        if len(set(pages)) != k or len(pages) != k:
-            raise ValueError(f"Expected {k} distinct passages for {new['jd']}")
+        valid_count = len(pages) >= k if per_requirement else len(pages) == k
+        if not valid_count or len(set(pages)) != len(pages):
+            raise ValueError(f"Unexpected passage count or duplicates for {new['jd']}")
         rows.append({
             "jd": new["jd"], "same_first_five": old["pages"].split() == pages[:5],
             "old_accuracy": old["accuracy"], "new_accuracy": new["accuracy"],
@@ -82,11 +86,11 @@ def compare(metrics, predictions, k, output):
 
 def main():
     k, output = benchmark_options()
-    with (ROOT / "labels.csv").open() as f:
+    with (ROOT / "labels.csv").open(encoding="utf-8-sig") as f:
         labels = list(csv.DictReader(f))
     metrics, predictions, review = [], [], []
     for jd, analysis in dataset().items():
-        run = json.loads((output / "runs" / f"{jd}.json").read_text(encoding="utf8"))
+        run = json.loads((output / "runs" / f"{jd}.json").read_text(encoding="utf-8-sig"))
         if not run["model"].startswith("gpt-5.4-mini") or run["service_tier"] != "default":
             raise ValueError("Check model pricing")
         usage = run["usage"]

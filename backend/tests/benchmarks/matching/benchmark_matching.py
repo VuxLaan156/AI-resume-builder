@@ -39,7 +39,21 @@ OUTPUT = ROOT / "evidence_ids"
 def benchmark_options():
     parser = argparse.ArgumentParser()
     parser.add_argument("--top-k", type=int, choices=(5, 10), default=5)
-    k = parser.parse_args().top_k
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--per-requirement", action="store_true",
+                       help="Compare independent top-5 searches with the compound prompt baseline.")
+    modes.add_argument("--compound", action="store_true",
+                        help="Use a separate top-5 run for the compound requirement prompt.")
+    args = parser.parse_args()
+    k = args.top_k
+    if args.per_requirement:
+        if k != 5:
+            parser.error("--per-requirement uses top 5 per query")
+        return k, ROOT / "per_requirement"
+    if args.compound:
+        if k != 5:
+            parser.error("--compound compares against the original top-5 run")
+        return k, ROOT / "compound"
     return k, OUTPUT if k == 5 else ROOT / "top10"
 
 
@@ -93,10 +107,10 @@ def seed(session):
     return user
 
 
-def measure(session, user, job_id):
+def measure(session, user, job_id, analysis, per_requirement):
     info = {"utc": datetime.now(timezone.utc).isoformat()}
     post = requests.post
-    search = matcher.hybrid_search
+    search = matcher.hybrid_search_many
 
     def timed_post(*args, **kwargs):
         start = perf_counter()
@@ -108,13 +122,15 @@ def measure(session, user, job_id):
                 info[key] = body.get(key)
         return response
 
-    def timed_search(*args, **kwargs):
+    def timed_search(session, user_id, queries, **kwargs):
+        if not per_requirement:
+            queries = [" ".join([analysis.title or "", *(r.text for r in matcher.requirements(analysis))]).strip()]
         start = perf_counter()
-        chunks = search(*args, **kwargs)
+        chunks = search(session, user_id, queries, **kwargs)
         info.update(retrieval_s=perf_counter()-start, pages=[c.page_number for c in chunks])
         return chunks
 
-    with patch.object(matcher, "hybrid_search", timed_search), patch.object(requests, "post", timed_post):
+    with patch.object(matcher, "hybrid_search_many", timed_search), patch.object(requests, "post", timed_post):
         start = perf_counter()
         try:
             report = match_job_description(job_id, session, user)
@@ -155,7 +171,7 @@ def main():
             session.flush()
             job_id = job.id
             session.expire(job)
-            info = measure(session, user, job_id)
+            info = measure(session, user, job_id, analysis, output.name == "per_requirement")
             if not info.get("usage"):
                 raise RuntimeError(f"{jd} no usage returned, HTTP {info.get('http')}, {info.get('error')}")
             path.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf8")

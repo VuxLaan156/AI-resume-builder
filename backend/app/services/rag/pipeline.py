@@ -12,7 +12,7 @@ from ..DocumentExtractor import TextBlock
 from .chunker import chunk_blocks
 from .document_loader import load_document
 from .embedder import get_embedder
-from .retriever import RERANK_CANDIDATES, lexical_indices, rerank_chunks
+from .retriever import RERANK_CANDIDATES, lexical_indices, rerank_chunks, rerank_many
 from .vector_store import search_point_ids, store_points
 
 
@@ -61,6 +61,15 @@ def index_document(session: Session, document: Document, source: Path) -> None:
 def hybrid_search(
     session: Session, user_id: UUID, query: str, *, category: str | None = None
 ) -> list[SearchChunk]:
+    return hybrid_search_many(session, user_id, [query], category=category)
+
+
+def hybrid_search_many(
+    session: Session, user_id: UUID, queries: list[str], *, category: str | None = None
+) -> list[SearchChunk]:
+    """Load the corpus once and merge independent top-k lists in first-seen order."""
+    if not queries:
+        return []
     statement = (
         select(DocumentChunk)
         .join(Document, DocumentChunk.document_id == Document.id)
@@ -82,23 +91,29 @@ def hybrid_search(
         )
         for row in rows
     ]
-    lexical = [chunks[index] for index in lexical_indices(query, chunks, 20)]
     by_point_id = {
         str(row.qdrant_point_id): chunk
         for row, chunk in zip(rows, chunks, strict=True)
         if row.qdrant_point_id is not None
     }
-    semantic = []
-    if by_point_id:
-        point_ids = search_point_ids(
-            get_embedder().embed_query(query),
-            user_id,
-            [UUID(point_id) for point_id in by_point_id],
-            limit=20,
-        )
-        semantic = [by_point_id[point_id] for point_id in point_ids if point_id in by_point_id]
+    point_ids = [UUID(key) for key in by_point_id]
+    unique_queries = dict.fromkeys(queries)
+    groups = []
+    for query in unique_queries:
+        lexical = [chunks[index] for index in lexical_indices(query, chunks, 20)]
+        semantic = []
+        if point_ids:
+            hits = search_point_ids(get_embedder().embed_query(query), user_id, point_ids, limit=20)
+            semantic = [by_point_id[key] for key in hits if key in by_point_id]
+        if len(unique_queries) == 1:
+            return rank_hybrid(query, lexical, semantic)
+        groups.append((query, fuse_candidates(lexical, semantic)))
 
-    return rank_hybrid(query, lexical, semantic)
+    selected = {}
+    for ranking in rerank_many(groups, 5):
+        for chunk in ranking:
+            selected.setdefault(chunk.chunk_id, chunk)
+    return list(selected.values())
 
 
 def rank_hybrid(
