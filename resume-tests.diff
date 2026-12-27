@@ -1,0 +1,140 @@
+diff --git a/backend/tests/integration/test_resume_api.py b/backend/tests/integration/test_resume_api.py
+index 8304b76..7526de1 100644
+--- a/backend/tests/integration/test_resume_api.py
++++ b/backend/tests/integration/test_resume_api.py
+@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
+ from backend.app.api.dependencies import hash_password
+ from backend.app.db.session import get_engine, get_session
+ from backend.app.main import app
++from backend.app.models.documents import Document, DocumentChunk
+ from backend.app.models.job_descriptions import JobDescription
+ from backend.app.models.profile import Profile, User
+ from backend.app.models.resumes import Resume, ResumeTemplate
+@@ -136,3 +137,82 @@ class ResumeAPITests(unittest.TestCase):
+         self.assertEqual(failed["generation_status"], "failed")
+         self.assertNotIn("sensitive", failed["generation_error"])
+         self.assertEqual(self.client.delete("/resumes/" + failed["id"], auth=self.auth).status_code, 204)
++
++    def assert_failed_attempt(self, status, suffix=""):
++        response = self.client.post("/resumes/generate" + suffix, auth=self.auth, json=self.payload)
++        self.assertEqual(response.status_code, status, response.text)
++        failed, = self.client.get("/resumes", auth=self.auth).json()
++        self.assertEqual(failed["generation_status"], "failed")
++        self.assertTrue(failed["generation_error"])
++        self.assertIsNone(failed["generated_content"])
++        self.assertIsNone(failed["generated_at"])
++        self.assertNotIn("private-marker", response.text)
++        self.assertNotIn("private-marker", json.dumps(failed))
++        return failed
++
++    def test_invalid_generation_references_never_start_an_attempt(self):
++        for field in ("job_id", "template_id"):
++            for value, expected in [(str(uuid4()), 404), ("bad-id", 422)]:
++                with self.subTest(field=field, value=value):
++                    response = self.client.post("/resumes/generate", auth=self.auth,
++                                                json=self.payload | {field: value})
++                    self.assertEqual(response.status_code, expected)
++        self.assertEqual(self.client.get("/resumes", auth=self.auth).json(), [])
++        self.match.assert_not_called()
++        self.draft.assert_not_called()
++
++    def test_empty_profile_and_unindexed_document_cannot_supply_evidence(self):
++        profile = self.db.scalar(select(Profile).where(Profile.user_id == self.owner))
++        profile.summary = None
++        doc = Document(user_id=self.owner, category="personal", processing_status="pending",
++                       file_name="cv.txt", file_path=uuid4().hex)
++        self.db.add(doc)
++        self.db.flush()
++        self.db.add(DocumentChunk(document_id=doc.id, chunk_order=0, chunk_content="Python"))
++        self.db.commit()
++        self.assert_failed_attempt(422)
++        self.match.assert_not_called()
++        self.draft.assert_not_called()
++
++    def test_missing_name_blocks_drafting_without_inventing_contact_details(self):
++        profile = self.db.scalar(select(Profile).where(Profile.user_id == self.owner))
++        profile.contact_info = {"full_name": "  "}
++        self.db.commit()
++        self.assert_failed_attempt(422)
++        self.draft.assert_not_called()
++
++    def test_unsupported_match_stops_before_drafting(self):
++        self.match.return_value = json.dumps({"decisions": [
++            {"requirement_id": "R1", "status": "unsupported", "evidence_ids": []},
++        ]})
++        self.assert_failed_attempt(422, "?llm_review=true")
++        self.draft.assert_not_called()
++        self.review.assert_not_called()
++
++    def test_unknown_citation_fails_before_optional_review(self):
++        self.draft.return_value = json.dumps({"summary": [], "skills": [
++            {"text": "private-marker", "evidence_ids": ["E999"]},
++        ]})
++        self.assert_failed_attempt(502, "?llm_review=true")
++        self.review.assert_not_called()
++
++    def test_malformed_draft_then_retry_preserves_failed_history(self):
++        self.draft.side_effect = ["private-marker: invalid JSON", self.draft.return_value]
++        failed = self.assert_failed_attempt(502)
++        saved = self.generate()
++        self.assertNotEqual(saved["id"], failed["id"])
++        self.assertEqual(saved["generation_status"], "completed")
++        self.assertEqual(saved["generated_content"]["skills"], ["Python"])
++        self.assertEqual(self.client.get("/resumes/" + failed["id"], auth=self.auth).json(), failed)
++        # PostgreSQL now() is shared by savepoints in the outer test transaction.
++        expected = sorted([saved, failed], key=lambda row: (row["created_at"], row["id"]), reverse=True)
++        self.assertEqual(self.client.get("/resumes", auth=self.auth).json(), expected)
++
++    def test_rejected_optional_review_does_not_publish_draft(self):
++        self.review.return_value = json.dumps({"verdicts": [
++            {"claim_id": "skills.0", "supported": False},
++        ]})
++        failed = self.assert_failed_attempt(502, "?llm_review=true")
++        self.review.assert_called_once()
++        self.assertEqual(self.client.patch("/resumes/" + failed["id"], auth=self.auth,
++                                           json={"template_id": str(self.alternate)}).status_code, 409)
+diff --git a/resume-architecture.html b/resume-architecture.html
+index 35d1f01..3102662 100644
+--- a/resume-architecture.html
++++ b/resume-architecture.html
+@@ -17,8 +17,8 @@ details{border:1px solid #d5dfda;background:white;border-radius:8px;margin-top:8
+ @media(max-width:800px){.flow{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.map{padding:14px}td,th{padding:7px}nav div{gap:12px}}
+ @media print{header,button,footer{display:none}section,article,details{break-inside:avoid}body{background:white}.flow{grid-template-columns:1fr 28px 1fr 28px 1fr}.arr{transform:none}.db,.db p,.db small,.db .code{color:black}.map,article{padding:10px}}
+ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-top:24px}#collection .db h3{overflow-wrap:anywhere}</style></head><body>
+-<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#validation">Validation</a><a href="#persistence">Persistence</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="#api">API</a><a href="resume-api.diff">Task 8 diff ↗</a></div></nav></header>
+-<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–08</small>
++<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#validation">Validation</a><a href="#persistence">Persistence</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="#api">API</a><a href="#tests">Tests</a><a href="resume-tests.diff">Task 9 diff ↗</a></div></nav></header>
++<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–09</small>
+ <h1>Resume generation</h1><p>The resume holds the candidate’s content. A separate template controls the layout.<br>Changing the template only requires updating the template ID.</p></section>
+ <section id="flow"><div class="bar"><h2>01 &nbsp; Data flow</h2><div class="legend"><span>Implemented</span><span>Planned</span></div></div>
+ <div class="map">
+@@ -330,6 +330,29 @@ fill a slot. Keep all text in the target language except proper names.
+ <p class="note"><strong>Editing.</strong> Only completed resumes can be edited. Changing the template preserves the content and citations. Replacing changed content clears its previous citation map. Edits do not call the generation model. Active attempts cannot be deleted.</p>
+ <p><strong>Errors.</strong> 401 indicates missing or invalid credentials, 409 a status conflict and 422 invalid input or insufficient candidate data. Generation can return 502 for unusable model output or 504 for timeouts.</p>
+ <p><a href="backend/app/api/resumes.py">Route handlers</a> · <a href="backend/app/main.py">Router registration</a> · <a href="backend/tests/integration/test_resume_api.py">API tests</a></p></section>
++<section id="tests">
++<div class="bar"><h2>10 &nbsp; Automated tests</h2><a href="resume-tests.diff">Task 9 code diff ↗</a></div>
++<p>All 70 backend tests passed in the task 9 run, including 47 resume tests. No tests were skipped.</p>
++<div class="map"><div class="flow">
++<article><small>19 unit tests</small><h3>Inputs and model responses</h3><p>Check schema constraints, prompt evidence, record assignment, response parsing and optional review decisions.</p></article>
++<div class="arr">→</div>
++<article><small>15 integration tests</small><h3>Collection and storage</h3><p>Check source ownership, document status, metrics, dates, saved citations and recovery from transaction failures.</p></article>
++<div class="arr">→</div>
++<article><small>13 API tests</small><h3>Authenticated requests</h3><p>Exercise generation, editing, template changes, deletion and account isolation through the registered FastAPI routes.</p></article>
++</div></div>
++<h3 style="margin-top:20px">Generation scenarios</h3>
++<div style="overflow:auto"><table><thead><tr><th>Scenario</th><th>Expected outcome</th><th>Tests</th></tr></thead><tbody>
++<tr><td>Successful generation</td><td>Return 201 and reload the saved content.</td><td><a href="backend/tests/integration/test_resume_api.py">API</a></td></tr>
++<tr><td>Invalid job or template ID</td><td>Reject malformed IDs with 422 and unknown IDs with 404 before starting an attempt.</td><td><a href="backend/tests/integration/test_resume_api.py">API</a></td></tr>
++<tr><td>Missing profile data or evidence</td><td>Stop before drafting if the name is blank, no professional evidence is available or all requirements are unsupported. Pending documents cannot supply evidence.</td><td><a href="backend/tests/integration/test_resume_inputs.py">Inputs</a></td></tr>
++<tr><td>Invalid citations or rejected review</td><td>Reject unknown IDs before optional review. A negative verdict prevents publication.</td><td><a href="backend/tests/unit/test_resume_validation.py">Review</a></td></tr>
++<tr><td>Malformed provider response or timeout</td><td>Return 502 or 504, retain a failed attempt and exclude private provider messages.</td><td><a href="backend/tests/unit/test_resume_generation.py">Generation</a></td></tr>
++<tr><td>Cross-user access</td><td>Hide another account’s resumes and reject attempts to generate from its job.</td><td><a href="backend/tests/integration/test_resume_api.py">API</a></td></tr>
++<tr><td>Persistence and editing</td><td>Template changes preserve citations. Replacing the text clears stale references.</td><td><a href="backend/tests/unit/test_resume_schemas.py">Schemas</a></td></tr>
++<tr><td>Retry after failure</td><td>A retry creates a new completed record. The failed attempt remains readable without partial content.</td><td><a href="backend/tests/integration/test_resume_persistence.py">Persistence</a></td></tr>
++</tbody></table></div>
++<p class="note">Integration tests use a migrated PostgreSQL database. An outer transaction rolls back test records. Model responses are simulated, so these tests check application behavior without paid calls. See the <a href="backend/tests/benchmarks/resume/assigned/report.md">14-job benchmark</a> for live model quality.</p>
++</section>
+ <footer><strong>Source files</strong><a href="backend/app/models/resumes.py">ORM models</a><a href="backend/app/schemas/resumes.py">Schemas</a><a href="backend/migrations/versions/0007_professional_template.py">Seed migration</a><a href="backend/tests/unit/test_resume_schemas.py">Tests</a><a href="resume-generation.diff">Tasks 1–2 diff</a></footer></main>
+ <script>
+ const toggle=document.querySelector('#toggle'), panels=[...document.querySelectorAll('#schemas details')];

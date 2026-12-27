@@ -1,0 +1,440 @@
+diff --git a/CV_NOTES.md b/CV_NOTES.md
+index c4a9851..ea18443 100644
+--- a/CV_NOTES.md
++++ b/CV_NOTES.md
+@@ -6,6 +6,7 @@ Built a backend that extracts job requirements, searches English and Vietnamese
+ 
+ ## CV bullets
+ 
++- Increased the number of drafts passing deterministic validation from **2/14 to 13/14** on a development set by revising the prompt and restricting each work or project entry to its own evidence IDs, eliminating **59** record and section assignment errors.
+ - Raised job requirement extraction recall from **82.7% to 98.8%** across 162 manually labeled facts in five Vietnamese job descriptions by detecting section boundaries, preserving complete clauses, and filtering out job duties.
+ - Cut mean CPU search latency by **91%** (15.92 s to 1.43 s) by replacing BGE with multilingual MiniLM for reranking, achieving **85% Recall@5** across 28 English and Vietnamese development queries.
+ - Replaced model-copied quotes with server-verified evidence IDs and revised the matching prompt, increasing valid reports from **11/14 to 14/14** and reducing estimated matching API cost by **15.4%** on a single-profile benchmark.
+@@ -33,6 +34,22 @@ Each comparison uses its own development benchmark. The extraction, retrieval, a
+ 
+ ## Interview context
+ 
++### Resume generation and evaluation
++
++The [default validation benchmark](backend/tests/benchmarks/resume/assigned/quality.md)
++used the same 14 jobs and one synthetic candidate before and after the change.
++All 217 revised citation references resolved. The 13 assembled resumes preserved
++91 checked profile fields, including dates, employers and education.
++Five of 172 accepted claims still lacked sufficient cited support in an
++assistant audit. The rejected draft used the digit 3 where its source said
++“three”. Acceptance measures backend validation and assembly, not a hiring outcome.
++
++The assistant scored 70 of 82 reference-matched requirements as represented
++across the 14 jobs. This counts the rejected job as zero. Scores are development
++estimates without independent human review. Mean draft latency was 2.245 seconds
++and estimated drafting cost was $0.00238 per attempt, excluding retrieval,
++matching and optional review.
++
+ ### Why evidence IDs helped
+ 
+ The model sometimes altered a quote while copying it, causing the validator to reject the whole report. The revised matcher asks for evidence IDs and resolves them to original text on the server. Of the 34 additional correct decisions, 29 came from the three previously rejected reports. Before validation, agreement rose from 73.97% to 76.86%. The main gain was delivering more usable reports.
+diff --git a/README.md b/README.md
+index 17bcf71..b9ca7b6 100644
+--- a/README.md
++++ b/README.md
+@@ -169,15 +169,32 @@ the model's interpretation.
+ 
+ ### 4.5 Resume Generation and Templates
+ 
+-Users can select a resume template and generate a resume for a
+-particular job description.
+-
+-A resume is associated with: - The user who owns it. - The target job
+-description, when applicable. - The selected resume template. - The
+-generated resume content. - The generation timestamp and status.
+-
+-The system should support reviewing and exporting the generated resume.
+-PDF export is part of the intended application workflow.
++Use the authenticated `GET /resume-templates` endpoint to choose a template.
++Submit `job_id` and `template_id` to `POST /resumes/generate`. The service
++assigns employment and project records, checks evidence and quantities,
++then saves the content and citation references separately in PostgreSQL.
++Add `?llm_review=true` for an additional paid semantic review.
++Use `GET /resumes` to list attempts and `GET`, `PATCH` or `DELETE` on
++`/resumes/{resume_id}` to manage a saved resume. Browser PDF export is planned.
++
++#### Resume generation evaluation
++
++The [14-job development benchmark](backend/tests/benchmarks/resume/assigned/quality.md)
++replayed saved GPT-5.4 mini responses through the default service using a
++single synthetic candidate. All 14 drafts parsed, all 217 citation references
++resolved, and 13 resumes passed validation. The revised prompt and server-side
++record assignment reduced record or section mismatches from 59 to zero.
++
++The 13 accepted resumes preserved 91/91 checked profile fields. An assistant
++audit found five unsupported claims among 172 accepted claims. It credited
++70 of 82 reference-matched requirements across the full set, counting the
++rejected job as zero. These judgments have no independent human review.
++
++With the original local snapshots and a migrated test database available,
++run `python -m backend.tests.benchmarks.resume.evaluate_quality` from the
++repository root. This replays both validation modes with database changes
++rolled back and no additional API charges. The [per-job results](backend/tests/benchmarks/resume/assigned/quality.csv)
++are available without local snapshots.
+ 
+ ### 4.6 Future Extensions
+ 
+diff --git a/backend/tests/benchmarks/resume/assigned/coverage_labels.csv b/backend/tests/benchmarks/resume/assigned/coverage_labels.csv
+new file mode 100644
+index 0000000..a2f5cf6
+--- /dev/null
++++ b/backend/tests/benchmarks/resume/assigned/coverage_labels.csv
+@@ -0,0 +1,83 @@
++jd,requirement,supporting_paths,draft_sha256
++JD01,R1,skills.0,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R2,skills.1 skills.2 skills.3 skills.4,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R3,skills.8 skills.9 skills.10 skills.11 skills.12,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R5,summary.1,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R6,experience.0.bullets.1,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R7,experience.0.bullets.3,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R9,skills.16 skills.18,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R10,skills.19,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R11,experience.0.bullets.0,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R13,,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R14,education.0.degree,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD01,R15,skills.13,aef87a317d7acd16660d06fdb89e8ed4cc8b27fe439757da6364dc1392cb3cdf
++JD02,R1,skills.0,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R2,projects.0.bullets.0,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R3,skills.3,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R4,summary.1,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R5,skills.8,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R6,skills.5,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R7,skills.6,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R8,projects.0.bullets.0,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R9,summary.2,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R10,summary.2,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R11,summary.2,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R13,skills.10,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R14,,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R15,projects.0.bullets.0,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R16,projects.0.bullets.0,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD02,R17,projects.0.bullets.0,deb3657e3ae069fdb7427cacbe76ccae07f3a2329af48ce868a9895a62dbf91c
++JD03,R1,skills.0,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD03,R3,skills.2,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD03,R4,skills.1,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD03,R5,skills.3,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD03,R9,skills.4,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD03,R24,education.0.degree,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD03,R28,education.0.degree,1f4c1ebb0401d2487ad72b9d8779b286aa4c68577181b56ae4e7a5ac3bac2a4d
++JD04,R1,skills.0,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R2,skills.1,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R6,skills.2,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R8,experience.0.bullets.1,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R9,experience.0.bullets.1,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R10,experience.0.bullets.1,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R11,experience.0.bullets.0 experience.0.bullets.1,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R12,summary.0,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R13,experience.0.bullets.2,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD04,R15,summary.1,756d7a4b12ad5181a0822b9afe85e23d8fcdddd714580bc839b5e94557c24320
++JD05,R5,experience.0.bullets.1,b8a26449cb39501f79664d72d5148694105af8d7121821a634d9db83c857f699
++JD05,R6,summary.2,b8a26449cb39501f79664d72d5148694105af8d7121821a634d9db83c857f699
++JD05,R12,projects.0.bullets.0,b8a26449cb39501f79664d72d5148694105af8d7121821a634d9db83c857f699
++JD05,R18,experience.0.bullets.0 projects.0.bullets.0,b8a26449cb39501f79664d72d5148694105af8d7121821a634d9db83c857f699
++JD06,R1,,274735fdba9a0a866ab8fa1efa7c56dc7dd6b2d731a105821214f34dbe885cbf
++JD07,R5,summary.2,149d15500bdc5d63ec4511f3400132341f7f4b7279303703f084c86480b4dafd
++JD08,R3,summary.2,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD08,R4,skills.0,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD08,R5,skills.1,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD08,R6,skills.2,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD08,R8,summary.0 summary.1,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD08,R9,,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD08,R13,,a1a6b16c2c802dbcf30c856205bc67e8c83404e81ca3a0966ede4bfaf40e1b67
++JD09,R6,,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD09,R7,skills.0 skills.14 skills.15,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD09,R8,skills.14 skills.15,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD09,R10,skills.7 skills.8 skills.9,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD09,R11,summary.2,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD09,R15,summary.2,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD09,R16,,6dd6855967dd2e71ad08877efe23ceb4d4a8ad552c1c757a0ffe199e62e89115
++JD10,R2,,e555d417ebc8d4f5f478e12206d7ec4ee50bf8e78e3679472c988753d664857e
++JD10,R6,,e555d417ebc8d4f5f478e12206d7ec4ee50bf8e78e3679472c988753d664857e
++JD10,R11,,e555d417ebc8d4f5f478e12206d7ec4ee50bf8e78e3679472c988753d664857e
++JD10,R18,,e555d417ebc8d4f5f478e12206d7ec4ee50bf8e78e3679472c988753d664857e
++JD11,R3,experience.0.bullets.2,2b26959399d65a49f58de3325fe9a2d5a79b185a42cc4244effe0eb03eb3bad2
++JD12,R1,skills.1,72d951cfd1324a3092aa0a3fd73e3bf391bfa6c63415f9a2368ff0584310c32a
++JD12,R15,skills.0,72d951cfd1324a3092aa0a3fd73e3bf391bfa6c63415f9a2368ff0584310c32a
++JD13,R7,summary.2,7163e33ccae555b865063bb4ae09ea9aa36f129b3ced884f54d342ef084d8a2e
++JD13,R8,summary.1,7163e33ccae555b865063bb4ae09ea9aa36f129b3ced884f54d342ef084d8a2e
++JD13,R12,experience.0.bullets.0 experience.0.bullets.1,7163e33ccae555b865063bb4ae09ea9aa36f129b3ced884f54d342ef084d8a2e
++JD13,R14,,7163e33ccae555b865063bb4ae09ea9aa36f129b3ced884f54d342ef084d8a2e
++JD13,R34,summary.2,7163e33ccae555b865063bb4ae09ea9aa36f129b3ced884f54d342ef084d8a2e
++JD13,R37,summary.1,7163e33ccae555b865063bb4ae09ea9aa36f129b3ced884f54d342ef084d8a2e
++JD14,R2,summary.2,8e7935a14c4805aec03bf46458d60c694a2a371ead243016713cbaf63f3c902a
++JD14,R3,skills.1,8e7935a14c4805aec03bf46458d60c694a2a371ead243016713cbaf63f3c902a
++JD14,R7,education.0.degree,8e7935a14c4805aec03bf46458d60c694a2a371ead243016713cbaf63f3c902a
++JD14,R9,summary.1,8e7935a14c4805aec03bf46458d60c694a2a371ead243016713cbaf63f3c902a
+diff --git a/backend/tests/benchmarks/resume/assigned/quality.csv b/backend/tests/benchmarks/resume/assigned/quality.csv
+new file mode 100644
+index 0000000..fafceeb
+--- /dev/null
++++ b/backend/tests/benchmarks/resume/assigned/quality.csv
+@@ -0,0 +1,15 @@
++jd,accepted,structured_output,claims,disputed,citation_references,valid_references,copied_facts,preserved_facts,matched_requirements,covered,draft_seconds,estimated_usd
++JD01,1,1,30,2,39,39,9,9,12,11,4.104472,0.004836
++JD02,1,1,18,0,20,20,9,9,16,15,2.910668,0.0032835
++JD03,1,1,8,1,9,9,4,4,7,7,1.636938,0.001662
++JD04,1,1,9,0,9,9,8,8,10,10,1.987866,0.00195075
++JD05,1,1,23,0,25,25,9,9,4,4,3.31099,0.00376275
++JD06,1,1,2,0,6,6,8,8,1,0,1.372716,0.00095025
++JD07,1,1,13,0,13,13,4,4,1,1,2.024773,0.001719
++JD08,1,1,14,2,19,19,8,8,7,5,2.965021,0.00281175
++JD09,1,1,22,0,25,25,8,8,7,5,2.041241,0.0030075
++JD10,0,1,11,1,13,13,0,0,4,0,1.95405,0.00247725
++JD11,1,1,11,0,14,14,8,8,1,1,1.876509,0.0018345
++JD12,1,1,3,0,3,3,4,4,2,2,1.267074,0.0009465
++JD13,1,1,12,0,14,14,8,8,6,5,2.256255,0.00274875
++JD14,1,1,7,0,8,8,4,4,4,4,1.719439,0.001287
+diff --git a/backend/tests/benchmarks/resume/assigned/quality.md b/backend/tests/benchmarks/resume/assigned/quality.md
+new file mode 100644
+index 0000000..21f14eb
+--- /dev/null
++++ b/backend/tests/benchmarks/resume/assigned/quality.md
+@@ -0,0 +1,56 @@
++# Task 10 · Resume quality on 14 development jobs
++
++**13 of 14 attempts passed mandatory validation and assembled.** The original
++prompt passed 2 of 14 under the same local rules. This evaluation uses the
++revised [record assignment experiment](report.md) and the default service
++with optional model review disabled. The separate hybrid result was 10/14.
++
++| Measure | Result | Interpretation |
++|---|---:|---|
++| Structured drafts | 14/14 | All saved replies parsed into the expected sections. |
++| Valid references | 217/217 | All citation occurrences resolved to selected evidence. Reused IDs count for each claim. |
++| Successful generation | 13/14 | JD10 failed when “three” in the source became “3” in the draft. |
++| Preserved fields | 91/91 | Exact comparisons for fields copied from the profile on accepted resumes. |
++| Disputed claims | 5/172 | Three accepted resumes contain claims judged insufficiently supported. The zero-error goal remains unmet. |
++| Supported requirements represented | 70/82 (85.4%) | Across all 14 attempts. On the 13 delivered jobs alone, coverage is 70/78 (89.7%). |
++| Drafting latency | 2.245 s mean, 2.006 s median, 3.589 s p95 | Saved client timings. Inclusive linear interpolation for p95. |
++| Estimated drafting cost | $0.03328 total, $0.00238 per attempt | 18,810 input and 4,260 output tokens at the [same rates as the previous comparison](report.md). |
++
++## What changed across jobs
++
++- JD02 showed 15 of 16 reference-matched requirements. Its RAG project demonstrated asynchronous APIs and retrieval, but the resume omitted the available prompt injection and privacy work.
++- JD06 passed validation with only a title and dates repeated in two claims. It omitted the reference-matched Excel qualification. A valid resume can still be a poor fit.
++- JD01 covered 11 of 12 target entries but listed TensorRT against an ONNX and quantization passage. Resolving a citation does not establish factual support.
++- JD13 covered 5 of 6 target entries but used Chinese for an English posting. Coverage evaluates meaning across languages. It does not measure language alignment.
++
++## Scoring rules
++
++The [reference labels](../../matching/results/14jd/labels.csv) mark 82 of 242
++extracted requirements as matched, 39 partial and 121 unsupported. Only the
++82 matched entries are coverage targets. Partial and unsupported qualifications
++are excluded to avoid rewarding invented experience. Repeated extraction entries
++count separately. Results are pooled across jobs, so longer JDs have more weight.
++
++The coding assistant inspected each target against the printable content and
++mapped it to [supporting paths](coverage_labels.csv). Credit requires a direct
++mention or a concrete demonstration, allowing translations and equivalent
++examples. A skill name alone does not demonstrate participation or work history.
++Empty paths mean no credit. The four targets for rejected JD10 receive zero.
++Claims disputed in the [prior audit](audit.csv) cannot earn credit. These
++judgments and the original labels lack independent human review. The same single
++synthetic profile and development jobs were used during prompt tuning.
++
++Copied facts include the synthetic contact name, degree, institution and graduation
++date on each delivered resume, plus role, employer, dates and project name when
++present. The check excludes omitted sections and generated prose. It measures
++agreement with stored values, not the truth of the source. Across all drafts,
++the audit disputed 6/183 claims, including one from rejected JD10.
++
++## Reproduce
++
++Run `python -m backend.tests.benchmarks.resume.evaluate_quality` with the original
++local snapshots and migrated PostgreSQL database. The [evaluator](../evaluate_quality.py)
++replays the saved requests and responses through [assembly](../check_assembly.py),
++checks draft hashes and claim paths, and writes [per-job metrics](quality.csv).
++Database changes roll back. No provider is contacted. Timing and cost use the
++previous live run and exclude retrieval, matching, optional review and database work.
+diff --git a/backend/tests/benchmarks/resume/check_assembly.py b/backend/tests/benchmarks/resume/check_assembly.py
+index b5560d5..35b20a6 100644
+--- a/backend/tests/benchmarks/resume/check_assembly.py
++++ b/backend/tests/benchmarks/resume/check_assembly.py
+@@ -58,12 +58,13 @@ def recorded(call):
+     return respond
+ 
+ 
+-def main():
++def replay_assembly():
+     with (RESULTS / "per_jd.csv").open(encoding="utf8") as f:
+         scores = {r["jd"]: r for r in csv.DictReader(f)}
+     with (HERE / "per_jd.csv").open(encoding="utf8") as f:
+         baseline = {r["jd"]: r for r in csv.DictReader(f)}
+     rows = []
++    accepted = {}
+     with Session(get_engine()) as session:
+         uid, chunks = seed(session)
+         for jd, analysis in dataset().items():
+@@ -93,6 +94,7 @@ def main():
+                 else:
+                     assert scores[jd]["deterministic"] == "1", jd
+                     assert len(default.citations) == int(scores[jd]["claims"])
++                    accepted[jd] = default
+                 reviewer.assert_not_called()
+                 try:
+                     result = resumes.generate_resume(session, uid, job.id, llm_review=True)
+@@ -108,8 +110,13 @@ def main():
+             assert reviewer.call_count == int(scores[jd]["deterministic"]), jd
+             rows.append(row)
+         session.rollback()
++    return rows, accepted
++
++
++def main():
++    rows, accepted = replay_assembly()
+     write("assembly.csv", rows)
+-    print("Jobs:", len(rows), "default accepted:", sum(int(r["deterministic"]) for r in scores.values()),
++    print("Jobs:", len(rows), "default accepted:", len(accepted),
+           "hybrid accepted:", sum(int(r["accepted"]) for r in rows))
+ 
+ 
+diff --git a/backend/tests/benchmarks/resume/evaluate_quality.py b/backend/tests/benchmarks/resume/evaluate_quality.py
+new file mode 100644
+index 0000000..115956a
+--- /dev/null
++++ b/backend/tests/benchmarks/resume/evaluate_quality.py
+@@ -0,0 +1,86 @@
++"""Evaluate frozen drafts and the default service path. No live model calls."""
++import csv
++import hashlib
++import statistics
++
++from .benchmark import ROOT, dataset, load, replay, run
++from .check_assembly import replay_assembly
++from .score import RESULTS, write
++
++
++def read(path):
++    with path.open(encoding="utf8") as stream:
++        return list(csv.DictReader(stream))
++
++
++def copied_facts(content, candidate):
++    """Compare only fields the server copies for sections present in the final resume."""
++    pairs = [(content.personal_information.full_name, "Demo Candidate")]
++    for section, expected, fields in (
++        (content.education, candidate, ("degree", "institution", "graduation_date")),
++        (content.experience, candidate["experience"], ("job_title", "company_name", "start_date", "end_date")),
++        (content.projects, candidate["project"], ("project_name",)),
++    ):
++        for entry in section:
++            actual = entry.model_dump(mode="json")
++            pairs.extend((actual[field], expected[field]) for field in fields)
++    return sum(a == b for a, b in pairs), len(pairs)
++
++
++def main():
++    jobs = dataset()
++    candidate = load(ROOT / "candidate.json")
++    scores = {r["jd"]: r for r in read(RESULTS / "per_jd.csv")}
++    labels = read(RESULTS / "coverage_labels.csv")
++    expected = {(r["jd"], r["id"]) for r in read(ROOT / "labels.csv") if r["expected"] == "matched"}
++    assert len(labels) == len(expected) == 82
++    assert {(r["jd"], r["requirement"]) for r in labels} == expected
++    disputed = load(RESULTS / "unsupported.json")
++    _, accepted = replay_assembly()
++    rows = []
++    for jd, analysis in jobs.items():
++        inputs = replay(jd, analysis)
++        draft, evidence, claims, gen, _ = run(jd, inputs, live=False)
++        digest = hashlib.sha256(gen["text"].encode()).hexdigest()
++        score = scores[jd]
++        assert score["draft_sha256"] == digest
++        refs = [r for r in labels if r["jd"] == jd]
++        paths = {c["claim_id"] for c in claims}
++        assert len(paths) == int(score["claims"]) and set(disputed.get(jd, {})) <= paths
++        entries = [*draft.experience, *draft.projects]
++        units = [*draft.summary, *draft.skills, *(c for entry in entries for c in entry.bullets)]
++        citations = [key for c in units for key in c.evidence_ids]
++        assert len(units) == len(claims)
++        valid = sum(key in evidence and key in inputs.matching.evidence for key in citations)
++        assert valid == len(citations)
++        result = accepted.get(jd)
++        correct = checked = 0
++        eligible = set()
++        if result:
++            assert set(result.citations) == paths
++            correct, checked = copied_facts(result.content, candidate)
++            eligible = paths - set(disputed.get(jd, {}))
++            if result.content.education and result.content.education[0].degree == candidate["degree"]:
++                eligible.add("education.0.degree")
++        for ref in refs:
++            assert ref["draft_sha256"] == digest
++            assert set(ref["supporting_paths"].split()) <= eligible, ref
++        rows.append(dict(
++            jd=jd, accepted=int(bool(result)), structured_output=1, claims=len(claims),
++            disputed=len(disputed.get(jd, {})), citation_references=len(citations),
++            valid_references=valid, copied_facts=checked, preserved_facts=correct,
++            matched_requirements=len(refs), covered=sum(bool(r["supporting_paths"]) for r in refs),
++            draft_seconds=score["draft_s"], estimated_usd=score["draft_usd"],
++        ))
++
++    write("quality.csv", rows)
++    for key in list(rows[0])[1:]:
++        print(key, round(sum(float(r[key]) for r in rows), 9))
++    print("Eligible on delivered jobs:", sum(r["matched_requirements"] for r in rows if r["accepted"]))
++    times = [float(r["draft_seconds"]) for r in rows]
++    print("Median and p95 draft seconds:", statistics.median(times),
++          statistics.quantiles(times, n=100, method="inclusive")[94])
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/resume-architecture.html b/resume-architecture.html
+index 3102662..363515a 100644
+--- a/resume-architecture.html
++++ b/resume-architecture.html
+@@ -17,8 +17,8 @@ details{border:1px solid #d5dfda;background:white;border-radius:8px;margin-top:8
+ @media(max-width:800px){.flow{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.map{padding:14px}td,th{padding:7px}nav div{gap:12px}}
+ @media print{header,button,footer{display:none}section,article,details{break-inside:avoid}body{background:white}.flow{grid-template-columns:1fr 28px 1fr 28px 1fr}.arr{transform:none}.db,.db p,.db small,.db .code{color:black}.map,article{padding:10px}}
+ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-top:24px}#collection .db h3{overflow-wrap:anywhere}</style></head><body>
+-<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#validation">Validation</a><a href="#persistence">Persistence</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="#api">API</a><a href="#tests">Tests</a><a href="resume-tests.diff">Task 9 diff ↗</a></div></nav></header>
+-<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–09</small>
++<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#validation">Validation</a><a href="#persistence">Persistence</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="#api">API</a><a href="#tests">Tests</a><a href="#benchmark">Benchmark</a><a href="resume-benchmark.diff">Task 10 diff ↗</a></div></nav></header>
++<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–10</small>
+ <h1>Resume generation</h1><p>The resume holds the candidate’s content. A separate template controls the layout.<br>Changing the template only requires updating the template ID.</p></section>
+ <section id="flow"><div class="bar"><h2>01 &nbsp; Data flow</h2><div class="legend"><span>Implemented</span><span>Planned</span></div></div>
+ <div class="map">
+@@ -353,6 +353,37 @@ fill a slot. Keep all text in the target language except proper names.
+ </tbody></table></div>
+ <p class="note">Integration tests use a migrated PostgreSQL database. An outer transaction rolls back test records. Model responses are simulated, so these tests check application behavior without paid calls. See the <a href="backend/tests/benchmarks/resume/assigned/report.md">14-job benchmark</a> for live model quality.</p>
+ </section>
++<section id="benchmark">
++<div class="bar"><h2>11 &nbsp; Resume generation benchmark</h2><a href="resume-benchmark.diff">Task 10 code diff &nearr;</a></div>
++<p>One synthetic candidate, 14 development jobs and the default deterministic checks. The revised prompt and record assignment raised the number of drafts passing validation from 2 to 13.</p>
++<div class="map"><div class="flow">
++<article><small>Saved drafts</small><h3>14/14 parsed</h3><p>All 217 citation references resolved to selected evidence.</p></article>
++<div class="arr">&rarr;</div>
++<article><small>Assembly</small><h3>13/14 accepted</h3><p>All 91 checked profile fields were preserved. JD10 failed when the draft changed &ldquo;three&rdquo; to &ldquo;3&rdquo;.</p></article>
++<div class="arr">&rarr;</div>
++<article><small>Requirement coverage</small><h3>70/82 represented</h3><p>85.4% across all jobs, counting rejected output as zero. Delivered resumes covered 70/78 (89.7%).</p></article>
++</div></div>
++<p class="note">Three accepted resumes contained 5 disputed claims out of 172. For example, JD01 cited a real passage about ONNX and quantization to support TensorRT. The assistant review had no independent human verification.</p>
++<p>Saved drafting times averaged 2.245 seconds with a p95 of 3.589 seconds. Estimated drafting cost was $0.03328 total, excluding matching and optional review. The offline replay made no new API calls.</p>
++<details><summary>Compare all 14 jobs</summary>
++<div style="overflow:auto"><table><thead><tr><th>Job</th><th>Validation</th><th>Covered / matched</th><th>Disputed / draft claims</th><th>Seconds</th><th>Est. USD</th></tr></thead><tbody>
++<tr><td>JD01</td><td>Accepted</td><td>11/12</td><td>2/30</td><td>4.104</td><td>0.004836</td></tr>
++<tr><td>JD02</td><td>Accepted</td><td>15/16</td><td>0/18</td><td>2.911</td><td>0.003283</td></tr>
++<tr><td>JD03</td><td>Accepted</td><td>7/7</td><td>1/8</td><td>1.637</td><td>0.001662</td></tr>
++<tr><td>JD04</td><td>Accepted</td><td>10/10</td><td>0/9</td><td>1.988</td><td>0.001951</td></tr>
++<tr><td>JD05</td><td>Accepted</td><td>4/4</td><td>0/23</td><td>3.311</td><td>0.003763</td></tr>
++<tr><td>JD06</td><td>Accepted</td><td>0/1</td><td>0/2</td><td>1.373</td><td>0.000950</td></tr>
++<tr><td>JD07</td><td>Accepted</td><td>1/1</td><td>0/13</td><td>2.025</td><td>0.001719</td></tr>
++<tr><td>JD08</td><td>Accepted</td><td>5/7</td><td>2/14</td><td>2.965</td><td>0.002812</td></tr>
++<tr><td>JD09</td><td>Accepted</td><td>5/7</td><td>0/22</td><td>2.041</td><td>0.003008</td></tr>
++<tr><td>JD10</td><td>Rejected</td><td>0/4</td><td>1/11</td><td>1.954</td><td>0.002477</td></tr>
++<tr><td>JD11</td><td>Accepted</td><td>1/1</td><td>0/11</td><td>1.877</td><td>0.001834</td></tr>
++<tr><td>JD12</td><td>Accepted</td><td>2/2</td><td>0/3</td><td>1.267</td><td>0.000946</td></tr>
++<tr><td>JD13</td><td>Accepted</td><td>5/6</td><td>0/12</td><td>2.256</td><td>0.002749</td></tr>
++<tr><td>JD14</td><td>Accepted</td><td>4/4</td><td>0/7</td><td>1.719</td><td>0.001287</td></tr>
++</tbody></table></div></details>
++<p><a href="backend/tests/benchmarks/resume/assigned/quality.md">Scoring and limitations</a> &middot; <a href="backend/tests/benchmarks/resume/assigned/quality.csv">Per-job CSV</a> &middot; <a href="backend/tests/benchmarks/resume/evaluate_quality.py">Offline evaluator</a></p>
++</section>
+ <footer><strong>Source files</strong><a href="backend/app/models/resumes.py">ORM models</a><a href="backend/app/schemas/resumes.py">Schemas</a><a href="backend/migrations/versions/0007_professional_template.py">Seed migration</a><a href="backend/tests/unit/test_resume_schemas.py">Tests</a><a href="resume-generation.diff">Tasks 1–2 diff</a></footer></main>
+ <script>
+ const toggle=document.querySelector('#toggle'), panels=[...document.querySelectorAll('#schemas details')];

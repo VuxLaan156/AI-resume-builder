@@ -1,0 +1,276 @@
+diff --git a/backend/app/models/resumes.py b/backend/app/models/resumes.py
+new file mode 100644
+index 0000000..c7e8967
+--- /dev/null
++++ b/backend/app/models/resumes.py
+@@ -0,0 +1,49 @@
++from datetime import datetime
++from uuid import UUID
++
++from sqlalchemy import (
++    CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Text, text,
++)
++from sqlalchemy.dialects.postgresql import JSONB
++from sqlalchemy.orm import Mapped, mapped_column
++
++from ..db.session import Base
++
++
++class ResumeTemplate(Base):
++    __tablename__ = "resume_templates"
++
++    id: Mapped[UUID] = mapped_column(
++        primary_key=True,
++        server_default=text("gen_random_uuid()"),
++    )
++    template_name: Mapped[str] = mapped_column(Text, unique=True)
++    template_data: Mapped[dict] = mapped_column(JSONB)
++
++
++class Resume(Base):
++    __tablename__ = "resumes"
++    __table_args__ = (
++        CheckConstraint("generation_status IN ('pending', 'processing', 'completed', 'failed')"),
++        CheckConstraint(
++            "generation_status <> 'completed' OR "
++            "(generated_content IS NOT NULL AND generated_at IS NOT NULL)"
++        ),
++        ForeignKeyConstraint(
++            ["user_id", "job_id"],
++            ["job_descriptions.user_id", "job_descriptions.id"],
++            ondelete="SET NULL (job_id)",
++        ),
++        Index("resumes_owner_job_idx", "user_id", "job_id"),
++        Index("resumes_template_idx", "template_id"),
++    )
++
++    id: Mapped[UUID] = mapped_column(primary_key=True, server_default=text("gen_random_uuid()"))
++    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
++    job_id: Mapped[UUID | None]
++    template_id: Mapped[UUID] = mapped_column(ForeignKey("resume_templates.id", ondelete="RESTRICT"))
++    generated_content: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
++    generated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
++    generation_status: Mapped[str] = mapped_column(Text, server_default="pending")
++    generation_error: Mapped[str | None] = mapped_column(Text)
++    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"))
+diff --git a/backend/app/schemas/resumes.py b/backend/app/schemas/resumes.py
+new file mode 100644
+index 0000000..71f64b8
+--- /dev/null
++++ b/backend/app/schemas/resumes.py
+@@ -0,0 +1,116 @@
++from datetime import date
++from typing import Annotated, Literal, Self
++from uuid import UUID
++
++from pydantic import (
++    AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator,
++)
++
++NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
++
++
++class ResumeSchema(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++
++
++class PersonalInformation(ResumeSchema):
++    full_name: NonBlank
++    email: NonBlank | None = None
++    phone: NonBlank | None = None
++    location: NonBlank | None = None
++    links: list[NonBlank] = Field(default_factory=list)
++
++
++class ResumeExperience(ResumeSchema):
++    job_title: NonBlank
++    company_name: NonBlank
++    start_date: date
++    end_date: date | None = None
++    bullets: list[NonBlank] = Field(default_factory=list)
++
++    @model_validator(mode="after")
++    def validate_dates(self) -> Self:
++        if self.end_date and self.end_date < self.start_date:
++            raise ValueError("end_date must be on or after start_date")
++        return self
++
++
++class ResumeProject(ResumeSchema):
++    project_name: NonBlank
++    bullets: list[NonBlank] = Field(default_factory=list)
++
++
++class ResumeEducation(ResumeSchema):
++    institution: NonBlank
++    degree: NonBlank
++    graduation_date: date | None = None
++
++
++class ResumeCertification(ResumeSchema):
++    name: NonBlank
++    issuing_body: NonBlank
++    issue_date: date | None = None
++
++
++class ResumeAchievement(ResumeSchema):
++    title: NonBlank
++    description: NonBlank | None = None
++    achievement_date: date | None = None
++
++
++class ResumeContent(ResumeSchema):
++    personal_information: PersonalInformation
++    summary: NonBlank | None = None
++    skills: list[NonBlank] = Field(default_factory=list)
++    experience: list[ResumeExperience] = Field(default_factory=list)
++    projects: list[ResumeProject] = Field(default_factory=list)
++    education: list[ResumeEducation] = Field(default_factory=list)
++    certifications: list[ResumeCertification] = Field(default_factory=list)
++    achievements: list[ResumeAchievement] = Field(default_factory=list)
++
++
++class ResumeGenerateRequest(ResumeSchema):
++    job_id: UUID
++    template_id: UUID
++
++
++class ResumeUpdate(ResumeSchema):
++    template_id: UUID | None = None
++    generated_content: ResumeContent | None = None
++
++    @model_validator(mode="after")
++    def validate_changes(self) -> Self:
++        if not self.model_fields_set:
++            raise ValueError("Provide template_id or generated_content")
++        for field in self.model_fields_set:
++            if getattr(self, field) is None:
++                raise ValueError(f"{field} cannot be null")
++        return self
++
++
++class ResumeRead(ResumeSchema):
++    model_config = ConfigDict(from_attributes=True)
++
++    id: UUID
++    job_id: UUID | None
++    template_id: UUID
++    generated_content: ResumeContent | None
++    generated_at: AwareDatetime | None
++    generation_status: Literal["pending", "processing", "completed", "failed"]
++    generation_error: str | None
++    created_at: AwareDatetime
++
++    @model_validator(mode="after")
++    def validate_completion(self) -> Self:
++        if self.generation_status == "completed":
++            if self.generated_content is None or self.generated_at is None:
++                raise ValueError("Completed resumes require content and generated_at")
++        return self
++
++
++class ResumeTemplateRead(ResumeSchema):
++    model_config = ConfigDict(from_attributes=True)
++
++    id: UUID
++    template_name: NonBlank
++    template_data: dict
+diff --git a/backend/migrations/versions/0007_professional_template.py b/backend/migrations/versions/0007_professional_template.py
+new file mode 100644
+index 0000000..3d98b76
+--- /dev/null
++++ b/backend/migrations/versions/0007_professional_template.py
+@@ -0,0 +1,33 @@
++"""Seed the Professional resume layout without replacing a custom template."""
++
++from alembic import op
++
++revision = "0007_professional_template"
++down_revision = "0006_jd_analysis"
++branch_labels = None
++depends_on = None
++
++TEMPLATE_ID = "157dfb9e-0489-44d3-8ea8-2b906be03d83"
++
++
++def upgrade():
++    op.execute(
++        f"""
++        INSERT INTO resume_templates (id, template_name, template_data)
++        VALUES ('{TEMPLATE_ID}', 'Professional', '{{
++            "font_family": "Arial",
++            "font_size": 11,
++            "primary_color": "#1E293B",
++            "page_size": "A4",
++            "layout": "single-column",
++            "sections": ["summary", "skills", "experience", "projects",
++                         "education", "certifications", "achievements"]
++        }}'::jsonb)
++        ON CONFLICT (template_name) DO NOTHING
++        """
++    )
++
++
++def downgrade():
++    # The foreign key prevents removal while a resume still uses this template.
++    op.execute(f"DELETE FROM resume_templates WHERE id = '{TEMPLATE_ID}'")
+diff --git a/backend/tests/unit/test_resume_schemas.py b/backend/tests/unit/test_resume_schemas.py
+new file mode 100644
+index 0000000..c9e634a
+--- /dev/null
++++ b/backend/tests/unit/test_resume_schemas.py
+@@ -0,0 +1,54 @@
++import unittest
++from datetime import datetime, timezone
++from uuid import uuid4
++
++from pydantic import ValidationError
++
++from backend.app.models.resumes import Resume, ResumeTemplate
++from backend.app.schemas.resumes import (
++    ResumeContent, ResumeExperience, ResumeGenerateRequest, ResumeRead,
++    ResumeTemplateRead, ResumeUpdate,
++)
++
++
++class ResumeSchemaTests(unittest.TestCase):
++    def test_content_round_trip_without_layout(self):
++        content = ResumeContent(
++            personal_information={"full_name": " Lan "},
++            experience=[dict(job_title="Engineer", company_name="Example",
++                             start_date="2024-01-01", bullets=["Built an API"])],
++        )
++        self.assertEqual(content.personal_information.full_name, "Lan")
++        self.assertEqual(ResumeContent.model_validate_json(content.model_dump_json()), content)
++        self.assertNotIn("template_id", content.model_dump())
++
++    def test_invalid_experience(self):
++        for fields in ({"bullets": [" "]}, {"end_date": "2023-01-01"}):
++            with self.subTest(fields=fields), self.assertRaises(ValidationError):
++                ResumeExperience(job_title="Engineer", company_name="Example",
++                                 start_date="2024-01-01", **fields)
++
++    def test_request_forbids_owner_override(self):
++        with self.assertRaises(ValidationError):
++            ResumeGenerateRequest(job_id=uuid4(), template_id=uuid4(), user_id=uuid4())
++
++    def test_template_change_preserves_omitted_content(self):
++        template_id = uuid4()
++        update = ResumeUpdate(template_id=template_id)
++        self.assertEqual(update.model_dump(exclude_unset=True), {"template_id": template_id})
++        for changes in ({}, {"template_id": None}, {"generated_content": None}):
++            with self.subTest(changes=changes), self.assertRaises(ValidationError):
++                ResumeUpdate(**changes)
++
++    def test_read_orm_records_and_require_completed_content(self):
++        template = ResumeTemplate(id=uuid4(), template_name="Professional", template_data={})
++        self.assertEqual(ResumeTemplateRead.model_validate(template).id, template.id)
++        record = Resume(id=uuid4(), template_id=template.id, generation_status="pending",
++                        created_at=datetime.now(timezone.utc))
++        self.assertIsNone(ResumeRead.model_validate(record).generated_content)
++        record.generation_status = "completed"
++        with self.assertRaises(ValidationError):
++            ResumeRead.model_validate(record)
++        record.generated_at = record.created_at
++        record.generated_content = {"personal_information": {"full_name": "Lan"}}
++        self.assertEqual(ResumeRead.model_validate(record).generation_status, "completed")

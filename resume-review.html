@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional · Résumé review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eeef;color:#183344;font:15px/1.5 Arial,sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#122c39;color:white;padding:18px 4vw}header strong{font-size:18px}header span{color:#a9ded5}
+button,a{color:#113c40;background:#b7f1db;padding:10px 14px;border:0;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer}
+main{display:grid;grid-template-columns:minmax(0,210mm) minmax(320px,1fr);gap:28px;max-width:1480px;margin:auto;padding:28px}
+article{background:white;min-height:297mm;padding:16mm;box-shadow:0 3px 16px #122c3912;color:#1E293B;font:11pt/1.48 Arial,sans-serif}
+h1{font-size:29pt;letter-spacing:-1.4px;margin:0}h2{font-size:10pt;text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid #aabac4;padding-bottom:5px;margin:23px 0 9px}
+small{font-size:9pt;color:#516573}ul{padding-left:18px;margin:7px 0}li+li{margin-top:4px}
+aside{min-width:0}h3{font-size:26px;margin:0}aside p{color:#466072}details{background:white;border-radius:7px;margin:9px 0;overflow:hidden}summary{font-weight:bold;padding:13px;cursor:pointer}
+pre{margin:0;padding:15px;overflow:auto;max-height:46vh;background:#122c39;color:#c2f1df;font:13px/1.65 Consolas,monospace}
+@media(max-width:1000px){main{grid-template-columns:100%;padding:12px}article{padding:6vw;min-height:0}}
+@page{size:A4;margin:16mm}@media print{header,aside{display:none}main,article{display:block;margin:0;padding:0;min-height:0;box-shadow:none}section{break-inside:avoid}}
+</style>
+<header><strong>Resume Builder &nbsp; <span>/ &nbsp; Professional</span></strong><div class="row"><a download href="resume-generation.diff">Download diff</a><button onclick="window.print()">Print sample</button></div></header>
+<main><article><h1>Mai Tran</h1>mai@example.com &nbsp; · &nbsp; Da Nang, Vietnam &nbsp; · &nbsp; example.com/mai<section><h2>summary</h2>Backend engineer building search tools for bilingual teams. I work on document ingestion, evidence retrieval and API reliability.</section><section><h2>skills</h2>Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; PostgreSQL &nbsp; / &nbsp; Qdrant &nbsp; / &nbsp; Docker &nbsp; / &nbsp; SQLAlchemy</section><section><h2>experience</h2><div class="row"><b>Backend Engineer · Harbor Labs</b><small>Jun 2024 – Present</small></div><ul><li>Built a document search API for English and Vietnamese support teams.</li><li>Added source references to search results so reviewers could check each answer.</li></ul></section><section><h2>projects</h2><div class="row"><b>Field Notes Search</b><small></small></div><ul><li>Combined keyword and vector search to find relevant passages in technical notes.</li><li>Compared reranking models on a fixed set of bilingual queries.</li></ul></section><section><h2>education</h2><div class="row"><b>BSc in Computer Science · Coastal University</b><small>May 2024</small></div></section><section><h2>certifications</h2><div class="row"><b>Cloud Foundations · Harbor Academy</b><small>Apr 2025</small></div></section><section><h2>achievements</h2><div class="row"><b>Engineering Showcase</b><small>Sep 2025</small></div>Presented a multilingual search prototype.</section></article><aside><h3>Template review</h3><p>A4 · Single column · Arial 11 pt</p>
+<p>This fictional résumé uses the seeded layout and a sample validated against ResumeContent. The template controls appearance. The content stays separate.</p>
+<details><summary>Template configuration</summary><pre>{
+  &quot;font_family&quot;: &quot;Arial&quot;,
+  &quot;font_size&quot;: 11,
+  &quot;primary_color&quot;: &quot;#1E293B&quot;,
+  &quot;page_size&quot;: &quot;A4&quot;,
+  &quot;layout&quot;: &quot;single-column&quot;,
+  &quot;sections&quot;: [
+    &quot;summary&quot;,
+    &quot;skills&quot;,
+    &quot;experience&quot;,
+    &quot;projects&quot;,
+    &quot;education&quot;,
+    &quot;certifications&quot;,
+    &quot;achievements&quot;
+  ]
+}</pre></details><details><summary>Sample résumé JSON</summary><pre>{
+  &quot;personal_information&quot;: {
+    &quot;full_name&quot;: &quot;Mai Tran&quot;,
+    &quot;email&quot;: &quot;mai@example.com&quot;,
+    &quot;phone&quot;: null,
+    &quot;location&quot;: &quot;Da Nang, Vietnam&quot;,
+    &quot;links&quot;: [
+      &quot;example.com/mai&quot;
+    ]
+  },
+  &quot;summary&quot;: &quot;Backend engineer building search tools for bilingual teams. I work on document ingestion, evidence retrieval and API reliability.&quot;,
+  &quot;skills&quot;: [
+    &quot;Python&quot;,
+    &quot;FastAPI&quot;,
+    &quot;PostgreSQL&quot;,
+    &quot;Qdrant&quot;,
+    &quot;Docker&quot;,
+    &quot;SQLAlchemy&quot;
+  ],
+  &quot;experience&quot;: [
+    {
+      &quot;job_title&quot;: &quot;Backend Engineer&quot;,
+      &quot;company_name&quot;: &quot;Harbor Labs&quot;,
+      &quot;start_date&quot;: &quot;2024-06-01&quot;,
+      &quot;end_date&quot;: null,
+      &quot;bullets&quot;: [
+        &quot;Built a document search API for English and Vietnamese support teams.&quot;,
+        &quot;Added source references to search results so reviewers could check each answer.&quot;
+      ]
+    }
+  ],
+  &quot;projects&quot;: [
+    {
+      &quot;project_name&quot;: &quot;Field Notes Search&quot;,
+      &quot;bullets&quot;: [
+        &quot;Combined keyword and vector search to find relevant passages in technical notes.&quot;,
+        &quot;Compared reranking models on a fixed set of bilingual queries.&quot;
+      ]
+    }
+  ],
+  &quot;education&quot;: [
+    {
+      &quot;institution&quot;: &quot;Coastal University&quot;,
+      &quot;degree&quot;: &quot;BSc in Computer Science&quot;,
+      &quot;graduation_date&quot;: &quot;2024-05-01&quot;
+    }
+  ],
+  &quot;certifications&quot;: [
+    {
+      &quot;name&quot;: &quot;Cloud Foundations&quot;,
+      &quot;issuing_body&quot;: &quot;Harbor Academy&quot;,
+      &quot;issue_date&quot;: &quot;2025-04-01&quot;
+    }
+  ],
+  &quot;achievements&quot;: [
+    {
+      &quot;title&quot;: &quot;Engineering Showcase&quot;,
+      &quot;description&quot;: &quot;Presented a multilingual search prototype.&quot;,
+      &quot;achievement_date&quot;: &quot;2025-09-01&quot;
+    }
+  ]
+}</pre></details>
+<h3>Code changes</h3><p>Four files compared with commit 5a32ca3. The model file was already present locally and untracked. Unrelated working files are excluded.</p><details ><summary>resumes.py</summary><pre>diff --git a/backend/app/models/resumes.py b/backend/app/models/resumes.py
+new file mode 100644
+index 0000000..c7e8967
+--- /dev/null
++++ b/backend/app/models/resumes.py
+@@ -0,0 +1,49 @@
++from datetime import datetime
++from uuid import UUID
++
++from sqlalchemy import (
++    CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Text, text,
++)
++from sqlalchemy.dialects.postgresql import JSONB
++from sqlalchemy.orm import Mapped, mapped_column
++
++from ..db.session import Base
++
++
++class ResumeTemplate(Base):
++    __tablename__ = &quot;resume_templates&quot;
++
++    id: Mapped[UUID] = mapped_column(
++        primary_key=True,
++        server_default=text(&quot;gen_random_uuid()&quot;),
++    )
++    template_name: Mapped[str] = mapped_column(Text, unique=True)
++    template_data: Mapped[dict] = mapped_column(JSONB)
++
++
++class Resume(Base):
++    __tablename__ = &quot;resumes&quot;
++    __table_args__ = (
++        CheckConstraint(&quot;generation_status IN (&#x27;pending&#x27;, &#x27;processing&#x27;, &#x27;completed&#x27;, &#x27;failed&#x27;)&quot;),
++        CheckConstraint(
++            &quot;generation_status &lt;&gt; &#x27;completed&#x27; OR &quot;
++            &quot;(generated_content IS NOT NULL AND generated_at IS NOT NULL)&quot;
++        ),
++        ForeignKeyConstraint(
++            [&quot;user_id&quot;, &quot;job_id&quot;],
++            [&quot;job_descriptions.user_id&quot;, &quot;job_descriptions.id&quot;],
++            ondelete=&quot;SET NULL (job_id)&quot;,
++        ),
++        Index(&quot;resumes_owner_job_idx&quot;, &quot;user_id&quot;, &quot;job_id&quot;),
++        Index(&quot;resumes_template_idx&quot;, &quot;template_id&quot;),
++    )
++
++    id: Mapped[UUID] = mapped_column(primary_key=True, server_default=text(&quot;gen_random_uuid()&quot;))
++    user_id: Mapped[UUID] = mapped_column(ForeignKey(&quot;users.id&quot;, ondelete=&quot;CASCADE&quot;))
++    job_id: Mapped[UUID | None]
++    template_id: Mapped[UUID] = mapped_column(ForeignKey(&quot;resume_templates.id&quot;, ondelete=&quot;RESTRICT&quot;))
++    generated_content: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
++    generated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
++    generation_status: Mapped[str] = mapped_column(Text, server_default=&quot;pending&quot;)
++    generation_error: Mapped[str | None] = mapped_column(Text)
++    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text(&quot;now()&quot;))
+</pre></details><details open><summary>resumes.py</summary><pre>diff --git a/backend/app/schemas/resumes.py b/backend/app/schemas/resumes.py
+new file mode 100644
+index 0000000..71f64b8
+--- /dev/null
++++ b/backend/app/schemas/resumes.py
+@@ -0,0 +1,116 @@
++from datetime import date
++from typing import Annotated, Literal, Self
++from uuid import UUID
++
++from pydantic import (
++    AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator,
++)
++
++NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
++
++
++class ResumeSchema(BaseModel):
++    model_config = ConfigDict(extra=&quot;forbid&quot;)
++
++
++class PersonalInformation(ResumeSchema):
++    full_name: NonBlank
++    email: NonBlank | None = None
++    phone: NonBlank | None = None
++    location: NonBlank | None = None
++    links: list[NonBlank] = Field(default_factory=list)
++
++
++class ResumeExperience(ResumeSchema):
++    job_title: NonBlank
++    company_name: NonBlank
++    start_date: date
++    end_date: date | None = None
++    bullets: list[NonBlank] = Field(default_factory=list)
++
++    @model_validator(mode=&quot;after&quot;)
++    def validate_dates(self) -&gt; Self:
++        if self.end_date and self.end_date &lt; self.start_date:
++            raise ValueError(&quot;end_date must be on or after start_date&quot;)
++        return self
++
++
++class ResumeProject(ResumeSchema):
++    project_name: NonBlank
++    bullets: list[NonBlank] = Field(default_factory=list)
++
++
++class ResumeEducation(ResumeSchema):
++    institution: NonBlank
++    degree: NonBlank
++    graduation_date: date | None = None
++
++
++class ResumeCertification(ResumeSchema):
++    name: NonBlank
++    issuing_body: NonBlank
++    issue_date: date | None = None
++
++
++class ResumeAchievement(ResumeSchema):
++    title: NonBlank
++    description: NonBlank | None = None
++    achievement_date: date | None = None
++
++
++class ResumeContent(ResumeSchema):
++    personal_information: PersonalInformation
++    summary: NonBlank | None = None
++    skills: list[NonBlank] = Field(default_factory=list)
++    experience: list[ResumeExperience] = Field(default_factory=list)
++    projects: list[ResumeProject] = Field(default_factory=list)
++    education: list[ResumeEducation] = Field(default_factory=list)
++    certifications: list[ResumeCertification] = Field(default_factory=list)
++    achievements: list[ResumeAchievement] = Field(default_factory=list)
++
++
++class ResumeGenerateRequest(ResumeSchema):
++    job_id: UUID
++    template_id: UUID
++
++
++class ResumeUpdate(ResumeSchema):
++    template_id: UUID | None = None
++    generated_content: ResumeContent | None = None
++
++    @model_validator(mode=&quot;after&quot;)
++    def validate_changes(self) -&gt; Self:
++        if not self.model_fields_set:
++            raise ValueError(&quot;Provide template_id or generated_content&quot;)
++        for field in self.model_fields_set:
++            if getattr(self, field) is None:
++                raise ValueError(f&quot;{field} cannot be null&quot;)
++        return self
++
++
++class ResumeRead(ResumeSchema):
++    model_config = ConfigDict(from_attributes=True)
++
++    id: UUID
++    job_id: UUID | None
++    template_id: UUID
++    generated_content: ResumeContent | None
++    generated_at: AwareDatetime | None
++    generation_status: Literal[&quot;pending&quot;, &quot;processing&quot;, &quot;completed&quot;, &quot;failed&quot;]
++    generation_error: str | None
++    created_at: AwareDatetime
++
++    @model_validator(mode=&quot;after&quot;)
++    def validate_completion(self) -&gt; Self:
++        if self.generation_status == &quot;completed&quot;:
++            if self.generated_content is None or self.generated_at is None:
++                raise ValueError(&quot;Completed resumes require content and generated_at&quot;)
++        return self
++
++
++class ResumeTemplateRead(ResumeSchema):
++    model_config = ConfigDict(from_attributes=True)
++
++    id: UUID
++    template_name: NonBlank
++    template_data: dict
+</pre></details><details ><summary>0007_professional_template.py</summary><pre>diff --git a/backend/migrations/versions/0007_professional_template.py b/backend/migrations/versions/0007_professional_template.py
+new file mode 100644
+index 0000000..3d98b76
+--- /dev/null
++++ b/backend/migrations/versions/0007_professional_template.py
+@@ -0,0 +1,33 @@
++&quot;&quot;&quot;Seed the Professional resume layout without replacing a custom template.&quot;&quot;&quot;
++
++from alembic import op
++
++revision = &quot;0007_professional_template&quot;
++down_revision = &quot;0006_jd_analysis&quot;
++branch_labels = None
++depends_on = None
++
++TEMPLATE_ID = &quot;157dfb9e-0489-44d3-8ea8-2b906be03d83&quot;
++
++
++def upgrade():
++    op.execute(
++        f&quot;&quot;&quot;
++        INSERT INTO resume_templates (id, template_name, template_data)
++        VALUES (&#x27;{TEMPLATE_ID}&#x27;, &#x27;Professional&#x27;, &#x27;{{
++            &quot;font_family&quot;: &quot;Arial&quot;,
++            &quot;font_size&quot;: 11,
++            &quot;primary_color&quot;: &quot;#1E293B&quot;,
++            &quot;page_size&quot;: &quot;A4&quot;,
++            &quot;layout&quot;: &quot;single-column&quot;,
++            &quot;sections&quot;: [&quot;summary&quot;, &quot;skills&quot;, &quot;experience&quot;, &quot;projects&quot;,
++                         &quot;education&quot;, &quot;certifications&quot;, &quot;achievements&quot;]
++        }}&#x27;::jsonb)
++        ON CONFLICT (template_name) DO NOTHING
++        &quot;&quot;&quot;
++    )
++
++
++def downgrade():
++    # The foreign key prevents removal while a resume still uses this template.
++    op.execute(f&quot;DELETE FROM resume_templates WHERE id = &#x27;{TEMPLATE_ID}&#x27;&quot;)
+</pre></details><details ><summary>test_resume_schemas.py</summary><pre>diff --git a/backend/tests/unit/test_resume_schemas.py b/backend/tests/unit/test_resume_schemas.py
+new file mode 100644
+index 0000000..c9e634a
+--- /dev/null
++++ b/backend/tests/unit/test_resume_schemas.py
+@@ -0,0 +1,54 @@
++import unittest
++from datetime import datetime, timezone
++from uuid import uuid4
++
++from pydantic import ValidationError
++
++from backend.app.models.resumes import Resume, ResumeTemplate
++from backend.app.schemas.resumes import (
++    ResumeContent, ResumeExperience, ResumeGenerateRequest, ResumeRead,
++    ResumeTemplateRead, ResumeUpdate,
++)
++
++
++class ResumeSchemaTests(unittest.TestCase):
++    def test_content_round_trip_without_layout(self):
++        content = ResumeContent(
++            personal_information={&quot;full_name&quot;: &quot; Lan &quot;},
++            experience=[dict(job_title=&quot;Engineer&quot;, company_name=&quot;Example&quot;,
++                             start_date=&quot;2024-01-01&quot;, bullets=[&quot;Built an API&quot;])],
++        )
++        self.assertEqual(content.personal_information.full_name, &quot;Lan&quot;)
++        self.assertEqual(ResumeContent.model_validate_json(content.model_dump_json()), content)
++        self.assertNotIn(&quot;template_id&quot;, content.model_dump())
++
++    def test_invalid_experience(self):
++        for fields in ({&quot;bullets&quot;: [&quot; &quot;]}, {&quot;end_date&quot;: &quot;2023-01-01&quot;}):
++            with self.subTest(fields=fields), self.assertRaises(ValidationError):
++                ResumeExperience(job_title=&quot;Engineer&quot;, company_name=&quot;Example&quot;,
++                                 start_date=&quot;2024-01-01&quot;, **fields)
++
++    def test_request_forbids_owner_override(self):
++        with self.assertRaises(ValidationError):
++            ResumeGenerateRequest(job_id=uuid4(), template_id=uuid4(), user_id=uuid4())
++
++    def test_template_change_preserves_omitted_content(self):
++        template_id = uuid4()
++        update = ResumeUpdate(template_id=template_id)
++        self.assertEqual(update.model_dump(exclude_unset=True), {&quot;template_id&quot;: template_id})
++        for changes in ({}, {&quot;template_id&quot;: None}, {&quot;generated_content&quot;: None}):
++            with self.subTest(changes=changes), self.assertRaises(ValidationError):
++                ResumeUpdate(**changes)
++
++    def test_read_orm_records_and_require_completed_content(self):
++        template = ResumeTemplate(id=uuid4(), template_name=&quot;Professional&quot;, template_data={})
++        self.assertEqual(ResumeTemplateRead.model_validate(template).id, template.id)
++        record = Resume(id=uuid4(), template_id=template.id, generation_status=&quot;pending&quot;,
++                        created_at=datetime.now(timezone.utc))
++        self.assertIsNone(ResumeRead.model_validate(record).generated_content)
++        record.generation_status = &quot;completed&quot;
++        with self.assertRaises(ValidationError):
++            ResumeRead.model_validate(record)
++        record.generated_at = record.created_at
++        record.generated_content = {&quot;personal_information&quot;: {&quot;full_name&quot;: &quot;Lan&quot;}}
++        self.assertEqual(ResumeRead.model_validate(record).generation_status, &quot;completed&quot;)
+</pre></details></aside></main></html>

@@ -1,0 +1,16 @@
+{
+ "JD01": {
+  "skills.14": "Comparing embeddings is cited, but the passage says nothing about working independently.",
+  "skills.17": "The cited passage mentions ONNX and INT8 quantization, not TensorRT."
+ },
+ "JD03": {
+  "summary.2": "The cited package maintenance and Python skill do not establish authorship of the packages."
+ },
+ "JD08": {
+  "skills.4": "The cited text specifies English-language papers but does not establish international provenance.",
+  "experience.0.bullets.2": "The Vietnamese wording describes a latency decrease as the fault, reversing the regression that was fixed."
+ },
+ "JD10": {
+  "skills.2": "The cited modular Python package work does not mention Microsoft Word."
+ }
+}

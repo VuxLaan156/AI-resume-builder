@@ -1,0 +1,4 @@
+mode,accepted,nonempty,accepted_claims,unsupported,affected_drafts,review_calls,validation_ms_per_attempt,extra_usd,total_usd,mean_s
+deterministic,2,13,10,1,1,0,0.017154,0,0.0371925,3.0763
+llm,11,13,149,11,7,14,1947.904357,0.028248,0.0654405,5.0242
+hybrid,2,13,10,1,1,2,222.826154,0.00158775,0.03878025,3.2991

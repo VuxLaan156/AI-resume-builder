@@ -1,0 +1,266 @@
+diff --git a/backend/app/services/errors.py b/backend/app/services/errors.py
+index 747311c..423ec16 100644
+--- a/backend/app/services/errors.py
++++ b/backend/app/services/errors.py
+@@ -1,5 +1,13 @@
+-"""Domain errors shared by data collection and prompt preparation."""
++"""Domain errors for resume collection and generation."""
+ 
+ 
+ class MissingResumeData(ValueError):
+     """The caller needs to supply more information before drafting."""
++
++
++class ResumeGenerationError(RuntimeError):
++    """The provider failed or returned an unusable draft."""
++
++
++class ResumeGenerationTimeout(ResumeGenerationError):
++    """The drafting request exceeded the provider timeout."""
+diff --git a/backend/app/services/resumes.py b/backend/app/services/resumes.py
+index b8ce25c..366d01e 100644
+--- a/backend/app/services/resumes.py
++++ b/backend/app/services/resumes.py
+@@ -1,8 +1,9 @@
+-"""Collect inputs for a tailored resume without generating or saving a draft."""
++"""Collect candidate evidence and generate an in-memory resume draft."""
+ 
+ from dataclasses import dataclass, field
+ from uuid import UUID
+ 
++import requests
+ from sqlalchemy import select
+ from sqlalchemy.orm import Session
+ 
+@@ -11,7 +12,9 @@ from ..models.profile import Profile
+ from ..schemas.job_descriptions import JDAnalysis
+ from ..schemas.resumes import PersonalInformation
+ from .candidate_matching import MatchContext, match_with_evidence
+-from .errors import MissingResumeData
++from .errors import MissingResumeData, ResumeGenerationError, ResumeGenerationTimeout
++from .prompts.resume import ResumeDraft, build_resume_prompt
++from .structured_response import structured_response
+ 
+ 
+ @dataclass(frozen=True)
+@@ -48,3 +51,44 @@ def collect_resume_inputs(session: Session, user_id: UUID, job_id: UUID) -> Resu
+         matching=matching,
+         contact_info={key: contact[key] for key in PersonalInformation.model_fields if key in contact},
+     )
++
++
++def generate_resume_draft(data: ResumeInputs) -> ResumeDraft:
++    """Draft from an existing match without repeating retrieval or writing to storage."""
++    request = build_resume_prompt(data)
++    try:
++        raw = structured_response(**request)
++    except requests.Timeout as exc:
++        raise ResumeGenerationTimeout("Resume generation timed out") from exc
++    except (requests.RequestException, ValueError) as exc:
++        raise ResumeGenerationError("Resume generation request failed") from exc
++
++    try:
++        draft = ResumeDraft.model_validate_json(raw)
++    except ValueError as exc:
++        raise ResumeGenerationError("Invalid resume draft format") from exc
++    _check_draft_references(draft, request["inputs"]["evidence"])
++    return draft
++
++
++def _check_draft_references(draft: ResumeDraft, evidence: dict) -> None:
++    """Check request-local references. Factual support still needs separate review."""
++    if not (draft.summary or draft.skills or draft.experience or draft.projects):
++        raise ResumeGenerationError("Empty resume draft")
++    if len(draft.summary) > 3:
++        raise ResumeGenerationError("Too many summary claims")
++
++    def check(ids: list[str], kind: str | None = None, record: str | None = None) -> None:
++        if len(ids) != len(set(ids)) or any(key not in evidence for key in ids):
++            raise ResumeGenerationError("Unknown or repeated citation")
++        if record and any(
++            evidence[key]["record"] != record or evidence[key]["type"] != kind for key in ids
++        ):
++            raise ResumeGenerationError("Citation belongs to another record or section")
++
++    for claim in draft.summary + draft.skills:
++        check(claim.evidence_ids)
++    for kind, entries in (("experience", draft.experience), ("project", draft.projects)):
++        for entry in entries:
++            for bullet in entry.bullets:
++                check(bullet.evidence_ids, kind, entry.record)
+diff --git a/backend/tests/unit/test_resume_generation.py b/backend/tests/unit/test_resume_generation.py
+new file mode 100644
+index 0000000..efb8e0f
+--- /dev/null
++++ b/backend/tests/unit/test_resume_generation.py
+@@ -0,0 +1,88 @@
++import json
++import os
++import unittest
++from unittest.mock import patch
++from uuid import uuid4
++
++import requests
++
++from backend.app.schemas.candidate_matching import Requirement
++from backend.app.schemas.job_descriptions import JDAnalysis
++from backend.app.services import candidate_matching as matcher
++from backend.app.services.errors import MissingResumeData, ResumeGenerationError, ResumeGenerationTimeout
++from backend.app.services.resumes import ResumeInputs, generate_resume_draft
++
++
++class ResumeGenerationTests(unittest.TestCase):
++    def setUp(self):
++        requirement = Requirement(category="skill", text="Python", level="required",
++                                  source_quote="Python required")
++        sources = [
++            matcher.Source("experience", uuid4(), {"description": "Built Python APIs"}),
++            matcher.Source("project", uuid4(), {"description": "Created Python reports"}),
++            matcher.Source("summary", uuid4(), {"summary": "Unselected field"}),
++        ]
++        response = {"decisions": [
++            {"requirement_id": "R1", "status": "matched", "evidence_ids": ["E1", "E2"]},
++        ]}
++        with patch.object(matcher, "structured_response", return_value=json.dumps(response)):
++            match = matcher._compare(uuid4(), {"R1": requirement}, sources)
++        self.inputs = ResumeInputs(JDAnalysis(title="Engineer"), match, {"phone": "private-phone"})
++        self.enterContext(patch.dict(os.environ, OPENAI_API_KEY="test-key"))
++        self.post = self.enterContext(patch("backend.app.services.rag.llm.requests.post"))
++        self.response = self.post.return_value.__enter__.return_value
++        self.draft = {
++            "summary": [{"text": "Builds Python APIs.", "evidence_ids": ["E1"]}],
++            "skills": [{"text": "Python", "evidence_ids": ["E1", "E2"]}],
++            "experience": [{"record": "S1", "bullets": [
++                {"text": "Built Python APIs", "evidence_ids": ["E1"]}]}],
++            "projects": [{"record": "S2", "bullets": [
++                {"text": "Created Python reports", "evidence_ids": ["E2"]}]}],
++        }
++
++    def generate(self, text):
++        self.response.json.return_value = {
++            "status": "completed",
++            "output": [{"type": "message", "content": [{"type": "output_text", "text": text}]}],
++        }
++        return generate_resume_draft(self.inputs)
++
++    def test_one_structured_request_preserves_claims_and_citations(self):
++        result = self.generate(json.dumps(self.draft))
++        self.assertEqual(result.model_dump(), self.draft)
++        self.post.assert_called_once()
++        body = self.post.call_args.kwargs["json"]
++        self.assertFalse(body["store"])
++        self.assertTrue(body["text"]["format"]["strict"])
++        self.assertEqual(body["text"]["format"]["name"], "resume_draft")
++        self.assertNotIn("private-phone", body["input"])
++        self.assertNotIn("Unselected field", body["input"])
++
++    def test_no_supported_evidence_skips_request(self):
++        self.inputs.matching.decisions["R1"].status = "unsupported"
++        with self.assertRaises(MissingResumeData):
++            generate_resume_draft(self.inputs)
++        self.post.assert_not_called()
++
++    def test_timeout_and_provider_failure(self):
++        for error, expected in [(requests.Timeout(), ResumeGenerationTimeout),
++                                (requests.HTTPError(), ResumeGenerationError)]:
++            with self.subTest(error=error), self.assertRaises(expected):
++                self.post.side_effect = error
++                generate_resume_draft(self.inputs)
++
++    def test_rejects_incomplete_malformed_and_empty_drafts(self):
++        self.response.json.return_value = {"status": "incomplete"}
++        with self.assertRaises(ResumeGenerationError):
++            generate_resume_draft(self.inputs)
++        for raw in ("bad json", "{}", json.dumps(dict.fromkeys(self.draft, [])),
++                    json.dumps(self.draft | {"summary": self.draft["summary"] * 4})):
++            with self.subTest(raw=raw), self.assertRaises(ResumeGenerationError):
++                self.generate(raw)
++
++    def test_rejects_unselected_duplicate_and_misassigned_citations(self):
++        for record, ids in [("S1", ["E3"]), ("S1", ["E1", "E1"]),
++                            ("S1", ["E2"]), ("S2", ["E2"]), ("S9", ["E1"])]:
++            entry = {"record": record, "bullets": [{"text": "Built APIs", "evidence_ids": ids}]}
++            with self.subTest(record=record, ids=ids), self.assertRaises(ResumeGenerationError):
++                self.generate(json.dumps(self.draft | {"experience": [entry]}))
+diff --git a/resume-architecture.html b/resume-architecture.html
+index ce910d6..b89f7cd 100644
+--- a/resume-architecture.html
++++ b/resume-architecture.html
+@@ -17,8 +17,8 @@ details{border:1px solid #d5dfda;background:white;border-radius:8px;margin-top:8
+ @media(max-width:800px){.flow{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.map{padding:14px}td,th{padding:7px}nav div{gap:12px}}
+ @media print{header,button,footer{display:none}section,article,details{break-inside:avoid}body{background:white}.flow{grid-template-columns:1fr 28px 1fr 28px 1fr}.arr{transform:none}.db,.db p,.db small,.db .code{color:black}.map,article{padding:10px}}
+ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-top:24px}#collection .db h3{overflow-wrap:anywhere}</style></head><body>
+-<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="resume-prompt.diff">Task 4 diff ↗</a></div></nav></header>
+-<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–04</small>
++<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="resume-llm.diff">Task 5 diff ↗</a></div></nav></header>
++<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–05</small>
+ <h1>Resume generation</h1><p>The resume holds the candidate’s content. A separate template controls the layout.<br>Changing the template only requires updating the template ID.</p></section>
+ <section id="flow"><div class="bar"><h2>01 &nbsp; Data flow</h2><div class="legend"><span>Implemented</span><span>Planned</span></div></div>
+ <div class="map">
+@@ -29,7 +29,7 @@ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-t
+ <div class="arr">→</div>
+ <article><small>Prompt builder · Task 04</small><h3>Prepare a drafting request</h3><p>Rank requirements, include cited fields and define the JSON response structure.</p><a href="#prompt">Inspect the prompt ↓</a></article>
+ </div>
+-<div class="down">↓ &nbsp; Planned · Call the model, verify claims and save the draft &nbsp; ↓</div>
++<div class="down">↓ &nbsp; <a href="#draft">Generate a cited draft · Task 05</a> &nbsp; ↓<br>Planned · Verify facts, assemble the resume and save it</div>
+ <div class="flow">
+ <article><small>Content schema</small><h3>ResumeContent</h3><p>Personal information and seven optional sections. No layout settings.</p><span class="code">generated_content · JSONB</span></article>
+ <div class="arr">+</div>
+@@ -37,7 +37,7 @@ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-t
+ <div class="arr">→</div>
+ <article class="future"><small>React + print CSS</small><h3>Preview and export</h3><p>Render the saved content with the selected template. Allow edits, layout changes and PDF export.</p></article>
+ </div></div>
+-<p class="note"><strong>Current boundary.</strong> The prompt builder prepares a request in memory. Calling the drafting model, checking its claims, assembling the final resume and serving it through an API are still planned.</p></section>
++<p class="note"><strong>Current boundary.</strong> The Python service now returns an in-memory ResumeDraft. Factual verification, final assembly, storage, API routes and rendering are still planned.</p></section>
+ <section id="collection">
+ <div class="bar"><h2>02 &nbsp; Candidate data collection</h2><a href="resume-collection.diff">Task 3 code diff ↗</a></div>
+ <p><code>collect_resume_inputs(session, user_id, job_id)</code> returns a <code>ResumeInputs</code> object. The caller supplies the authenticated user ID.</p>
+@@ -77,7 +77,7 @@ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-t
+ <article><small>03 · Specify the output</small><h3>ResumeDraft</h3><p>Summary sentences and skills carry evidence IDs. Experience and project entries group cited bullets by record.</p><p>Empty sections use empty arrays.</p></article>
+ </div>
+ <div class="down">↓ &nbsp; Request ready for the drafting model &nbsp; ↓</div>
+-<article class="future"><small>Planned · Tasks 05 and 06</small><h3>Generate, then verify</h3><p>Example of a supported bullet for S1 &nbsp; <b>Built reports using Python and SQL.</b> &nbsp; [E2]</p><p>The schema requires a citation list. The server still needs to verify that each ID exists and that the evidence supports the claim.</p></article>
++<article class="future"><small>Planned · Task 06</small><h3>Verify factual support</h3><p>Example of a supported bullet for S1 &nbsp; <b>Built reports using Python and SQL.</b> &nbsp; [E2]</p><p>The service checks citation IDs. A separate review still needs to confirm that the cited passage supports every factual claim.</p></article>
+ </div>
+ <p class="note"><strong>What stays local?</strong> The builder excludes the contact dictionary, database IDs, layout settings and uncited fields. Cited free text can still contain personal information. Without matched or partial evidence, drafting stops.</p>
+ <div class="bar" style="margin-top:22px"><h3>Inspect the request</h3><small>Offline · Synthetic data</small></div>
+@@ -239,9 +239,28 @@ certifications, achievements and personal details separately.
+ <div class="arr">→</div>
+ <article><small>03 · Model requests</small><h3>Shared infrastructure</h3><p><a href="backend/app/services/structured_response.py">structured_response.py</a> prepares strict JSON output. <a href="backend/app/services/rag/llm.py">rag/llm.py</a> calls OpenAI and extracts response text.</p></article>
+ </div></div>
+-<p class="note">Extraction and matching use the shared model client. Resume drafting stops at request preparation. Document Q&amp;A has a separate prompt and a <a href="backend/app/services/rag/prompt_builder.py">shared passage formatter</a>.</p>
++<p class="note">Extraction, matching and resume drafting use the same model client. Document Q&amp;A has a separate prompt and a <a href="backend/app/services/rag/prompt_builder.py">shared passage formatter</a>.</p>
+ </section>
+-<section id="db"><h2>04 &nbsp; PostgreSQL relationships</h2>
++<section id="draft">
++<div class="bar"><h2>04 &nbsp; LLM integration</h2><a href="resume-llm.diff">Task 5 code diff ↗</a></div>
++<p><code>generate_resume_draft(data)</code> reuses the existing match. It makes one drafting request when there is eligible evidence and skips the call when there is none.</p>
++<div class="map"><div class="flow">
++<article><small>01 · Prepare</small><h3>ResumeInputs</h3><p>Build a prompt using the target job and selected evidence. Keep contact fields and database IDs out of the request.</p></article>
++<div class="arr">→</div>
++<article><small>02 · Request</small><h3>OpenAI Responses API</h3><p>The shared client sends a strict JSON schema with storage disabled. Timeouts return a distinct error so a future caller can handle retries.</p></article>
++<div class="arr">→</div>
++<article><small>03 · Validate</small><h3>ResumeDraft</h3><p>Parse summary claims, skills, experience and project bullets. Reject empty drafts, unknown or repeated citations, and bullets assigned to the wrong record or section.</p></article>
++</div></div>
++<h3 style="margin-top:22px">What the checks catch</h3>
++<p>Illustrative project evidence E2 belongs to the Reporting project S1. Its text says “Built reports using Python and SQL”.</p>
++<div style="overflow:auto"><table><thead><tr><th>Draft claim</th><th>Citation</th><th>Outcome</th></tr></thead>
++<tbody><tr><td>Built reports using Python and SQL</td><td>S1 · E2</td><td>Passes structural checks</td></tr>
++<tr><td>Built reports using Python and SQL</td><td>S1 · E99</td><td>Rejected because E99 was never sent</td></tr>
++<tr><td>Used SQL for three years</td><td>S1 · E2</td><td>Valid ID, unsupported duration. Requires factual review in task 6.</td></tr></tbody></table></div>
++<p class="note">Tests mock the provider response. No live generation or database write is needed to inspect these examples.</p>
++<p><a href="backend/app/services/resumes.py">Drafting service</a> · <a href="backend/app/services/errors.py">Errors</a> · <a href="backend/tests/unit/test_resume_generation.py">Generation tests</a></p>
++</section>
++<section id="db"><h2>05 &nbsp; PostgreSQL relationships</h2>
+ <div class="map"><div class="flow">
+ <div class="db"><small>Owner and target</small><h3>users</h3><span class="code">id · PK</span><hr><h3>job_descriptions</h3><span class="code">(user_id, id) · unique</span><p>Each resume belongs to one user. Its job must belong to that user.</p></div>
+ <div class="arr">→</div>
+@@ -250,7 +269,7 @@ certifications, achievements and personal details separately.
+ <div class="db"><small>One shared layout</small><h3>resume_templates</h3><span class="code">id · PK<br>template_name · unique<br>template_data · JSONB</span><p>A template can be reused by many resumes. Deletion is blocked while it is in use.</p></div>
+ </div></div>
+ <p class="note">Deleting a user removes their resumes. Deleting a job clears only <code>job_id</code>. A completed resume requires both content and a generation timestamp.</p></section>
+-<section id="schemas"><div class="bar"><h2>05 &nbsp; Resume API and content schemas</h2><button type="button" id="toggle">Expand all</button></div>
++<section id="schemas"><div class="bar"><h2>06 &nbsp; Resume API and content schemas</h2><button type="button" id="toggle">Expand all</button></div>
+ <p>Inspect the 11 data structures. A required field can still accept null when its type includes None.</p>
+ <p class="note"><code>ResumeUpdate</code> requires at least one change and rejects explicit nulls. A template-only update preserves the content. <code>ResumeExperience</code> rejects an end date earlier than the start date.</p>
+ <details open><summary>ResumeContent</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>personal_information</td><td>PersonalInformation</td><td>Required</td></tr><tr><td>summary</td><td>list[str]</td><td>Optional</td></tr><tr><td>skills</td><td>list[str]</td><td>Optional</td></tr><tr><td>experience</td><td>list[ResumeExperience]</td><td>Optional</td></tr><tr><td>projects</td><td>list[ResumeProject]</td><td>Optional</td></tr><tr><td>education</td><td>list[ResumeEducation]</td><td>Optional</td></tr><tr><td>certifications</td><td>list[ResumeCertification]</td><td>Optional</td></tr><tr><td>achievements</td><td>list[ResumeAchievement]</td><td>Optional</td></tr></table></details><details ><summary>PersonalInformation</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>full_name</td><td>str</td><td>Required</td></tr><tr><td>email</td><td>list[str]</td><td>Optional</td></tr><tr><td>phone</td><td>list[str]</td><td>Optional</td></tr><tr><td>location</td><td>list[str]</td><td>Optional</td></tr><tr><td>links</td><td>list[str]</td><td>Optional</td></tr></table></details><details ><summary>ResumeExperience</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>job_title</td><td>str</td><td>Required</td></tr><tr><td>company_name</td><td>str</td><td>Required</td></tr><tr><td>start_date</td><td>date</td><td>Required</td></tr><tr><td>end_date</td><td>date | None</td><td>Optional</td></tr><tr><td>bullets</td><td>list[str]</td><td>Optional</td></tr></table></details><details ><summary>ResumeProject</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>project_name</td><td>str</td><td>Required</td></tr><tr><td>bullets</td><td>list[str]</td><td>Optional</td></tr></table></details><details ><summary>ResumeEducation</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>institution</td><td>str</td><td>Required</td></tr><tr><td>degree</td><td>str</td><td>Required</td></tr><tr><td>graduation_date</td><td>date | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeCertification</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>name</td><td>str</td><td>Required</td></tr><tr><td>issuing_body</td><td>str</td><td>Required</td></tr><tr><td>issue_date</td><td>date | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeAchievement</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>title</td><td>str</td><td>Required</td></tr><tr><td>description</td><td>list[str]</td><td>Optional</td></tr><tr><td>achievement_date</td><td>date | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeGenerateRequest</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>job_id</td><td>UUID</td><td>Required</td></tr><tr><td>template_id</td><td>UUID</td><td>Required</td></tr></table></details><details ><summary>ResumeUpdate</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>template_id</td><td>UUID | None</td><td>Optional</td></tr><tr><td>generated_content</td><td>ResumeContent | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeRead</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>id</td><td>UUID</td><td>Required</td></tr><tr><td>job_id</td><td>UUID | None</td><td>Required</td></tr><tr><td>template_id</td><td>UUID</td><td>Required</td></tr><tr><td>generated_content</td><td>ResumeContent | None</td><td>Required</td></tr><tr><td>generated_at</td><td>AwareDatetime | None</td><td>Required</td></tr><tr><td>generation_status</td><td>typing.Literal[&#x27;pending&#x27;, &#x27;processing&#x27;, &#x27;completed&#x27;, &#x27;failed&#x27;]</td><td>Required</td></tr><tr><td>generation_error</td><td>str | None</td><td>Required</td></tr><tr><td>created_at</td><td>AwareDatetime</td><td>Required</td></tr></table></details><details ><summary>ResumeTemplateRead</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>id</td><td>UUID</td><td>Required</td></tr><tr><td>template_name</td><td>str</td><td>Required</td></tr><tr><td>template_data</td><td>dict</td><td>Required</td></tr></table></details></section>

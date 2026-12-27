@@ -169,15 +169,32 @@ the model's interpretation.
 
 ### 4.5 Resume Generation and Templates
 
-Users can select a resume template and generate a resume for a
-particular job description.
+Use the authenticated `GET /resume-templates` endpoint to choose a template.
+Submit `job_id` and `template_id` to `POST /resumes/generate`. The service
+assigns employment and project records, checks evidence and quantities,
+then saves the content and citation references separately in PostgreSQL.
+Add `?llm_review=true` for an additional paid semantic review.
+Use `GET /resumes` to list attempts and `GET`, `PATCH` or `DELETE` on
+`/resumes/{resume_id}` to manage a saved resume. Browser PDF export is planned.
 
-A resume is associated with: - The user who owns it. - The target job
-description, when applicable. - The selected resume template. - The
-generated resume content. - The generation timestamp and status.
+#### Resume generation evaluation
 
-The system should support reviewing and exporting the generated resume.
-PDF export is part of the intended application workflow.
+The [14-job development benchmark](backend/tests/benchmarks/resume/assigned/quality.md)
+replayed saved GPT-5.4 mini responses through the default service using a
+single synthetic candidate. All 14 drafts parsed, all 217 citation references
+resolved, and 13 resumes passed validation. The revised prompt and server-side
+record assignment reduced record or section mismatches from 59 to zero.
+
+The 13 accepted resumes preserved 91/91 checked profile fields. An assistant
+audit found five unsupported claims among 172 accepted claims. It credited
+70 of 82 reference-matched requirements across the full set, counting the
+rejected job as zero. These judgments have no independent human review.
+
+With the original local snapshots and a migrated test database available,
+run `python -m backend.tests.benchmarks.resume.evaluate_quality` from the
+repository root. This replays both validation modes with database changes
+rolled back and no additional API charges. The [per-job results](backend/tests/benchmarks/resume/assigned/quality.csv)
+are available without local snapshots.
 
 ### 4.6 Future Extensions
 

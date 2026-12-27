@@ -1,0 +1,15 @@
+jd,previous,accepted,disputed_claims,reason,skills,jobs,projects
+JD01,0,0,2,Unsupported claim at skills.17,,,
+JD02,0,1,0,,11,1,1
+JD03,0,1,1,,5,0,0
+JD04,0,1,0,,3,1,0
+JD05,0,1,0,,15,1,1
+JD06,0,1,0,,0,1,0
+JD07,1,1,0,,10,0,0
+JD08,0,1,2,,7,1,0
+JD09,0,0,0,Unsupported claim at summary.2,,,
+JD10,0,0,1,Unsupported quantity at summary.1,,,
+JD11,0,1,0,,5,1,0
+JD12,1,0,0,Unsupported claim at skills.1,,,
+JD13,0,1,0,,6,1,0
+JD14,0,1,0,,4,0,0

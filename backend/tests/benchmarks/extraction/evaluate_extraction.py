@@ -14,11 +14,12 @@ from dotenv import dotenv_values
 from backend.tests.benchmarks.paths import FIXTURES
 from backend.app.schemas.job_descriptions import JDAnalysis
 from backend.app.services.jd_analyzer import (
-    DEFAULT_MODEL, _SYSTEM_PROMPT, _build_sources, _resolve_analysis,
-    _source_id_schema, _tag_passages, analyze_jd,
+    _build_sources, _resolve_analysis, _tag_passages, analyze_jd,
 )
 from backend.app.services.rag.document_loader import load_document
-from backend.app.services.structured_response import _ENV_FILE
+from backend.app.services.prompts.jd_analysis import INSTRUCTIONS, source_id_schema
+from backend.app.services.rag.llm import ENV_FILE
+from backend.app.services.structured_response import DEFAULT_MODEL
 
 
 GEMINI_MODEL = "gemini-3.8-flash"
@@ -33,12 +34,12 @@ def analyze_nvidia(blocks) -> JDAnalysis:
     if not sources:
         raise ValueError("The job description has no extractable text")
 
-    api_key = os.environ.get("NVIDIA_API_KEY") or dotenv_values(_ENV_FILE).get("NVIDIA_API_KEY")
+    api_key = os.environ.get("NVIDIA_API_KEY") or dotenv_values(ENV_FILE).get("NVIDIA_API_KEY")
     if not api_key:
         raise ValueError("Set NVIDIA_API_KEY in infrastructure/.env")
 
     passages = _tag_passages(sources)
-    schema = _source_id_schema([p["source_id"] for p in passages])
+    schema = source_id_schema([p["source_id"] for p in passages])
     with requests.post(
         _NVIDIA_CHAT_URL,
         headers={"Authorization": f"Bearer {api_key}", "Accept": "text/event-stream"},
@@ -47,7 +48,7 @@ def analyze_nvidia(blocks) -> JDAnalysis:
             "messages": [
                 {
                     "role": "system",
-                    "content": f"{_SYSTEM_PROMPT}\nJSON schema:\n{json.dumps(schema)}",
+                    "content": f"{INSTRUCTIONS}\nJSON schema:\n{json.dumps(schema)}",
                 },
                 {
                     "role": "user",
@@ -103,7 +104,7 @@ def analyze_gemini(blocks, model: str, key: str) -> JDAnalysis:
     if not sources:
         raise ValueError("No extractable text")
     passages = _tag_passages(sources)
-    schema = _source_id_schema(list(sources))
+    schema = source_id_schema(list(sources))
     # Gemini accepts a subset of JSON Schema. Keep local Pydantic validation.
     def simplify(node):
         if isinstance(node, list):
@@ -114,7 +115,7 @@ def analyze_gemini(blocks, model: str, key: str) -> JDAnalysis:
         return node
 
     payload = {
-        "systemInstruction": {"parts": [{"text": _SYSTEM_PROMPT}]},
+        "systemInstruction": {"parts": [{"text": INSTRUCTIONS}]},
         "contents": [{"role": "user", "parts": [{"text": json.dumps(passages, ensure_ascii=False)}]}],
         "generationConfig": {
             "temperature": 0, "maxOutputTokens": 8192,
@@ -204,7 +205,7 @@ def review(output: Path) -> None:
 def collect(output: Path, gemini: str | None = None, openai: bool = False) -> None:
     if gemini:
         variable = "GEMINI_API_KEY"
-        key = os.getenv(variable) or dotenv_values(_ENV_FILE).get(variable)
+        key = os.getenv(variable) or dotenv_values(ENV_FILE).get(variable)
         if not key:
             raise SystemExit(f"Set {variable} in infrastructure/.env or the environment.")
     output.mkdir(parents=True, exist_ok=True)

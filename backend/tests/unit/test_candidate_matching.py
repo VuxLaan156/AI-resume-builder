@@ -110,7 +110,10 @@ class MatchingTests(unittest.TestCase):
         self.model.return_value = json.dumps({"decisions": [
             {"requirement_id": "R1", "status": "matched", "evidence_ids": ["E2", "E3", "E1"]}
         ]})
-        result, = matcher._compare({"R1": requirement}, [source])
+        context = matcher._compare(uuid4(), {"R1": requirement}, [source])
+        result, = context.report.results
+        self.assertEqual(context.field_names["E2"], "start_date")
+        self.assertEqual(context.decisions["R1"].evidence_ids, ["E2", "E3", "E1"])
         self.assertEqual([e.quote for e in result.evidence],
                          ["2021-01-01", "2024-01-01", "Built APIs"])
         self.assertTrue(all(e.source_id == source.record_id for e in result.evidence))
@@ -131,4 +134,4 @@ class MatchingTests(unittest.TestCase):
         ):
             self.model.return_value = json.dumps({"decisions": decisions})
             with self.subTest(decisions=decisions), self.assertRaises(ValueError):
-                matcher._compare({"R1": requirement}, [self.source])
+                matcher._compare(uuid4(), {"R1": requirement}, [self.source])

@@ -10,6 +10,7 @@ from .api.health import router as health_router
 from .api.job_descriptions import router as job_descriptions_router
 from .api.profiles import router as profiles_router
 from .api.projects import router as projects_router
+from .api.resumes import router as resumes_router
 from .api.skills import router as skills_router
 
 app = FastAPI(title = "AI resume builder", description = "AI resume builder is a web application that allows users to create professional resumes using artificial intelligence. The application uses natural language processing and machine learning algorithms to analyze user input and generate a customized resume that highlights the user's skills and experience.", version = "1.0.0")
@@ -33,3 +34,4 @@ app.include_router(certifications_router)
 app.include_router(achievements_router)
 app.include_router(documents_router)
 app.include_router(job_descriptions_router)
+app.include_router(resumes_router)

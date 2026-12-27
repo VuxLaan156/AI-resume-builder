@@ -1,0 +1,365 @@
+diff --git a/backend/app/models/resumes.py b/backend/app/models/resumes.py
+index c7e8967..e70d0c2 100644
+--- a/backend/app/models/resumes.py
++++ b/backend/app/models/resumes.py
+@@ -43,6 +43,7 @@ class Resume(Base):
+     job_id: Mapped[UUID | None]
+     template_id: Mapped[UUID] = mapped_column(ForeignKey("resume_templates.id", ondelete="RESTRICT"))
+     generated_content: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
++    generation_sources: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+     generated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+     generation_status: Mapped[str] = mapped_column(Text, server_default="pending")
+     generation_error: Mapped[str | None] = mapped_column(Text)
+diff --git a/backend/app/services/resume_persistence.py b/backend/app/services/resume_persistence.py
+new file mode 100644
+index 0000000..0aa2582
+--- /dev/null
++++ b/backend/app/services/resume_persistence.py
+@@ -0,0 +1,97 @@
++"""Persist each generation attempt in a dedicated request session."""
++
++from uuid import UUID
++
++from sqlalchemy import func, insert, select, update
++from sqlalchemy.exc import SQLAlchemyError
++from sqlalchemy.orm import Session
++
++from ..models.job_descriptions import JobDescription
++from ..models.resumes import Resume, ResumeTemplate
++from ..schemas.resumes import ResumeGenerateRequest, ResumeRead
++from .errors import MissingResumeData, ResumeGenerationError, ResumeGenerationTimeout
++from .resumes import generate_resume
++
++
++class ResumeStorageError(RuntimeError):
++    """A generation state could not be committed."""
++
++
++def _failure_message(error: Exception) -> str:
++    # Provider messages, validation errors and SQL parameters may contain private data.
++    if isinstance(error, ResumeGenerationTimeout):
++        return "Resume generation timed out."
++    if isinstance(error, MissingResumeData):
++        return "Required candidate or job information is missing."
++    if isinstance(error, SQLAlchemyError):
++        return "Resume storage failed."
++    if isinstance(error, ResumeGenerationError):
++        return "Resume generation or validation failed."
++    return "Unable to complete resume generation."
++
++
++def generate_and_save_resume(
++    session: Session, user_id: UUID, request: ResumeGenerateRequest, *, llm_review: bool = False,
++) -> ResumeRead:
++    """Own the session's transactions. Each call creates a new, independent attempt."""
++    resume_id = None
++    try:
++        job = session.scalar(select(JobDescription.id).where(
++            JobDescription.id == request.job_id,
++            JobDescription.user_id == user_id,
++            JobDescription.analysis.is_not(None),
++        ))
++        if job is None:
++            raise LookupError("Analyzed job description not found")
++        if session.get(ResumeTemplate, request.template_id) is None:
++            raise LookupError("Resume template not found")
++
++        resume_id = session.execute(
++            insert(Resume).values(user_id=user_id, job_id=job, template_id=request.template_id,
++                                  generation_status="pending").returning(Resume.id)
++        ).scalar_one()
++        session.commit()
++
++        attempt = update(Resume).where(Resume.id == resume_id, Resume.user_id == user_id)
++        session.execute(
++            attempt.where(Resume.generation_status == "pending")
++            .values(generation_status="processing").returning(Resume.id)
++        ).scalar_one()
++        session.commit()
++
++        result = generate_resume(session, user_id, job, llm_review=llm_review)
++        sources = {
++            "citations": result.citations,
++            "evidence": {
++                key: source.model_dump(mode="json", exclude={"quote"})
++                for key, source in result.evidence.items()
++            },
++        }
++        saved = session.execute(
++            attempt.where(Resume.generation_status == "processing")
++            .values(generation_status="completed", generated_at=func.clock_timestamp(),
++                    generated_content=result.content.model_dump(mode="json"),
++                    generation_sources=sources, generation_error=None)
++            .returning(Resume)
++        ).scalar_one()
++        response = ResumeRead.model_validate(saved)
++        session.commit()
++        return response
++    except Exception as error:
++        session.rollback()
++        if resume_id is not None:
++            try:
++                # A lost commit acknowledgement must never overwrite a completed resume.
++                session.execute(
++                    update(Resume).where(
++                        Resume.id == resume_id, Resume.user_id == user_id,
++                        Resume.generation_status.in_(("pending", "processing")),
++                    ).values(generation_status="failed", generation_error=_failure_message(error))
++                )
++                session.commit()
++            except SQLAlchemyError as recovery_error:
++                session.rollback()
++                raise ResumeStorageError("Could not record the failed attempt") from recovery_error
++        if isinstance(error, SQLAlchemyError):
++            raise ResumeStorageError("Could not save resume") from error
++        raise
+diff --git a/backend/migrations/versions/0008_resume_sources.py b/backend/migrations/versions/0008_resume_sources.py
+new file mode 100644
+index 0000000..2594438
+--- /dev/null
++++ b/backend/migrations/versions/0008_resume_sources.py
+@@ -0,0 +1,18 @@
++"""Keep the generation-time citation map separate from printable resume content."""
++
++import sqlalchemy as sa
++from alembic import op
++from sqlalchemy.dialects.postgresql import JSONB
++
++revision = "0008_resume_sources"
++down_revision = "0007_professional_template"
++branch_labels = None
++depends_on = None
++
++
++def upgrade():
++    op.add_column("resumes", sa.Column("generation_sources", JSONB(), nullable=True))
++
++
++def downgrade():
++    op.drop_column("resumes", "generation_sources")
+diff --git a/backend/tests/integration/test_resume_persistence.py b/backend/tests/integration/test_resume_persistence.py
+new file mode 100644
+index 0000000..0ab4e9d
+--- /dev/null
++++ b/backend/tests/integration/test_resume_persistence.py
+@@ -0,0 +1,150 @@
++"""PostgreSQL tests with real savepoints, mocked provider calls and outer rollback."""
++
++import json
++import os
++import unittest
++from unittest.mock import patch
++from uuid import uuid4
++
++from sqlalchemy import select
++from sqlalchemy.exc import OperationalError
++from sqlalchemy.orm import Session
++
++from backend.app.db.session import get_engine
++from backend.app.models.job_descriptions import JobDescription
++from backend.app.models.profile import Profile, User
++from backend.app.models.resumes import Resume, ResumeTemplate
++from backend.app.schemas.resumes import ResumeGenerateRequest, ResumeRead
++from backend.app.services import resume_persistence as store
++from backend.app.services.errors import ResumeGenerationTimeout
++
++
++@unittest.skipUnless(os.getenv("JD_TEST_POSTGRES") == "1", "requires migrated PostgreSQL")
++class ResumePersistenceTests(unittest.TestCase):
++    def setUp(self):
++        self.connection = get_engine().connect()
++        self.addCleanup(self.connection.close)
++        self.addCleanup(self.connection.begin().rollback)
++        self.session = self.enterContext(self.new_session())
++        self.owner = uuid4()
++        self.other = uuid4()
++        for uid in (self.owner, self.other):
++            self.session.add(User(id=uid, username=uid.hex, email=f"{uid}@example.org",
++                                  password_hash="test"))
++        self.session.flush()
++        job = JobDescription(id=uuid4(), user_id=self.owner, title="Developer", description="Python",
++                             analysis={"required_skills": [{"name": "Python", "source_quote": "Python"}]})
++        self.session.add_all([job, Profile(user_id=self.owner, summary="Private source: Python",
++                                          contact_info={"full_name": "Mai"})])
++        template = self.session.execute(select(ResumeTemplate.id).where(
++            ResumeTemplate.template_name == "Professional"
++        )).scalar_one()
++        self.request = ResumeGenerateRequest(job_id=job.id, template_id=template)
++        self.session.commit()
++        self.match = self.enterContext(patch("backend.app.services.candidate_matching.structured_response"))
++        self.match.return_value = json.dumps({"decisions": [
++            {"requirement_id": "R1", "status": "matched", "evidence_ids": ["E1"]},
++        ]})
++        self.draft = self.enterContext(patch("backend.app.services.resumes.structured_response"))
++        self.draft.return_value = json.dumps({"summary": [], "skills": [
++            {"text": "Python", "evidence_ids": ["E1"]},
++        ]})
++        self.review = self.enterContext(patch("backend.app.services.resume_validation.structured_response"))
++
++    def new_session(self):
++        return Session(self.connection, join_transaction_mode="create_savepoint")
++
++    def save(self, **options):
++        return store.generate_and_save_resume(self.session, self.owner, self.request, **options)
++
++    def rows(self):
++        with self.new_session() as reader:
++            return reader.scalars(select(Resume).where(Resume.user_id == self.owner)).all()
++
++    def test_committed_states_and_read_back(self):
++        statuses = []
++        commit = self.session.commit
++
++        def observe():
++            commit()
++            statuses.append(self.rows()[0].generation_status)
++
++        with patch.object(self.session, "commit", side_effect=observe):
++            result = self.save()
++        self.assertEqual(statuses, ["pending", "processing", "completed"])
++        row, = self.rows()
++        self.assertEqual(ResumeRead.model_validate(row), result)
++        self.assertEqual(result.generated_content.skills, ["Python"])
++        self.assertEqual(result.job_id, self.request.job_id)
++        self.assertEqual(result.template_id, self.request.template_id)
++        self.assertIsNotNone(result.generated_at.tzinfo)
++        self.assertIsNone(result.generation_error)
++        self.assertEqual(row.generation_sources["citations"], {"skills.0": ["E1"]})
++        self.assertNotIn("quote", row.generation_sources["evidence"]["E1"])
++        self.assertNotIn("citations", row.generated_content)
++        self.review.assert_not_called()
++
++    def test_invalid_references_do_not_create_rows_or_call_model(self):
++        for uid, request in [
++            (self.other, self.request),
++            (self.owner, self.request.model_copy(update={"job_id": uuid4()})),
++            (self.owner, self.request.model_copy(update={"template_id": uuid4()})),
++        ]:
++            with self.assertRaises(LookupError):
++                store.generate_and_save_resume(self.session, uid, request)
++        self.assertEqual(self.rows(), [])
++        self.match.assert_not_called()
++
++    def test_failed_review_preserves_prior_resume_and_redacts_error(self):
++        first = self.save()
++        self.review.side_effect = ResumeGenerationTimeout("private provider details")
++        with self.assertRaises(ResumeGenerationTimeout):
++            self.save(llm_review=True)
++        self.review.assert_called_once()
++        saved = {row.id: row for row in self.rows()}
++        self.assertEqual(ResumeRead.model_validate(saved.pop(first.id)), first)
++        failed, = saved.values()
++        self.assertEqual(failed.generation_status, "failed")
++        self.assertEqual(failed.generation_error, "Resume generation timed out.")
++        self.assertIsNone(failed.generated_content)
++        self.assertIsNone(failed.generated_at)
++        self.assertIsNone(failed.generation_sources)
++
++    def test_rollback_partial_write_and_recover_after_commit_failure(self):
++        commit = self.session.commit
++        calls = 0
++
++        def fail_completion():
++            nonlocal calls
++            calls += 1
++            if calls == 3:
++                raise OperationalError("write", {}, RuntimeError("database unavailable"))
++            commit()
++
++        with patch.object(self.session, "commit", side_effect=fail_completion):
++            with self.assertRaises(store.ResumeStorageError):
++                self.save()
++        row, = self.rows()
++        self.assertEqual(row.generation_status, "failed")
++        self.assertIsNone(row.generated_content)
++        self.assertIsNone(row.generation_sources)
++        self.assertEqual(self.save().generation_status, "completed")
++
++    def test_lost_acknowledgement_does_not_overwrite_completed_row(self):
++        commit = self.session.commit
++        calls = 0
++
++        def lose_acknowledgement():
++            nonlocal calls
++            calls += 1
++            commit()
++            if calls == 3:
++                raise OperationalError("commit", {}, RuntimeError("connection lost"))
++
++        with patch.object(self.session, "commit", side_effect=lose_acknowledgement):
++            with self.assertRaises(store.ResumeStorageError):
++                self.save()
++        row, = self.rows()
++        self.assertEqual(row.generation_status, "completed")
++        self.assertIsNone(row.generation_error)
++        self.assertEqual(row.generated_content["skills"], ["Python"])
+diff --git a/resume-architecture.html b/resume-architecture.html
+index ae76008..cc810a1 100644
+--- a/resume-architecture.html
++++ b/resume-architecture.html
+@@ -17,8 +17,8 @@ details{border:1px solid #d5dfda;background:white;border-radius:8px;margin-top:8
+ @media(max-width:800px){.flow{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.map{padding:14px}td,th{padding:7px}nav div{gap:12px}}
+ @media print{header,button,footer{display:none}section,article,details{break-inside:avoid}body{background:white}.flow{grid-template-columns:1fr 28px 1fr 28px 1fr}.arr{transform:none}.db,.db p,.db small,.db .code{color:black}.map,article{padding:10px}}
+ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-top:24px}#collection .db h3{overflow-wrap:anywhere}</style></head><body>
+-<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#validation">Validation</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="mandatory-validation.diff">Validation diff ↗</a></div></nav></header>
+-<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–06</small>
++<header><nav><strong>AI Resume Builder &nbsp; / &nbsp; Architecture</strong><div><a href="#flow">Data flow</a><a href="#collection">Collection</a><a href="#prompt">Prompt</a><a href="#draft">Drafting</a><a href="#validation">Validation</a><a href="#persistence">Persistence</a><a href="#db">Database</a><a href="#schemas">Schemas</a><a href="resume-persistence.diff">Task 7 diff ↗</a></div></nav></header>
++<main><section><small>Backend design &nbsp; / &nbsp; Tasks 01–07</small>
+ <h1>Resume generation</h1><p>The resume holds the candidate’s content. A separate template controls the layout.<br>Changing the template only requires updating the template ID.</p></section>
+ <section id="flow"><div class="bar"><h2>01 &nbsp; Data flow</h2><div class="legend"><span>Implemented</span><span>Planned</span></div></div>
+ <div class="map">
+@@ -29,7 +29,7 @@ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-t
+ <div class="arr">→</div>
+ <article><small>Prompt builder · Task 04</small><h3>Prepare a drafting request</h3><p>Rank requirements, include cited fields and define the JSON response structure.</p><a href="#prompt">Inspect the prompt ↓</a></article>
+ </div>
+-<div class="down">↓ &nbsp; <a href="#draft">Generate a cited draft · Task 05</a> &nbsp; ↓<br><a href="#validation">Mandatory checks → optional LLM review → assembly</a> · Storage planned</div>
++<div class="down">↓ &nbsp; <a href="#draft">Generate a cited draft · Task 05</a> &nbsp; ↓<br><a href="#validation">Mandatory checks → optional LLM review → assembly</a> → <a href="#persistence">Save in PostgreSQL</a></div>
+ <div class="flow">
+ <article><small>Content schema</small><h3>ResumeContent</h3><p>Personal information and seven optional sections. No layout settings.</p><span class="code">generated_content · JSONB</span></article>
+ <div class="arr">+</div>
+@@ -37,7 +37,7 @@ button[aria-pressed=true]{background:#076c63;color:white}section{scroll-margin-t
+ <div class="arr">→</div>
+ <article class="future"><small>React + print CSS</small><h3>Preview and export</h3><p>Render the saved content with the selected template. Allow edits, layout changes and PDF export.</p></article>
+ </div></div>
+-<p class="note"><strong>Current boundary.</strong> The service now returns a ValidatedResume in memory. It keeps printable content separate from the source references. Saving, API routes and rendering are still planned.</p></section>
++<p class="note"><strong>Current boundary.</strong> The persistence service commits a new resume for each attempt and returns a ResumeRead on success. The generation API and browser rendering are still planned.</p></section>
+ <section id="collection">
+ <div class="bar"><h2>02 &nbsp; Candidate data collection</h2><a href="resume-collection.diff">Task 3 code diff ↗</a></div>
+ <p><code>collect_resume_inputs(session, user_id, job_id)</code> returns a <code>ResumeInputs</code> object. The caller supplies the authenticated user ID.</p>
+@@ -289,16 +289,33 @@ fill a slot. Keep all text in the target language except proper names.
+ <p class="note"><strong>Limits of the check.</strong> Local rules cannot reliably catch exaggerated responsibilities or misleading paraphrases. The optional model review can also make mistakes. Neither path verifies the original source itself. Tests use a local database and simulated reviewer decisions.</p>
+ <p><a href="backend/app/services/resume_validation.py">Validation service</a> · <a href="backend/app/services/prompts/resume_validation.py">Review prompt</a> · <a href="backend/tests/unit/test_resume_validation.py">Review tests</a> · <a href="backend/tests/integration/test_resume_inputs.py">PostgreSQL tests</a></p>
+ </section>
+-<section id="db"><h2>06 &nbsp; PostgreSQL relationships</h2>
++<section id="persistence">
++<div class="bar"><h2>06 &nbsp; Resume persistence</h2><a href="resume-persistence.diff">Task 7 code diff ↗</a></div>
++<p><code>generate_and_save_resume(session, user_id, request)</code> checks ownership of the analyzed job and verifies the template before creating a row. Missing or inaccessible references stop the request before generation.</p>
++<div class="map">
++<div class="flow">
++<article><small>01 · pending</small><h3>Reserve a resume ID</h3><p>Commit a new row with the owner, job, template and creation time. Each attempt gets a separate ID.</p></article>
++<div class="arr">→</div>
++<article><small>02 · processing</small><h3>Generate and check</h3><p>Commit the status before calling the generation service. Local checks always run. Semantic review is optional.</p></article>
++<div class="arr">→</div>
++<article><small>03 · completed</small><h3>Commit the result</h3><p>Save the content, source references and database timestamp together. Return ResumeRead after the commit succeeds.</p></article>
++</div>
++<div class="down">↓ &nbsp; If an active attempt fails &nbsp; ↓</div>
++<article style="border-top-color:#b45309"><small style="color:#92400e">failed</small><h3>Roll back partial changes</h3><p>Record a safe error in a separate transaction. Only pending or processing rows may be marked failed. Completed resumes remain intact, even if a commit acknowledgement was lost.</p></article>
++</div>
++<p class="note"><strong>Two JSONB columns.</strong> <code>generated_content</code> contains the printable resume. <code>generation_sources</code> maps generated claims to source IDs, document chunks and available page numbers. It excludes original quotes. If the database remains unavailable, recording the failure can also fail.</p>
++<p><a href="backend/app/services/resume_persistence.py">Persistence service</a> · <a href="backend/migrations/versions/0008_resume_sources.py">Migration 0008</a> · <a href="backend/tests/integration/test_resume_persistence.py">PostgreSQL tests</a></p>
++</section>
++<section id="db"><h2>07 &nbsp; PostgreSQL relationships</h2>
+ <div class="map"><div class="flow">
+ <div class="db"><small>Owner and target</small><h3>users</h3><span class="code">id · PK</span><hr><h3>job_descriptions</h3><span class="code">(user_id, id) · unique</span><p>Each resume belongs to one user. Its job must belong to that user.</p></div>
+ <div class="arr">→</div>
+-<div class="db"><small>Many resumes</small><h3>resumes</h3><span class="code">id · PK<br>user_id · FK<br>job_id · optional FK<br>template_id · FK<br>generated_content · JSONB<br>generation_status<br>generation_error<br>generated_at<br>created_at</span></div>
++<div class="db"><small>Many resumes</small><h3>resumes</h3><span class="code">id · PK<br>user_id · FK<br>job_id · optional FK<br>template_id · FK<br>generated_content · JSONB<br>generation_sources · JSONB<br>generation_status<br>generation_error<br>generated_at<br>created_at</span></div>
+ <div class="arr">←</div>
+ <div class="db"><small>One shared layout</small><h3>resume_templates</h3><span class="code">id · PK<br>template_name · unique<br>template_data · JSONB</span><p>A template can be reused by many resumes. Deletion is blocked while it is in use.</p></div>
+ </div></div>
+ <p class="note">Deleting a user removes their resumes. Deleting a job clears only <code>job_id</code>. A completed resume requires both content and a generation timestamp.</p></section>
+-<section id="schemas"><div class="bar"><h2>07 &nbsp; Resume API and content schemas</h2><button type="button" id="toggle">Expand all</button></div>
++<section id="schemas"><div class="bar"><h2>08 &nbsp; Resume API and content schemas</h2><button type="button" id="toggle">Expand all</button></div>
+ <p>Inspect the 11 data structures. A required field can still accept null when its type includes None.</p>
+ <p class="note"><code>ResumeUpdate</code> requires at least one change and rejects explicit nulls. A template-only update preserves the content. <code>ResumeExperience</code> rejects an end date earlier than the start date.</p>
+ <details open><summary>ResumeContent</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>personal_information</td><td>PersonalInformation</td><td>Required</td></tr><tr><td>summary</td><td>list[str]</td><td>Optional</td></tr><tr><td>skills</td><td>list[str]</td><td>Optional</td></tr><tr><td>experience</td><td>list[ResumeExperience]</td><td>Optional</td></tr><tr><td>projects</td><td>list[ResumeProject]</td><td>Optional</td></tr><tr><td>education</td><td>list[ResumeEducation]</td><td>Optional</td></tr><tr><td>certifications</td><td>list[ResumeCertification]</td><td>Optional</td></tr><tr><td>achievements</td><td>list[ResumeAchievement]</td><td>Optional</td></tr></table></details><details ><summary>PersonalInformation</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>full_name</td><td>str</td><td>Required</td></tr><tr><td>email</td><td>list[str]</td><td>Optional</td></tr><tr><td>phone</td><td>list[str]</td><td>Optional</td></tr><tr><td>location</td><td>list[str]</td><td>Optional</td></tr><tr><td>links</td><td>list[str]</td><td>Optional</td></tr></table></details><details ><summary>ResumeExperience</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>job_title</td><td>str</td><td>Required</td></tr><tr><td>company_name</td><td>str</td><td>Required</td></tr><tr><td>start_date</td><td>date</td><td>Required</td></tr><tr><td>end_date</td><td>date | None</td><td>Optional</td></tr><tr><td>bullets</td><td>list[str]</td><td>Optional</td></tr></table></details><details ><summary>ResumeProject</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>project_name</td><td>str</td><td>Required</td></tr><tr><td>bullets</td><td>list[str]</td><td>Optional</td></tr></table></details><details ><summary>ResumeEducation</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>institution</td><td>str</td><td>Required</td></tr><tr><td>degree</td><td>str</td><td>Required</td></tr><tr><td>graduation_date</td><td>date | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeCertification</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>name</td><td>str</td><td>Required</td></tr><tr><td>issuing_body</td><td>str</td><td>Required</td></tr><tr><td>issue_date</td><td>date | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeAchievement</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>title</td><td>str</td><td>Required</td></tr><tr><td>description</td><td>list[str]</td><td>Optional</td></tr><tr><td>achievement_date</td><td>date | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeGenerateRequest</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>job_id</td><td>UUID</td><td>Required</td></tr><tr><td>template_id</td><td>UUID</td><td>Required</td></tr></table></details><details ><summary>ResumeUpdate</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>template_id</td><td>UUID | None</td><td>Optional</td></tr><tr><td>generated_content</td><td>ResumeContent | None</td><td>Optional</td></tr></table></details><details ><summary>ResumeRead</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>id</td><td>UUID</td><td>Required</td></tr><tr><td>job_id</td><td>UUID | None</td><td>Required</td></tr><tr><td>template_id</td><td>UUID</td><td>Required</td></tr><tr><td>generated_content</td><td>ResumeContent | None</td><td>Required</td></tr><tr><td>generated_at</td><td>AwareDatetime | None</td><td>Required</td></tr><tr><td>generation_status</td><td>typing.Literal[&#x27;pending&#x27;, &#x27;processing&#x27;, &#x27;completed&#x27;, &#x27;failed&#x27;]</td><td>Required</td></tr><tr><td>generation_error</td><td>str | None</td><td>Required</td></tr><tr><td>created_at</td><td>AwareDatetime</td><td>Required</td></tr></table></details><details ><summary>ResumeTemplateRead</summary><table><tr><th>Field</th><th>Type</th><th>Input</th></tr><tr><td>id</td><td>UUID</td><td>Required</td></tr><tr><td>template_name</td><td>str</td><td>Required</td></tr><tr><td>template_data</td><td>dict</td><td>Required</td></tr></table></details></section>

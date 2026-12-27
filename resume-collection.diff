@@ -1,0 +1,301 @@
+diff --git a/backend/app/services/candidate_matching.py b/backend/app/services/candidate_matching.py
+index f0d8539..b5fb4b5 100644
+--- a/backend/app/services/candidate_matching.py
++++ b/backend/app/services/candidate_matching.py
+@@ -136,30 +136,45 @@ def _sources(session: Session, user_id: UUID, queries: list[str]) -> list[Source
+     return sources
+ 
+ 
+-def _compare(items: dict[str, Requirement], sources: list[Source]) -> list[RequirementMatch]:
+-    if not sources:
+-        return [RequirementMatch(requirement=r, status="unsupported", evidence=[]) for r in items.values()]
++@dataclass(frozen=True)
++class MatchContext:
++    """Internal evidence and decisions share one request-local ID namespace."""
++
++    report: CandidateMatch
++    evidence: dict[str, CandidateEvidence]
++    field_names: dict[str, str]
++    decisions: dict[str, Decision]
++
++
++def _compare(job_id: UUID, items: dict[str, Requirement], sources: list[Source]) -> MatchContext:
+ 
+     # IDs are local to this request. Only the server maps them back to stored values.
+     evidence_by_id = {}
++    field_names = {}
+     records = []
+     for source in sources:
+         fields = {}
+         for field, value in source.fields.items():
+             evidence_id = f"E{len(evidence_by_id) + 1}"
+             evidence_by_id[evidence_id] = source.resolve(field)
++            field_names[evidence_id] = field
+             fields[evidence_id] = {"field": field, "value": value}
+         records.append({"type": source.kind, "fields": fields})
+ 
+-    raw = structured_response(
+-        name="candidate_match", instructions=_PROMPT, schema=Decisions.model_json_schema(),
+-        inputs={
+-            "today": date.today().isoformat(),
+-            "requirements": {key: item.model_dump() for key, item in items.items()},
+-            "sources": records,
+-        },
+-    )
+-    decisions = Decisions.model_validate_json(raw).decisions
++    if records and items:
++        raw = structured_response(
++            name="candidate_match", instructions=_PROMPT, schema=Decisions.model_json_schema(),
++            inputs={
++                "today": date.today().isoformat(),
++                "requirements": {key: item.model_dump() for key, item in items.items()},
++                "sources": records,
++            },
++        )
++        decisions = Decisions.model_validate_json(raw).decisions
++    else:
++        decisions = [
++            Decision(requirement_id=key, status="unsupported", evidence_ids=[]) for key in items
++        ]
+     by_id = {d.requirement_id: d for d in decisions}
+     if len(decisions) != len(items) or by_id.keys() != items.keys():
+         raise ValueError("Expected one decision per requirement")
+@@ -176,17 +191,23 @@ def _compare(items: dict[str, Requirement], sources: list[Source]) -> list[Requi
+         results.append(RequirementMatch(
+             requirement=requirement, status=decision.status, evidence=evidence,
+         ))
+-    return results
+-
+-
+-def match_candidate(session: Session, user_id: UUID, job_id: UUID, analysis: JDAnalysis) -> CandidateMatch:
+-    items = {f"R{i}": item for i, item in enumerate(requirements(analysis), 1)}
+-    queries = [item.text.strip() for item in items.values() if item.text.strip()]
+-    candidates = _sources(session, user_id, queries) if items else []
+-    results = _compare(items, candidates)
+-    return CandidateMatch(
++    report = CandidateMatch(
+         job_id=job_id, results=results,
+         matched=sum(r.status == "matched" for r in results),
+         partial=sum(r.status == "partial" for r in results),
+         unsupported=sum(r.status == "unsupported" for r in results),
+     )
++    return MatchContext(report, evidence_by_id, field_names, {key: by_id[key] for key in items})
++
++
++def match_with_evidence(
++    session: Session, user_id: UUID, job_id: UUID, analysis: JDAnalysis,
++) -> MatchContext:
++    items = {f"R{i}": item for i, item in enumerate(requirements(analysis), 1)}
++    queries = [item.text.strip() for item in items.values() if item.text.strip()]
++    candidates = _sources(session, user_id, queries) if items else []
++    return _compare(job_id, items, candidates)
++
++
++def match_candidate(session: Session, user_id: UUID, job_id: UUID, analysis: JDAnalysis) -> CandidateMatch:
++    return match_with_evidence(session, user_id, job_id, analysis).report
+diff --git a/backend/tests/unit/test_candidate_matching.py b/backend/tests/unit/test_candidate_matching.py
+index b5ef7b3..c1a82f0 100644
+--- a/backend/tests/unit/test_candidate_matching.py
++++ b/backend/tests/unit/test_candidate_matching.py
+@@ -110,7 +110,10 @@ class MatchingTests(unittest.TestCase):
+         self.model.return_value = json.dumps({"decisions": [
+             {"requirement_id": "R1", "status": "matched", "evidence_ids": ["E2", "E3", "E1"]}
+         ]})
+-        result, = matcher._compare({"R1": requirement}, [source])
++        context = matcher._compare(uuid4(), {"R1": requirement}, [source])
++        result, = context.report.results
++        self.assertEqual(context.field_names["E2"], "start_date")
++        self.assertEqual(context.decisions["R1"].evidence_ids, ["E2", "E3", "E1"])
+         self.assertEqual([e.quote for e in result.evidence],
+                          ["2021-01-01", "2024-01-01", "Built APIs"])
+         self.assertTrue(all(e.source_id == source.record_id for e in result.evidence))
+@@ -131,4 +134,4 @@ class MatchingTests(unittest.TestCase):
+         ):
+             self.model.return_value = json.dumps({"decisions": decisions})
+             with self.subTest(decisions=decisions), self.assertRaises(ValueError):
+-                matcher._compare({"R1": requirement}, [self.source])
++                matcher._compare(uuid4(), {"R1": requirement}, [self.source])
+diff --git a/backend/app/services/resumes.py b/backend/app/services/resumes.py
+new file mode 100644
+index 0000000..17bd9ad
+--- /dev/null
++++ b/backend/app/services/resumes.py
+@@ -0,0 +1,53 @@
++"""Collect inputs for a tailored resume without generating or saving a draft."""
++
++from dataclasses import dataclass, field
++from uuid import UUID
++
++from sqlalchemy import select
++from sqlalchemy.orm import Session
++
++from ..models.job_descriptions import JobDescription
++from ..models.profile import Profile
++from ..schemas.job_descriptions import JDAnalysis
++from ..schemas.resumes import PersonalInformation
++from .candidate_matching import MatchContext, match_with_evidence
++
++
++@dataclass(frozen=True)
++class ResumeInputs:
++    analysis: JDAnalysis
++    matching: MatchContext
++    # Only for local assembly after drafting. Never send this object to the model.
++    contact_info: dict = field(repr=False)
++
++
++class MissingResumeData(ValueError):
++    """The caller needs to supply more information before drafting."""
++
++
++def collect_resume_inputs(session: Session, user_id: UUID, job_id: UUID) -> ResumeInputs:
++    """Use the authenticated user ID and a saved analysis, never client-supplied evidence."""
++    saved = session.scalar(
++        select(JobDescription.analysis).where(
++            JobDescription.id == job_id,
++            JobDescription.user_id == user_id,
++            JobDescription.analysis.is_not(None),
++        )
++    )
++    if saved is None:
++        raise LookupError("Analyzed job description not found")
++
++    analysis = JDAnalysis.model_validate(saved)
++    matching = match_with_evidence(session, user_id, job_id, analysis)
++    if not matching.report.results:
++        raise MissingResumeData("The saved job analysis has no requirements")
++    if not matching.evidence:
++        raise MissingResumeData("Add professional profile details or index a personal document")
++
++    # Document-only candidates can still be evaluated. Do not guess a missing name.
++    contact = session.scalar(select(Profile.contact_info).where(Profile.user_id == user_id)) or {}
++    return ResumeInputs(
++        analysis=analysis,
++        matching=matching,
++        contact_info={key: contact[key] for key in PersonalInformation.model_fields if key in contact},
++    )
+diff --git a/backend/tests/integration/test_resume_inputs.py b/backend/tests/integration/test_resume_inputs.py
+new file mode 100644
+index 0000000..1c63ebd
+--- /dev/null
++++ b/backend/tests/integration/test_resume_inputs.py
+@@ -0,0 +1,119 @@
++"""PostgreSQL collection tests. All rows roll back and model calls are mocked."""
++
++import json
++import os
++import unittest
++from datetime import date
++from unittest.mock import patch
++from uuid import uuid4
++
++from sqlalchemy.orm import Session
++
++from backend.app.db.session import get_engine
++from backend.app.models.achievements import Achievement
++from backend.app.models.certifications import Certification
++from backend.app.models.documents import Document, DocumentChunk
++from backend.app.models.education import Education
++from backend.app.models.experience import Experience
++from backend.app.models.job_descriptions import JobDescription
++from backend.app.models.profile import Profile, User
++from backend.app.models.projects import Project
++from backend.app.models.skill import Skill
++from backend.app.services.resumes import MissingResumeData, collect_resume_inputs
++
++
++@unittest.skipUnless(os.getenv("JD_TEST_POSTGRES") == "1", "requires migrated PostgreSQL")
++class ResumeInputTests(unittest.TestCase):
++    def setUp(self):
++        self.session = self.enterContext(Session(get_engine()))
++        self.owner, self.other = uuid4(), uuid4()
++        for uid in (self.owner, self.other):
++            self.session.add(User(id=uid, username=uid.hex, email=f"{uid}@example.org",
++                                  password_hash="test"))
++        self.session.flush()
++        self.job = JobDescription(
++            id=uuid4(), user_id=self.owner, title="Developer", description="Python",
++            analysis={"required_skills": [{"name": "Python", "source_quote": "Python"}]},
++        )
++        self.session.add(self.job)
++        self.session.flush()
++        self.model = self.enterContext(patch("backend.app.services.candidate_matching.structured_response"))
++        self.rank = self.enterContext(patch("backend.app.services.rag.pipeline.rerank_chunks",
++                                            side_effect=lambda query, rows, k: rows[:k]))
++
++    def document(self, owner, text, category="personal", status="completed"):
++        doc = Document(user_id=owner, category=category, processing_status=status,
++                       file_name="test.txt", file_path=str(uuid4()))
++        self.session.add(doc)
++        self.session.flush()
++        chunk = DocumentChunk(document_id=doc.id, chunk_order=0, chunk_content=text, page_number=3)
++        self.session.add(chunk)
++        self.session.flush()
++        return chunk
++
++    def collect(self):
++        return collect_resume_inputs(self.session, self.owner, self.job.id)
++
++    def test_only_owned_professional_evidence_and_one_match(self):
++        profile = Profile(user_id=self.owner, summary="Developer",
++                          contact_info={"full_name": "Private name", "notes": "hidden"})
++        self.session.add_all([profile, Profile(user_id=self.other, summary="hidden")])
++        self.session.flush()
++        pid = profile.id
++        self.session.add_all([
++            Skill(profile_id=pid, skill_name="Python"),
++            Experience(profile_id=pid, job_title="Engineer", company_name="Lab",
++                       start_date=date(2023, 1, 1)),
++            Project(profile_id=pid, project_name="Search"),
++            Education(profile_id=pid, degree="BSc", institution="College"),
++            Certification(profile_id=pid, name="Cloud", issuing_body="Lab"),
++            Achievement(profile_id=pid, title="Award"),
++        ])
++        self.document(self.other, "Python hidden")
++        self.document(self.owner, "Python hidden", status="pending")
++        self.document(self.owner, "Python hidden", category="job_description")
++        chunk = self.document(self.owner, "Python project")
++        self.model.return_value = json.dumps({"decisions": [
++            {"requirement_id": "R1", "status": "matched", "evidence_ids": ["E2"]},
++        ]})
++        inputs = self.collect()
++        self.model.assert_called_once()
++        self.rank.assert_called_once()
++        payload = str(self.model.call_args.kwargs["inputs"])
++        self.assertNotIn("Private name", payload)
++        self.assertNotIn("hidden", payload)
++        self.assertEqual(inputs.contact_info, {"full_name": "Private name"})
++        ctx = inputs.matching
++        self.assertEqual(ctx.report.matched, 1)
++        key, = ctx.decisions["R1"].evidence_ids
++        self.assertEqual(ctx.evidence[key].quote, "Python")
++        self.assertEqual(ctx.field_names[key], "skill_name")
++        self.assertEqual({e.source_type for e in ctx.evidence.values()}, {
++            "summary", "skill", "experience", "project", "education",
++            "certification", "achievement", "document",
++        })
++        doc, = [e for e in ctx.evidence.values() if e.source_type == "document"]
++        self.assertEqual((doc.chunk_id, doc.page_number), (chunk.id, 3))
++
++    def test_documents_without_profile(self):
++        self.document(self.owner, "Python project")
++        self.model.return_value = json.dumps({"decisions": [
++            {"requirement_id": "R1", "status": "partial", "evidence_ids": ["E1"]},
++        ]})
++        inputs = self.collect()
++        self.assertEqual(inputs.contact_info, {})
++        self.assertEqual(inputs.matching.report.partial, 1)
++
++    def test_unknown_or_other_users_job(self):
++        for uid, job_id in [(self.other, self.job.id), (self.owner, uuid4())]:
++            with self.assertRaises(LookupError):
++                collect_resume_inputs(self.session, uid, job_id)
++        self.model.assert_not_called()
++
++    def test_missing_evidence_and_empty_analysis(self):
++        with self.assertRaisesRegex(MissingResumeData, "profile"):
++            self.collect()
++        self.job.analysis = {}
++        with self.assertRaisesRegex(MissingResumeData, "requirements"):
++            self.collect()
++        self.model.assert_not_called()

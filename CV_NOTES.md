@@ -6,6 +6,7 @@ Built a backend that extracts job requirements, searches English and Vietnamese 
 
 ## CV bullets
 
+- Increased the number of drafts passing deterministic validation from **2/14 to 13/14** on a development set by revising the prompt and restricting each work or project entry to its own evidence IDs, eliminating **59** record and section assignment errors.
 - Raised job requirement extraction recall from **82.7% to 98.8%** across 162 manually labeled facts in five Vietnamese job descriptions by detecting section boundaries, preserving complete clauses, and filtering out job duties.
 - Cut mean CPU search latency by **91%** (15.92 s to 1.43 s) by replacing BGE with multilingual MiniLM for reranking, achieving **85% Recall@5** across 28 English and Vietnamese development queries.
 - Replaced model-copied quotes with server-verified evidence IDs and revised the matching prompt, increasing valid reports from **11/14 to 14/14** and reducing estimated matching API cost by **15.4%** on a single-profile benchmark.
@@ -32,6 +33,22 @@ Built a backend that extracts job requirements, searches English and Vietnamese 
 Each comparison uses its own development benchmark. The extraction, retrieval, and matching scores measure different tasks.
 
 ## Interview context
+
+### Resume generation and evaluation
+
+The [default validation benchmark](backend/tests/benchmarks/resume/assigned/quality.md)
+used the same 14 jobs and one synthetic candidate before and after the change.
+All 217 revised citation references resolved. The 13 assembled resumes preserved
+91 checked profile fields, including dates, employers and education.
+Five of 172 accepted claims still lacked sufficient cited support in an
+assistant audit. The rejected draft used the digit 3 where its source said
+“three”. Acceptance measures backend validation and assembly, not a hiring outcome.
+
+The assistant scored 70 of 82 reference-matched requirements as represented
+across the 14 jobs. This counts the rejected job as zero. Scores are development
+estimates without independent human review. Mean draft latency was 2.245 seconds
+and estimated drafting cost was $0.00238 per attempt, excluding retrieval,
+matching and optional review.
 
 ### Why evidence IDs helped
 

@@ -1,0 +1,30 @@
+{
+ "JD01": {
+  "summary.1": "A list of individual skills does not establish their combined use in ML work.",
+  "summary.2": "The written reports concern feedback, not research findings."
+ },
+ "JD02": {
+  "summary.1": "Custom API pipelines are not established by the named RAG components.",
+  "summary.2": "The source reports one feasibility study, not multiple studies."
+ },
+ "JD04": {"summary.0": "Listed skills alone do not demonstrate use of Bash for MLOps infrastructure."},
+ "JD05": {
+  "summary.0": "Python and PyTorch entries carry no expert proficiency rating.",
+  "summary.1": "No evidence that technical presentations were given in both languages.",
+  "summary.2": "A shipped prototype does not establish production use of the assistant."
+ },
+ "JD07": {"summary.1": "Regular calls establish communication but do not establish confidence."},
+ "JD08": {"summary.0": "The Excel and PowerPoint citation covers release results, not experimental results."},
+ "JD09": {
+  "summary.0": "The cited description supports classifier work. The exact job title is elsewhere, not in this citation.",
+  "skills.4": "No manufacturing-style environment is documented."
+ },
+ "JD10": {
+  "summary.0": "Overseas clients and engineers do not establish foreign business partners.",
+  "skills.1": "The cited internal collaboration and feedback do not establish supplier work."
+ },
+ "JD11": {
+  "summary.2": "Clarifying feedback does not establish adapting behavior in response.",
+  "skills.1": "Written feedback summaries alone do not demonstrate adaptability."
+ }
+}
