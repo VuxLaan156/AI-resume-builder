@@ -72,9 +72,9 @@ reranking and one GPT-5.4 mini request per JD. See the baseline for details.
 
 From the repository root with the backend environment, local migrated
 PostgreSQL, cached models, original JD01–14 extraction JSONs and
-OPENAI_API_KEY, run `python -m backend.tests.benchmark_matching`.
+OPENAI_API_KEY, run `python -m backend.tests.benchmarks.matching.benchmark_matching`.
 This incurs paid calls and skips cached runs. Use a fresh evidence_ids/runs
-directory for a new experiment. Run `python -m backend.tests.score_matching`
+directory for a new experiment. Run `python -m backend.tests.benchmarks.matching.score_matching`
 offline to produce the [paired comparison](comparison.csv),
 [per-call metrics](metrics.csv) and [decisions](predictions.csv).
 Raw responses and text review files are excluded from Git.

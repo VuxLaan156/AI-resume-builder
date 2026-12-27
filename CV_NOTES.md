@@ -37,18 +37,18 @@ Each comparison uses its own development benchmark. The extraction, retrieval, a
 
 The model sometimes altered a quote while copying it, causing the validator to reject the whole report. The revised matcher asks for evidence IDs and resolves them to original text on the server. Of the 34 additional correct decisions, 29 came from the three previously rejected reports. Before validation, agreement rose from 73.97% to 76.86%. The main gain was delivering more usable reports.
 
-The [matching baseline](backend/tests/matching_14jd/report.md) used one synthetic bilingual candidate and 14 job descriptions. A coding assistant assigned the 242 reference labels without independent human review. Rejected reports received zero credit. The [evidence ID comparison](backend/tests/matching_14jd/evidence_ids/report.md) changed both the prompt and citation format. Cost estimates cover matching only, excluding extraction and local compute.
+The [matching baseline](backend/tests/benchmarks/matching/results/14jd/report.md) used one synthetic bilingual candidate and 14 job descriptions. A coding assistant assigned the 242 reference labels without independent human review. Rejected reports received zero credit. The [evidence ID comparison](backend/tests/benchmarks/matching/results/14jd/evidence_ids/report.md) changed both the prompt and citation format. Cost estimates cover matching only, excluding extraction and local compute.
 
 ### Why return five passages
 
-In the [five versus ten passage experiment](backend/tests/matching_14jd/top10/report.md), doubling the evidence corrected 13 decisions but lost 16 previously correct ones. Keeping five passages gave higher agreement (76.86% versus 75.62%) and lower mean handler time (3.57 s versus 4.01 s).
+In the [five versus ten passage experiment](backend/tests/benchmarks/matching/results/14jd/top10/report.md), doubling the evidence corrected 13 decisions but lost 16 previously correct ones. Keeping five passages gave higher agreement (76.86% versus 75.62%) and lower mean handler time (3.57 s versus 4.01 s).
 
 ### Extraction and retrieval trade-offs
 
 The extraction work covered English and Vietnamese heading detection, requirements spanning page breaks, filtering job duties and preserving alternatives. Three regression tests passed. The evaluation compared one run per revision on the same five documents used for tuning. The final run captured 160 of 162 facts and classified 158 correctly. These are development-set recall figures. The JD API now defaults to GPT-5.4 mini.
 
-The [paired CPU benchmark](backend/tests/reranker_comparison.md) compared both cross-encoders on the same 15 candidates per query, using 50/50 reciprocal rank fusion of BM25+ and Qdrant semantic search. MiniLM recovered 51 of 60 evidence items versus BGE’s 55, a 6.7 percentage point drop. Both found 31 of 34 cross-language items. MiniLM reached 92.9% Hit@5, 0.585 MRR@5 and 1.99 s p95. The app now reranks 15 candidates with MiniLM and returns five.
+The [paired CPU benchmark](backend/tests/benchmarks/retrieval/results/reranker_comparison.md) compared both cross-encoders on the same 15 candidates per query, using 50/50 reciprocal rank fusion of BM25+ and Qdrant semantic search. MiniLM recovered 51 of 60 evidence items versus BGE’s 55, a 6.7 percentage point drop. Both found 31 of 34 cross-language items. MiniLM reached 92.9% Hit@5, 0.585 MRR@5 and 1.99 s p95. The app now reranks 15 candidates with MiniLM and returns five.
 
 The 91% reduction compares BGE and MiniLM at the same cutoff in a paired experiment, not the old 10-candidate deployment. Latency includes search and reranking after warm-up. It excludes model loading, database reads and generation. Each query ran once per model. Six reserved test JDs remain unevaluated.
 
-See [extraction results](backend/tests/extraction_report.md) and [retrieval results](backend/tests/retrieval_report.md). Branch `feature/candidate-recall` includes commits `a4fed75` and `49b9719`.
+See [extraction results](backend/tests/benchmarks/extraction/results/extraction_report.md) and [retrieval results](backend/tests/benchmarks/retrieval/results/retrieval_report.md). Branch `feature/candidate-recall` includes commits `a4fed75` and `49b9719`.

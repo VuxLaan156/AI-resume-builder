@@ -21,7 +21,7 @@ the reranker dropped both JD 5 skills quotes from rank 7 out of the top five.
 Run the candidate benchmark without loading the reranker.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --candidates-only --output backend/tests/candidate_recall.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --candidates-only --output backend/tests/benchmarks/retrieval/results/candidate_recall.csv
 ```
 
 ## Earlier benchmark with 20 candidates
@@ -83,5 +83,5 @@ Use commit `b45ec71` and cached models to reproduce the historical 10-candidate 
 ```powershell
 $env:HF_HUB_OFFLINE = "1"
 $env:OMP_NUM_THREADS = "4"
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --output backend/tests/retrieval_results_10.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --output backend/tests/benchmarks/retrieval/results/retrieval_results_10.csv
 ```

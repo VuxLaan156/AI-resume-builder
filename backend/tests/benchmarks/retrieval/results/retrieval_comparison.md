@@ -124,7 +124,7 @@ the lighter list alone (0.60/80 > 0.40/61). This limits interleaving of
 single-list candidates. Neither reranking nor generation ran in this sweep.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --include-development --weight-sweep --output backend/tests/weighted_rrf_14jd.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --include-development --weight-sweep --output backend/tests/benchmarks/retrieval/results/weighted_rrf_14jd.csv
 ```
 
 ## Protocol
@@ -141,7 +141,7 @@ Use commit `b45ec71` for these historical BGE commands with cached models and lo
 ```powershell
 $env:HF_HUB_OFFLINE = "1"
 $env:OMP_NUM_THREADS = "4"
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --include-development --output backend/tests/retrieval_14jd_k10.csv
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --output backend/tests/retrieval_5jd_k10.csv
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --include-development --candidates-only --output backend/tests/candidate_recall_14jd.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --include-development --output backend/tests/benchmarks/retrieval/results/retrieval_14jd_k10.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --output backend/tests/benchmarks/retrieval/results/retrieval_5jd_k10.csv
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --include-development --candidates-only --output backend/tests/benchmarks/retrieval/results/candidate_recall_14jd.csv
 ```

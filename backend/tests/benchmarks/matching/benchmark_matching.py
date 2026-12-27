@@ -1,4 +1,4 @@
-"""Run with python -m backend.tests.benchmark_matching. Uses paid OpenAI calls."""
+"""Run with python -m backend.tests.benchmarks.matching.benchmark_matching. Uses paid OpenAI calls."""
 import argparse
 import csv
 import hashlib
@@ -15,6 +15,7 @@ from fastapi import HTTPException
 from qdrant_client import QdrantClient, models
 from sqlalchemy.orm import Session
 
+from backend.tests.benchmarks.paths import EXTRACTION_RESULTS
 from backend.app.api.job_descriptions import match_job_description
 from backend.app.db.session import get_engine
 from backend.app.models.documents import Document, DocumentChunk
@@ -31,7 +32,7 @@ from backend.app.services.rag.embedder import get_embedder
 from backend.app.services.rag.retriever import rerank_chunks
 from backend.app.services.rag.pipeline import SearchChunk
 
-ROOT = Path(__file__).parent / "matching_14jd"
+ROOT = Path(__file__).parent / "results" / "14jd"
 OUTPUT = ROOT / "evidence_ids"
 
 
@@ -48,7 +49,7 @@ def dataset():
     jobs = {}
     for number in range(1, 15):
         jd = f"JD{number:02}"
-        path = ROOT.parent / "extraction_14jd" / "responses" / f"{jd}.json"
+        path = EXTRACTION_RESULTS / "extraction_14jd" / "responses" / f"{jd}.json"
         analysis = JDAnalysis.model_validate(json.loads(path.read_text(encoding="utf8"))["analysis"])
         expected = [row for row in labels if row["jd"] == jd]
         for i, (r, label) in enumerate(zip(matcher.requirements(analysis), expected, strict=True), 1):

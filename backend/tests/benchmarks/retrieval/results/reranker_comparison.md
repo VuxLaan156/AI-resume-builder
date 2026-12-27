@@ -57,7 +57,7 @@ the paired CSV.
 ```powershell
 $env:HF_HUB_OFFLINE='1'
 $env:OMP_NUM_THREADS='4'
-.\.venv\Scripts\python.exe -u -X utf8 -m backend.tests.compare_rerankers
+.\.venv\Scripts\python.exe -u -X utf8 -m backend.tests.benchmarks.retrieval.compare_rerankers
 ```
 
 PyTorch 2.15.0+cpu and sentence-transformers 6.3.0 were used. Cached revisions:
