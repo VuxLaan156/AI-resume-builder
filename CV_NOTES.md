@@ -1,11 +1,49 @@
-# AI Resume Builder
+# AI Resume Builder — CV achievements
+
+**Python · FastAPI · PostgreSQL · SQLAlchemy · Qdrant · BM25+ · multilingual MiniLM · GPT-5.4 mini**
+
+Built a backend that extracts job requirements, searches English and Vietnamese documents, and links candidate matches to supporting profile fields or document passages.
 
 ## CV bullets
 
-- Improved job description extraction with section-aware prompts and filtering in Python. On five Vietnamese job descriptions, GPT-5.4 mini recovered 98.8% of 162 manually labeled facts, up from 82.7%. Recall with the correct requirement level rose from 71.6% to 97.5%.
-- Cut mean CPU retrieval latency by 91% (15.92 s to 1.43 s) by switching from BGE to multilingual MiniLM, achieving 85% evidence Recall@5 across 28 English and Vietnamese development queries on 14 job descriptions.
+- Raised job requirement extraction recall from **82.7% to 98.8%** across 162 manually labeled facts in five Vietnamese job descriptions by detecting section boundaries, preserving complete clauses, and filtering out job duties.
+- Cut mean CPU search latency by **91%** (15.92 s to 1.43 s) by replacing BGE with multilingual MiniLM for reranking, achieving **85% Recall@5** across 28 English and Vietnamese development queries.
+- Replaced model-copied quotes with server-verified evidence IDs and revised the matching prompt, increasing valid reports from **11/14 to 14/14** and reducing estimated matching API cost by **15.4%** on a single-profile benchmark.
+
+### Alternative bullet for backend roles
+
+- Built authenticated FastAPI endpoints for job analysis and candidate matching, persisted validated results and citations in PostgreSQL JSONB, and enabled users to reopen saved analyses without another model call.
+
+## Before and after
+
+| Metric | Baseline | Revised | Change |
+|---|---:|---:|---:|
+| Facts extracted | 134/162 | 160/162 | 26 more facts |
+| Facts extracted with the correct requirement level | 116/162 | 158/162 | 42 more correct |
+| Mean CPU search time | 15.918 s | 1.434 s | 91.0% lower |
+| Cross-language evidence recovered in the top five | 31/34 | 31/34 | 91.2% in both runs |
+| Overall evidence Recall@5 | 91.7% | 85.0% | 6.7 percentage points lower |
+| Valid matching reports | 11/14 | 14/14 | 3 more reports |
+| Delivered decisions agreeing with reference labels | 152/242 | 186/242 | 34 more correct |
+| End-to-end matching macro F1 | 60.69% | 69.52% | 8.83 percentage points higher |
+| Matching output tokens across 14 jobs | 7,635 | 4,672 | 38.8% fewer |
+| Estimated matching API cost per job | $0.004502 | $0.003808 | 15.4% lower |
+
+Each comparison uses its own development benchmark. The extraction, retrieval, and matching scores measure different tasks.
 
 ## Interview context
+
+### Why evidence IDs helped
+
+The model sometimes altered a quote while copying it, causing the validator to reject the whole report. The revised matcher asks for evidence IDs and resolves them to original text on the server. Of the 34 additional correct decisions, 29 came from the three previously rejected reports. Before validation, agreement rose from 73.97% to 76.86%. The main gain was delivering more usable reports.
+
+The [matching baseline](backend/tests/matching_14jd/report.md) used one synthetic bilingual candidate and 14 job descriptions. A coding assistant assigned the 242 reference labels without independent human review. Rejected reports received zero credit. The [evidence ID comparison](backend/tests/matching_14jd/evidence_ids/report.md) changed both the prompt and citation format. Cost estimates cover matching only, excluding extraction and local compute.
+
+### Why return five passages
+
+In the [five versus ten passage experiment](backend/tests/matching_14jd/top10/report.md), doubling the evidence corrected 13 decisions but lost 16 previously correct ones. Keeping five passages gave higher agreement (76.86% versus 75.62%) and lower mean handler time (3.57 s versus 4.01 s).
+
+### Extraction and retrieval trade-offs
 
 The extraction work covered English and Vietnamese heading detection, requirements spanning page breaks, filtering job duties and preserving alternatives. Three regression tests passed. The evaluation compared one run per revision on the same five documents used for tuning. The final run captured 160 of 162 facts and classified 158 correctly. These are development-set recall figures. The JD API now defaults to GPT-5.4 mini.
 
