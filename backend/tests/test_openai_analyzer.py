@@ -25,7 +25,7 @@ class OpenAIAnalyzerTests(unittest.TestCase):
         self.client = TestClient(app)
         self.addCleanup(self.client.close)
         self.enterContext(patch.dict(os.environ, OPENAI_API_KEY="test-key"))
-        self.post = self.enterContext(patch.object(analyzer.requests, "post"))
+        self.post = self.enterContext(patch("backend.app.services.structured_response.requests.post"))
         self.response = self.post.return_value.__enter__.return_value
 
     def analyze(self, content):

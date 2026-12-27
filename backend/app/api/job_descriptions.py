@@ -9,7 +9,9 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from ..models.documents import Document
 from ..models.job_descriptions import JobDescription
+from ..schemas.candidate_matching import CandidateMatch
 from ..schemas.job_descriptions import JDAnalysisRequest, JobDescriptionRead, SavedJDAnalysis
+from ..services.candidate_matching import match_candidate
 from ..services.DocumentExtractor import TextBlock
 from ..services.jd_analyzer import analyze_jd
 from ..services.rag.document_loader import load_document
@@ -101,3 +103,17 @@ def get_job_description(
         id=job.id, source_document_id=job.source_document_id,
         description=job.description, **job.analysis,
     )
+
+
+@router.post("/{job_id}/match", response_model=CandidateMatch)
+def match_job_description(
+    job_id: UUID, session: DatabaseSession, user: CurrentUser
+) -> CandidateMatch:
+    """Compare the saved JD with profile and personal document evidence using OpenAI."""
+    job = get_job_description(job_id, session, user)
+    try:
+        return match_candidate(session, user.id, job_id, job)
+    except requests.Timeout as exc:
+        raise HTTPException(status_code=504, detail="Candidate matching timed out") from exc
+    except (requests.RequestException, ValueError) as exc:
+        raise HTTPException(status_code=502, detail="Could not validate candidate match") from exc
