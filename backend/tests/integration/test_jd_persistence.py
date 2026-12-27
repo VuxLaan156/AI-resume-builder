@@ -76,7 +76,8 @@ class JobPersistenceTests(unittest.TestCase):
         self.user = self.users[1]
         self.assertEqual(self.client.get(url).status_code, 404)
 
-    @patch("backend.app.services.rag.pipeline.rerank_chunks", side_effect=lambda q, rows, k: rows)
+    @patch("backend.app.services.rag.pipeline.rerank_many",
+           side_effect=lambda groups, k: [rows[:k] for _, rows in groups])
     @patch("backend.app.services.candidate_matching.structured_response")
     def test_match_is_owner_scoped_and_cites_only_candidate_data(self, model, rerank):
         self.analyze.return_value = JDAnalysis.model_validate({
@@ -120,7 +121,8 @@ class JobPersistenceTests(unittest.TestCase):
         response = self.client.post(url)
         self.assertEqual(response.status_code, 200, response.text)
         self.assertNotIn("private", str(model.call_args.kwargs["inputs"]))
-        self.assertEqual(len(rerank.call_args.args[1]), 1)
+        self.assertEqual([(q, len(rows)) for q, rows in rerank.call_args.args[0]],
+                         [("Python", 0), ("3 years SQL", 1)])
         data = response.json()
         self.assertEqual((data["matched"], data["partial"], data["unsupported"]), (1, 1, 0))
         skill_result, experience = data["results"]
