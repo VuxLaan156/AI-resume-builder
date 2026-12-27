@@ -47,7 +47,7 @@ Recheck all three saved runs offline in PowerShell.
 
 ```powershell
 foreach ($run in 'extraction_run','extraction_v2','extraction_v3') {
-    .\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_extraction "backend/tests/$run" --openai --review
+    .\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.extraction.evaluate_extraction "backend/tests/benchmarks/extraction/results/$run" --openai --review
 }
 ```
 
@@ -110,7 +110,7 @@ are a small sample. These results describe this model and prompt together.
 Reproduce the scores offline from the repository root.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_extraction backend/tests/extraction_run --openai --review
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.extraction.evaluate_extraction backend/tests/benchmarks/extraction/results/extraction_run --openai --review
 ```
 
 ## Earlier attempts
@@ -137,7 +137,7 @@ A short connectivity probe also timed out. This run cannot establish the cause.
 
 The production analyzer sends the full extracted passages to
 `nvidia/nemotron-3.5-bolt-e4b` at temperature zero. No retrieval or reranking
-is involved. The [manual labels](jd_ground_truth.psv) cover qualifications in
+is involved. The [manual labels](../../../fixtures/jd_ground_truth.psv) cover qualifications in
 sections 3 and 4, including explicit exceptions such as the preferred CUDA
 and Triton skills in section 3 of JD 5. Each label has a supporting passage
 in the analyzer input. The source IDs are local to each PDF.
@@ -154,8 +154,8 @@ The first command sends missing JDs to NVIDIA using the project key. Use a
 fresh directory for a different model or prompt.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_extraction backend/tests/extraction_run
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_extraction backend/tests/extraction_run --review
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.extraction.evaluate_extraction backend/tests/benchmarks/extraction/results/extraction_run
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.extraction.evaluate_extraction backend/tests/benchmarks/extraction/results/extraction_run --review
 ```
 
 In [the review sheet](extraction_run/review.csv), record a one-based reference

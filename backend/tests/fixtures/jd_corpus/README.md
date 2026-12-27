@@ -38,7 +38,7 @@ Run the combined 14-document development benchmark from the repository root.
 The evaluator checks the offsets, line numbers and chunk matches before scoring.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m backend.tests.evaluate_retriever --include-development --lexical-only
+.\.venv\Scripts\python.exe -X utf8 -m backend.tests.benchmarks.retrieval.evaluate_retriever --include-development --lexical-only
 ```
 
 Omit `--lexical-only` to include semantic search and reranking. Without

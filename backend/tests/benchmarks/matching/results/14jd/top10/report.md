@@ -72,9 +72,9 @@ uncached input, $0.075 for cached input and $4.50 for output. The no-cache
 column in the [paired CSV](comparison.csv) reprices the observed tokens.
 It is a sensitivity calculation. The top-5 baseline incurred no new charges.
 
-Run `python -m backend.tests.benchmark_matching --top-k 10` under the
+Run `python -m backend.tests.benchmarks.matching.benchmark_matching --top-k 10` under the
 [baseline setup](../evidence_ids/report.md) for paid calls with existing runs
-skipped. Then run `python -m backend.tests.score_matching --top-k 10`
+skipped. Then run `python -m backend.tests.benchmarks.matching.score_matching --top-k 10`
 offline with the baseline CSVs and local responses. The scorer checks
 requirement digests, labels, model identity and passage counts.
 

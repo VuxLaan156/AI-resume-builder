@@ -11,6 +11,7 @@ from pathlib import Path
 import requests
 from dotenv import dotenv_values
 
+from backend.tests.benchmarks.paths import FIXTURES
 from backend.app.schemas.job_descriptions import JDAnalysis
 from backend.app.services.jd_analyzer import (
     DEFAULT_MODEL, _SYSTEM_PROMPT, _build_sources, _resolve_analysis,
@@ -19,7 +20,7 @@ from backend.app.services.jd_analyzer import (
 from backend.app.services.rag.document_loader import load_document
 from backend.app.services.structured_response import _ENV_FILE
 
-ROOT = Path(__file__).parent
+
 GEMINI_MODEL = "gemini-3.8-flash"
 OPENAI_MODEL = DEFAULT_MODEL
 NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
@@ -140,7 +141,7 @@ def analyze_gemini(blocks, model: str, key: str) -> JDAnalysis:
 
 def review(output: Path) -> None:
     """Create a blank annotation sheet or summarize a completed one offline."""
-    with (ROOT / "jd_ground_truth.psv").open(encoding="utf-8") as stream:
+    with (FIXTURES / "jd_ground_truth.psv").open(encoding="utf-8") as stream:
         labels = [
             (row["jd"], row["level"], row["category"], fact, row["source"])
             for row in csv.DictReader(stream, delimiter="|")
@@ -165,7 +166,7 @@ def review(output: Path) -> None:
     totals = [0, 0, 0]
     pending = False
     for jd in range(1, 6):
-        pdf, = ROOT.glob(f"JD {jd} - *.pdf")
+        pdf, = FIXTURES.glob(f"JD {jd} - *.pdf")
         passages = _build_sources(load_document(pdf))
         expected = [row for row in rows if row[0] == str(jd)]
         gold = {r[3]: passages[sources[str(jd), r[3]]] for r in expected}
@@ -209,7 +210,7 @@ def collect(output: Path, gemini: str | None = None, openai: bool = False) -> No
     output.mkdir(parents=True, exist_ok=True)
 
     def run(jd):
-        pdf, = ROOT.glob(f"JD {jd} - *.pdf")
+        pdf, = FIXTURES.glob(f"JD {jd} - *.pdf")
         target = output / f"jd{jd}.json"
         if target.exists():
             return

@@ -5,11 +5,12 @@ from pathlib import Path
 
 import requests
 
+from backend.tests.benchmarks.paths import FIXTURES
 from backend.app.schemas.job_descriptions import JDAnalysis
 from backend.app.services.jd_analyzer import analyze_jd
 from backend.app.services.rag.document_loader import load_document
 
-DEFAULT_JD = Path(__file__).with_name("JD 1 - AI & Machine Learning Engineer.pdf")
+DEFAULT_JD = FIXTURES / "JD 1 - AI & Machine Learning Engineer.pdf"
 
 
 def extract_jd(path: Path) -> JDAnalysis:

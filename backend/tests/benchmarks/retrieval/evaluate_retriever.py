@@ -9,6 +9,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client import QdrantClient, models
 
+from backend.tests.benchmarks.paths import FIXTURES
 from backend.app.services.rag.chunker import chunk_blocks
 from backend.app.services.rag.document_loader import load_document
 from backend.app.services.rag.embedder import get_embedder
@@ -270,7 +271,7 @@ def evaluate(directory: Path, lexical_only: bool, output: Path | None = None,
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--directory", type=Path, default=Path(__file__).parent)
+    parser.add_argument("--directory", type=Path, default=FIXTURES)
     parser.add_argument("--output", type=Path, help="Save evaluation results as CSV.")
     parser.add_argument("--include-development", action="store_true",
                         help="Include JD06–JD14 alongside the original five PDFs.")

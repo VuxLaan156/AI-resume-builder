@@ -8,9 +8,10 @@ import torch
 from qdrant_client import QdrantClient, models
 from sentence_transformers import CrossEncoder
 
-from backend.tests import evaluate_retriever as ev
+from backend.tests.benchmarks.paths import FIXTURES
+from . import evaluate_retriever as ev
 
-ROOT = Path(__file__).parent
+RESULTS = Path(__file__).parent / "results"
 MODELS = {
     "MiniLM": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
     "BGE": "BAAI/bge-reranker-v2-m3",
@@ -19,15 +20,15 @@ MODELS = {
 
 def main():
     torch.set_num_threads(4)
-    queries = ev.CASES + ev.development_cases(ROOT)
-    chunks, docs = ev.load_corpus(ROOT, queries)
+    queries = ev.CASES + ev.development_cases(FIXTURES)
+    chunks, docs = ev.load_corpus(FIXTURES, queries)
     by_id = {str(c.chunk_id): c for c in chunks}
     jd = {v: k for k, v in docs.items()}
     names = {c.chunk_id: f"JD{jd[c.document_id]}-C{i}" for i, c in enumerate(chunks, 1)}
     assert (len(docs), len(chunks), len(queries)) == (14, 70, 28)
     languages = {(int(r["jd"][2:]), r["topic"]): r["language"] for r in
-                 json.loads((ROOT / "jd_corpus/retrieval_labels.json").read_text(encoding="utf8"))}
-    with (ROOT / "jd_corpus/manifest.csv").open(encoding="utf8") as stream:
+                 json.loads((FIXTURES / "jd_corpus/retrieval_labels.json").read_text(encoding="utf8"))}
+    with (FIXTURES / "jd_corpus/manifest.csv").open(encoding="utf8") as stream:
         doc_lang = {int(r["id"][2:]): r["language"] for r in csv.DictReader(stream)
                     if r["split"] == "development"}
     print("Loading cached encoders", torch.__version__, torch.get_num_threads(), flush=True)
@@ -44,7 +45,7 @@ def main():
     embedder.embed_query(queries[0][2])
     for encoder in encoders.values():
         encoder.rank(queries[0][2], [c.text for c in chunks[:15]], top_k=5)
-    with (ROOT / "rerankers_14jd_k15.csv").open("w", encoding="utf8", newline="") as out:
+    with (RESULTS / "rerankers_14jd_k15.csv").open("w", encoding="utf8", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(["jd", "topic", "query_lang", "doc_lang", "model", "candidate_found",
                          "found", "total", "first_rank", "retrieval_ms", "rerank_ms", "total_ms",

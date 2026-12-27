@@ -10,7 +10,7 @@ This measures performance and schema validation. Extraction accuracy was not sco
 | File load through validation | 3.617 | 3.303 | 5.780 |
 | API round trip only | 3.595 | 3.298 | 5.737 |
 
-The benchmark used analyze_openai from backend/tests/evaluate_extraction.py
+The benchmark used analyze_openai from backend/tests/benchmarks/extraction/evaluate_extraction.py
 and timed requests.post through receipt of the response body. End-to-end
 timing also includes document parsing, section handling, prompt construction,
 JSON parsing and citation resolution. It excludes uploads, database operations,

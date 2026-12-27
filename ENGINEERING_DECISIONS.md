@@ -24,7 +24,7 @@ I added section tags to the prompt, then filtered job duties and kept complete c
 
 The final version recovered **26 additional facts** and returned **42 more facts at the correct level**. I used the same five PDFs for tuning and scoring, so these figures describe development-set recall. Precision and performance on unseen documents remain open questions.
 
-See the [extraction benchmark](backend/tests/extraction_report.md).
+See the [extraction benchmark](backend/tests/benchmarks/extraction/results/extraction_report.md).
 
 ### 2. Why did I choose MiniLM when BGE found more evidence?
 
@@ -41,7 +41,7 @@ I combined BM25+ keyword search and Qdrant vector search using reciprocal rank f
 
 I chose MiniLM because it met both targets. The **91% latency reduction** cost **6.7 percentage points of overall recall**. All four lost items came from same-language queries. For a workflow where missing evidence is more costly than waiting, I would reconsider BGE.
 
-The [paired CPU benchmark](backend/tests/reranker_comparison.md) measured warm search and reranking once per query. It excluded model loading, database reads, and generation.
+The [paired CPU benchmark](backend/tests/benchmarks/retrieval/results/reranker_comparison.md) measured warm search and reranking once per query. It excluded model loading, database reads, and generation.
 
 ### 3. Why did I move citation handling to the server?
 
@@ -61,7 +61,7 @@ I assigned each source a short ID, revised the prompt to request those IDs, and 
 
 An evidence ID verifies where a quote came from. Whether the quote supports the model's conclusion still needs review. The experiment changed both the prompt and citation format, so their individual effects remain uncertain.
 
-See the [original matching failures](backend/tests/matching_14jd/report.md) and [evidence ID comparison](backend/tests/matching_14jd/evidence_ids/report.md).
+See the [original matching failures](backend/tests/benchmarks/matching/results/14jd/report.md) and [evidence ID comparison](backend/tests/benchmarks/matching/results/14jd/evidence_ids/report.md).
 
 ### 4. Why did I keep five evidence passages instead of ten?
 
@@ -76,7 +76,7 @@ Five passages could omit useful evidence. I tested whether giving the matcher te
 
 Ten passages corrected 13 decisions but lost 16 previously correct ones. I kept five as the default because it had slightly higher overall agreement and lower mean latency. Ten found more partial matches, so the best choice depends on which errors matter most. The three-decision difference is too small to claim five will consistently win.
 
-See the [five versus ten passage experiment](backend/tests/matching_14jd/top10/report.md).
+See the [five versus ten passage experiment](backend/tests/benchmarks/matching/results/14jd/top10/report.md).
 
 ## What I would validate next
 

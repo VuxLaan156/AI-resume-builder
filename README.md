@@ -38,7 +38,7 @@ flowchart TD
     L --> M[Matched, partial or unsupported]
 ```
 
-On one synthetic candidate and 14 job descriptions, the [evidence ID benchmark](backend/tests/matching_14jd/evidence_ids/report.md) delivered 14 valid reports, up from 11. Correct decisions rose from 152 to 186 across 242 requirements. The experiment changed both the prompt and citation format. The [retrieval comparison](backend/tests/matching_14jd/top10/report.md) also tests five versus ten passages.
+On one synthetic candidate and 14 job descriptions, the [evidence ID benchmark](backend/tests/benchmarks/matching/results/14jd/evidence_ids/report.md) delivered 14 valid reports, up from 11. Correct decisions rose from 152 to 186 across 242 requirements. The experiment changed both the prompt and citation format. The [retrieval comparison](backend/tests/benchmarks/matching/results/14jd/top10/report.md) also tests five versus ten passages.
 
 ## 2. Project Objectives
 
